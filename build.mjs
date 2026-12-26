@@ -257,6 +257,7 @@ const home = (lang, pkgs) => {
         <div class="ship relative">
           <img class="h-auto w-full" src="/assets/images/hull.webp" width="2400" height="1350" alt="${escape(t.hull)}" fetchpriority="high">
           <div class="lantern absolute inset-0" aria-hidden="true"></div>
+          <div class="sparks absolute inset-0" aria-hidden="true"><i style="left:52%;--time:6.5s;--wait:0s;--side:30px"></i><i style="left:58%;--time:5s;--wait:1.2s;--side:-24px"></i><i style="left:63%;--time:7.5s;--wait:2.6s;--side:46px"></i><i style="left:67%;--time:5.5s;--wait:0.6s;--side:-36px"></i><i style="left:71%;--time:6.8s;--wait:3.4s;--side:22px"></i><i style="left:56%;--time:8s;--wait:4.1s;--side:58px"></i><i style="left:61%;--time:5.8s;--wait:4.9s;--side:-12px"></i><i style="left:74%;--time:7.2s;--wait:1.9s;--side:34px"></i><i style="left:65%;--time:6.2s;--wait:5.6s;--side:-44px"></i></div>
         </div>
       </div>
       <div class="hull absolute inset-0"></div>
