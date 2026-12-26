@@ -3,11 +3,12 @@
     "name": "laravel-jalali",
     "featured": true,
     "picture": "calendar",
-    "repo": "https://github.com/m-negahi/laravel-jalali",
+    "repo": "https://github.com/spirket/laravel-jalali",
     "docs": {
-      "en": "https://m-negahi.github.io/laravel-jalali/",
-      "fa": "https://m-negahi.github.io/laravel-jalali/fa/"
+      "en": "https://spirket.github.io/laravel-jalali/",
+      "fa": "https://spirket.github.io/laravel-jalali/fa/"
     },
+    "sitemap": "https://spirket.github.io/laravel-jalali/sitemap.xml",
     "summary": {
       "en": "Persian calendar dates in your models, forms, and queries. The database stays Gregorian.",
       "fa": "مدل‌ها، فرم‌ها و کوئری‌ها با تاریخ شمسی کار می‌کنند و پایگاه داده میلادی می‌ماند."

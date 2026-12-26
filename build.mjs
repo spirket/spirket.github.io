@@ -428,7 +428,7 @@ ${[...languages.map((l) => [l, l]), ['x-default', 'en']].map(([code, l]) => `   
   </url>`)).join('\n')}
 </urlset>
 `);
-  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\n\n${[`${origin}/sitemap.xml`, ...packages.map((pkg) => pkg.sitemap).filter(Boolean)].map((url) => `Sitemap: ${url}`).join('\n')}\n`);
   write('site.webmanifest', JSON.stringify({ name: site.text.en.brand, short_name: site.text.en.brand, start_url: '/', display: 'browser', background_color: '#000e12', theme_color: '#000e12', icons: [{ src: '/assets/images/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 2));
   console.log(`Built ${pages.length * languages.length} pages for ${packages.length} package(s) into dist/`);
 }

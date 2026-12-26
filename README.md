@@ -10,6 +10,7 @@ Add an entry to `packages.json` and push to `main`. The site publishes itself, a
 
 - `name`, `repo`, `summary` and `install` are required. `install` holds, for each language, the `command`, the `registry` link and a few lines of `code` with their results.
 - `docs` is the documentation link in each language.
+- `sitemap` is optional: the address of the sitemap of the package's own docs. It is listed in `robots.txt`.
 - `keywords` are extra words that the catalog search finds, in each language.
 - `seo` is the page's title and description for search engines, in each language. Without it, the name and the summary are used.
 - `license`, `requires`, `features` and `reliability` fill the package's page.
