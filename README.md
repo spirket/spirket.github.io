@@ -37,3 +37,7 @@ For your own domain, put the domain in `domain` in `site.json`, then set the sam
 ## After the first publish
 
 Add the site to Google Search Console and Bing Webmaster Tools, and submit `sitemap.xml` there.
+
+## Files at the root
+
+A file in `public/` is copied to the root of the site unchanged. `googlef1c368d67c7f6f6f.html` proves the site to Google Search Console, so keep it.

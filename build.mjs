@@ -413,6 +413,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(dist);
   cpSync(new URL('assets/', root), new URL('assets/', dist), { recursive: true });
   cpSync(new URL('src/site.js', root), new URL('assets/site.js', dist));
+  // Files in public/ are served from the root as they are, such as the file that proves the site to Google.
+  cpSync(new URL('public/', root), dist, { recursive: true });
 
   const pages = routes();
   for (const route of pages) for (const lang of languages) write(`${prefix[lang].slice(1)}${route.path}index.html`.replace(/^\//, ''), page(route, lang));
