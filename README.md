@@ -1,6 +1,14 @@
-# Spirket
+<p align="center">
+  <a href="https://spirket.github.io"><img src="https://raw.githubusercontent.com/spirket/.github/main/profile/banner.jpg" alt="Spirket: open-source Laravel packages for PHP, Go, and Rust" width="100%"></a>
+</p>
 
-The website that lists our open-source packages, in English and Persian.
+<p align="center">
+  <a href="https://spirket.github.io"><b>Open the website</b></a> &nbsp;·&nbsp; <a href="https://spirket.github.io/packages/"><b>All packages</b></a> &nbsp;·&nbsp; <a href="https://spirket.github.io/fa/"><b>فارسی</b></a> &nbsp;·&nbsp; <a href="https://github.com/spirket"><b>Spirket on GitHub</b></a>
+</p>
+
+# Spirket website
+
+The source of [spirket.github.io](https://spirket.github.io), which lists our open-source Laravel packages in English and Persian.
 
 It has a home page, a catalog at `/packages/` with search and a language filter, and a page for each package. Every page exists in both languages, with its own title, description and structured data for search engines.
 
