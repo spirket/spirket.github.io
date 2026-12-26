@@ -78,9 +78,10 @@ const pictures = {
             </div>`;
     return `
         <div class="mx-auto w-full max-w-[380px]" data-slugs="${escape(JSON.stringify(titles))}" data-rules="${escape(pkg.slugs ?? '')}" data-type="${escape(t.slug.type)}" data-none="${escape(t.slug.none)}">
-          <div class="slugcard rounded-lg bg-paper px-6 pt-5 pb-7 text-night">
-            <label class="block text-sm text-night/70" for="${escape(pkg.name)}-title" data-slug-label>${escape(t.slug.title)}</label>
-            <textarea class="mt-1 block h-[2.9em] w-full resize-none rounded-sm bg-transparent font-[Lalezar] text-[34px] leading-[1.45] text-night outline-offset-4 focus-visible:outline-2 focus-visible:outline-print" id="${escape(pkg.name)}-title" lang="fa" dir="auto" rows="2" readonly spellcheck="false" autocomplete="off" data-slug-title>${escape(titles[0][0])}</textarea>
+          <label class="block font-bold text-pine" for="${escape(pkg.name)}-title" data-slug-label>${escape(t.slug.title)}</label>
+          <div class="slugfield relative mt-2">
+            <input class="block h-16 w-full rounded-md border-2 border-pine/60 bg-paper ps-4 pe-12 font-[Vazirmatn] text-2xl font-bold text-night caret-print outline-none transition-colors duration-150 placeholder:font-normal placeholder:text-night/45 hover:border-pine focus:border-lamp focus:ring-4 focus:ring-lamp/35 read-only:cursor-default" id="${escape(pkg.name)}-title" type="text" lang="fa" dir="auto" value="${escape(titles[0][0])}" placeholder="${escape(t.slug.placeholder)}" readonly spellcheck="false" autocomplete="off" enterkeyhint="done" data-slug-title>
+            <svg class="pointer-events-none absolute end-4 top-1/2 h-5 w-5 -translate-y-1/2 text-night/55" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 3.5 3 3L7 16l-4 1 1-4 9.5-9.5Z"/></svg>
           </div>
           <div class="mt-7 grid gap-5" aria-live="polite">${bar(t.slug.persian, 'data-slug-persian', titles[0][1], 'rtl')}${bar(t.slug.finglish, 'data-slug-finglish', titles[0][2], 'ltr')}
           </div>

@@ -102,7 +102,6 @@
 /* The tear-off calendar */
 /* Persian letters join only in a font that has them. */
 .persian { font-family: Vazirmatn, Tahoma, sans-serif; font-variant-ligatures: normal; font-feature-settings: normal; letter-spacing: 0; }
-.slugcard { box-shadow: 0 40px 50px rgb(0 0 0 / 0.55); }
 .calendar { filter: drop-shadow(0 40px 50px rgb(0 0 0 / 0.55)); }
 .calendar .leaf {
   background: linear-gradient(to bottom, #e9dcc4, var(--color-paper) 9%);

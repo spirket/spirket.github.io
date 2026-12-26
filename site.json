@@ -80,7 +80,8 @@
         "finglish": "Finglish",
         "next": "Try another title",
         "type": "Type your own title",
-        "none": "A title needs a letter or a digit."
+        "none": "A title needs a letter or a digit.",
+        "placeholder": "For example: قیمت طلا در ۱۴۰۵"
       }
     },
     "fa": {
@@ -160,7 +161,8 @@
         "finglish": "فینگلیش",
         "next": "یک عنوان دیگر",
         "type": "عنوان خودتان را بنویسید",
-        "none": "عنوان باید حرف یا رقم داشته باشد."
+        "none": "عنوان باید حرف یا رقم داشته باشد.",
+        "placeholder": "مثلاً: قیمت طلا در ۱۴۰۵"
       }
     }
   },
