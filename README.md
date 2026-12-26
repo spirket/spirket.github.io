@@ -41,3 +41,14 @@ Add the site to Google Search Console and Bing Webmaster Tools, and submit `site
 ## Files at the root
 
 A file in `public/` is copied to the root of the site unchanged. `googlef1c368d67c7f6f6f.html` proves the site to Google Search Console, so keep it.
+
+## The Packages menu
+
+`src/packages-menu.js` is the dropdown under "Packages". The build writes the list of packages into it and publishes it as `assets/packages-menu.js`, so a new package appears in the menu of this site and of every package's docs with no other change. A docs site uses it like this:
+
+```html
+<spirket-packages lang="en" current="the-package-name"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages>
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+```
+
+The link inside is what shows if the file doesn't load. The menu lists the first eight packages, and a link to all of them.

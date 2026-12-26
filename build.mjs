@@ -166,7 +166,7 @@ const catalog = (pkgs, lang) => {
     </section>`;
 };
 
-const header = (lang, path) => {
+const header = (lang, path, own) => {
   const t = site.text[lang];
   const other = lang === 'en' ? 'fa' : 'en';
   const links = [
@@ -179,7 +179,8 @@ const header = (lang, path) => {
   <header class="sticky top-0 z-40 border-b border-foam/10 bg-night/85 backdrop-blur-md">
     <div class="shell flex min-h-16 items-center justify-between gap-3 sm:min-h-18 sm:gap-6">
       ${brand(t, lang)}
-      <nav class="flex items-center gap-x-2 sm:gap-x-8" aria-label="${escape(t.nav.main)}">${each(links, ([href, label]) => `
+      <nav class="flex items-center gap-x-2 sm:gap-x-8" aria-label="${escape(t.nav.main)}">
+        <spirket-packages class="font-medium max-md:hidden" lang="${lang}"${own ? ` current="${escape(own.name)}"` : ''}><a class="${plain}" href="${links[0][0]}">${escape(links[0][1])}</a></spirket-packages>${each(links.slice(1), ([href, label]) => `
         <a class="${plain} max-md:hidden" href="${href}">${escape(label)}</a>`)}
         <a class="${plain} max-md:hidden" href="${escape(site.github)}" lang="en">GitHub</a>
         <a class="language ${plain} gap-2 px-1 sm:gap-2.5" href="${prefix[other]}${path}" lang="${other}" hreflang="${other}">${languageLink(other, 'max-[359px]:sr-only')}</a>
@@ -353,7 +354,7 @@ export const routes = (pkgs = packages) => [
 ];
 
 export const body = (route, lang, pkgs = packages) =>
-  `${header(lang, route.path)}${route.body(lang)}${footer(lang, pkgs, route.pkg)}`;
+  `${header(lang, route.path, route.pkg)}${route.body(lang)}${footer(lang, pkgs, route.pkg)}`;
 
 const head = ({ lang, title, description, url, alternates, data, preload = '', index = true }) => `<!DOCTYPE html>
 <html lang="${lang}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}">
@@ -389,6 +390,7 @@ const head = ({ lang, title, description, url, alternates, data, preload = '', i
 
 const foot = `
   <script src="/assets/site.js" defer></script>
+  <script src="/assets/packages-menu.js" defer></script>
 </body>
 </html>
 `;
@@ -413,6 +415,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   mkdirSync(dist);
   cpSync(new URL('assets/', root), new URL('assets/', dist), { recursive: true });
   cpSync(new URL('src/site.js', root), new URL('assets/site.js', dist));
+  // The Packages menu is one file for this site and for the docs of every package. It carries the list of packages.
+  const menu = Object.fromEntries(languages.map((lang) => [lang, {
+    dir: lang === 'fa' ? 'rtl' : 'ltr',
+    label: site.text[lang].nav.packages,
+    seeAll: site.text[lang].catalog.seeAll,
+    count: count(packages.length, site.text[lang], lang),
+    all: `${origin}${prefix[lang]}/packages/`,
+    items: ordered(packages).slice(0, 8).map((pkg) => ({ name: pkg.name, summary: pkg.summary[lang], languages: Object.keys(pkg.install), href: `${origin}${packagePath(pkg, lang)}` })),
+  }]));
+  writeFileSync(new URL('assets/packages-menu.js', dist), readFileSync(new URL('src/packages-menu.js', root), 'utf8').replace('__DATA__', () => JSON.stringify(menu)));
   // Files in public/ are served from the root as they are, such as the file that proves the site to Google.
   cpSync(new URL('public/', root), dist, { recursive: true });
 
