@@ -65,7 +65,7 @@ const pictures = {
             <button type="button" class="${link} disabled:invisible" data-today disabled>${escape(t.calendar.today)}</button>
           </div>
         </div>`,
-  slug: (t) => {
+  slug: (t, pkg) => {
     const titles = [
       ['قیمت طلا در ۱۴۰۵', 'قیمت-طلا-در-1405', 'gheymat-tala-dar-1405'],
       ['آموزش برنامه‌نویسی لاراول', 'آموزش-برنامه-نویسی-لاراول', 'amoozesh-barnamenevisi-laravel'],
@@ -77,10 +77,10 @@ const pictures = {
               <p class="mt-2 flex min-h-12 items-center gap-1 overflow-hidden rounded-full bg-night px-5 py-2 text-[15px] ring-1 ring-foam/25" dir="ltr"><span class="shrink-0 font-mono text-foam/70">/blog/</span><bdi class="min-w-0 font-bold text-lamp wrap-anywhere ${dir === 'rtl' ? '' : 'font-mono'}" dir="${dir}" ${dir === 'rtl' ? 'lang="fa" ' : ''}${name}>${escape(value)}</bdi></p>
             </div>`;
     return `
-        <div class="mx-auto w-full max-w-[380px]" data-slugs="${escape(JSON.stringify(titles))}">
+        <div class="mx-auto w-full max-w-[380px]" data-slugs="${escape(JSON.stringify(titles))}" data-rules="${escape(pkg.slugs ?? '')}" data-type="${escape(t.slug.type)}" data-none="${escape(t.slug.none)}">
           <div class="slugcard rounded-lg bg-paper px-6 pt-5 pb-7 text-night">
-            <p class="text-sm text-night/70">${escape(t.slug.title)}</p>
-            <p class="mt-1 min-h-[2.9em] font-[Lalezar] text-[34px] leading-[1.45]" lang="fa" dir="rtl" data-slug-title aria-live="polite">${escape(titles[0][0])}</p>
+            <label class="block text-sm text-night/70" for="${escape(pkg.name)}-title" data-slug-label>${escape(t.slug.title)}</label>
+            <textarea class="mt-1 block h-[2.9em] w-full resize-none rounded-sm bg-transparent font-[Lalezar] text-[34px] leading-[1.45] text-night outline-offset-4 focus-visible:outline-2 focus-visible:outline-print" id="${escape(pkg.name)}-title" lang="fa" dir="auto" rows="2" readonly spellcheck="false" autocomplete="off" data-slug-title>${escape(titles[0][0])}</textarea>
           </div>
           <div class="mt-7 grid gap-5" aria-live="polite">${bar(t.slug.persian, 'data-slug-persian', titles[0][1], 'rtl')}${bar(t.slug.finglish, 'data-slug-finglish', titles[0][2], 'ltr')}
           </div>
@@ -136,7 +136,7 @@ const panel = (pkg, lang, own) => {
             <a class="${link}" href="${escape(pkg.repo)}">${escape(t.source)}</a>
           </p>
         </div>${pkg.picture ? `
-        <div class="lg:pt-3">${pictures[pkg.picture](t)}${pkg.picture === 'calendar' ? `
+        <div class="lg:pt-3">${pictures[pkg.picture](t, pkg)}${pkg.picture === 'calendar' ? `
           <dl class="mx-auto mt-8 grid max-w-[340px] grid-cols-2 gap-6 border-t border-foam/20 pt-6" aria-live="polite">
             <div><dt class="text-sm text-foam">${escape(t.calendar.page)}</dt><dd class="mt-1 text-lg font-bold"><bdi data-page lang="fa"></bdi></dd></div>
             <div><dt class="text-sm text-foam">${escape(t.calendar.database)}</dt><dd class="mt-1 font-mono text-lg font-bold tabular-nums rtl:text-right" data-database dir="ltr"></dd></div>

@@ -9,11 +9,31 @@
   const start = (root = document) => {
     root.querySelectorAll('[data-slugs]').forEach((picture) => {
       const titles = JSON.parse(picture.dataset.slugs);
+      const part = (name) => picture.querySelector(`[data-slug-${name}]`);
+      const title = part('title');
       let at = 0;
-      picture.querySelector('[data-slug-next]').addEventListener('click', () => {
+      part('next').addEventListener('click', () => {
         at = (at + 1) % titles.length;
-        ['title', 'persian', 'finglish'].forEach((part, i) => (picture.querySelector(`[data-slug-${part}]`).textContent = titles[at][i]));
+        title.value = titles[at][0];
+        part('persian').textContent = titles[at][1];
+        part('finglish').textContent = titles[at][2];
       });
+      // The package's docs have its rules in JavaScript. With them the visitor can type a title.
+      if (!picture.dataset.rules) return;
+      const rules = document.createElement('script');
+      rules.src = picture.dataset.rules;
+      rules.onload = () => {
+        if (!window.spirketSlug) return;
+        title.readOnly = false;
+        part('label').textContent = picture.dataset.type;
+        title.addEventListener('input', () => {
+          const persian = window.spirketSlug.persian(title.value);
+          part('persian').textContent = persian || (title.value.trim() ? picture.dataset.none : '');
+          part('finglish').textContent = persian ? window.spirketSlug.finglish(title.value).slug : '';
+        });
+        title.addEventListener('keydown', (event) => event.key === 'Enter' && event.preventDefault());
+      };
+      document.head.append(rules);
     });
 
     root.querySelectorAll('[data-calendar]').forEach((calendar) => {

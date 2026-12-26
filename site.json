@@ -78,7 +78,9 @@
         "title": "A title",
         "persian": "Persian letters",
         "finglish": "Finglish",
-        "next": "Try another title"
+        "next": "Try another title",
+        "type": "Type your own title",
+        "none": "A title needs a letter or a digit."
       }
     },
     "fa": {
@@ -156,7 +158,9 @@
         "title": "عنوان",
         "persian": "با حروف فارسی",
         "finglish": "فینگلیش",
-        "next": "یک عنوان دیگر"
+        "next": "یک عنوان دیگر",
+        "type": "عنوان خودتان را بنویسید",
+        "none": "عنوان باید حرف یا رقم داشته باشد."
       }
     }
   },
