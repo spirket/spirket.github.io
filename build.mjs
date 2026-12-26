@@ -65,10 +65,32 @@ const pictures = {
             <button type="button" class="${link} disabled:invisible" data-today disabled>${escape(t.calendar.today)}</button>
           </div>
         </div>`,
+  slug: (t) => {
+    const titles = [
+      ['قیمت طلا در ۱۴۰۵', 'قیمت-طلا-در-1405', 'gheymat-tala-dar-1405'],
+      ['آموزش برنامه‌نویسی لاراول', 'آموزش-برنامه-نویسی-لاراول', 'amoozesh-barnamenevisi-laravel'],
+      ['خانۀ ما، شهرِ ما؟', 'خانه-ما-شهر-ما', 'khane-ma-shahr-ma'],
+    ];
+    const bar = (label, name, value, dir) => `
+            <div>
+              <p class="text-sm text-foam">${escape(label)}</p>
+              <p class="mt-2 flex min-h-12 items-center gap-1 overflow-hidden rounded-full bg-night px-5 py-2 text-[15px] ring-1 ring-foam/25" dir="ltr"><span class="shrink-0 font-mono text-foam/70">/blog/</span><bdi class="min-w-0 font-bold text-lamp wrap-anywhere ${dir === 'rtl' ? '' : 'font-mono'}" dir="${dir}" ${dir === 'rtl' ? 'lang="fa" ' : ''}${name}>${escape(value)}</bdi></p>
+            </div>`;
+    return `
+        <div class="mx-auto w-full max-w-[380px]" data-slugs="${escape(JSON.stringify(titles))}">
+          <div class="slugcard rounded-lg bg-paper px-6 pt-5 pb-7 text-night">
+            <p class="text-sm text-night/70">${escape(t.slug.title)}</p>
+            <p class="mt-1 min-h-[2.9em] font-[Lalezar] text-[34px] leading-[1.45]" lang="fa" dir="rtl" data-slug-title aria-live="polite">${escape(titles[0][0])}</p>
+          </div>
+          <div class="mt-7 grid gap-5" aria-live="polite">${bar(t.slug.persian, 'data-slug-persian', titles[0][1], 'rtl')}${bar(t.slug.finglish, 'data-slug-finglish', titles[0][2], 'ltr')}
+          </div>
+          <p class="mt-7 text-center"><button type="button" class="min-h-12 rounded-md bg-pine px-5 font-bold text-night transition-colors duration-150 hover:bg-lamp" data-slug-next>${escape(t.slug.next)}</button></p>
+        </div>`;
+  },
 };
 
 const code = (lines) =>
-  each(lines, ([source, result]) => `<span class="block">${escape(source)}${result ? ` <span class="whitespace-nowrap text-lamp"><span class="text-foam/70">//</span> <bdi>${escape(result)}</bdi></span>` : ''}</span>`);
+  each(lines, ([source, result]) => `<span class="block">${escape(source).replace(/[\u0600-\u06ff][\u0600-\u06ff\u200c -]*[\u0600-\u06ff]/g, '<bdi class="persian">$&</bdi>')}${result ? ` <span class="whitespace-nowrap text-lamp"><span class="text-foam/70">//</span> <bdi${/[\u0600-\u06ff]/.test(result) ? ' class="persian"' : ''}>${escape(result)}</bdi></span>` : ''}</span>`);
 
 const install = (pkg, t) => {
   const entries = Object.entries(pkg.install);
@@ -104,7 +126,7 @@ const panel = (pkg, lang, own) => {
       </nav>` : ''}
       <div class="shell grid grid-cols-[minmax(0,1fr)] items-start gap-x-16 gap-y-14 pb-16 ${own ? 'pt-8 lg:pt-10' : 'pt-20 lg:pt-28'} lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:pb-20">
         <div>
-          <${h} class="poster text-[clamp(44px,6.6vw,96px)] text-pine wrap-anywhere sm:whitespace-nowrap rtl:text-right" lang="en" dir="ltr">${escape(pkg.name)}</${h}>
+          <${h} class="poster ${pkg.name.length > 16 ? 'text-[clamp(38px,5.2vw,78px)]' : 'text-[clamp(44px,6.6vw,96px)]'} text-pine wrap-anywhere sm:whitespace-nowrap rtl:text-right" lang="en" dir="ltr">${escape(pkg.name)}</${h}>
           <p class="mt-5 max-w-[34em] text-xl leading-relaxed text-white">${escape(pkg.summary[lang])}</p>
           <div class="mt-8">${install(pkg, t)}
           </div>

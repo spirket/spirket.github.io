@@ -73,7 +73,13 @@
         "text": "The address may be wrong, or the page has moved.",
         "home": "Go to the home page"
       },
-      "language": "Language"
+      "language": "Language",
+      "slug": {
+        "title": "A title",
+        "persian": "Persian letters",
+        "finglish": "Finglish",
+        "next": "Try another title"
+      }
     },
     "fa": {
       "brand": "اسپرکت",
@@ -145,7 +151,13 @@
         "text": "شاید نشانی اشتباه باشد یا صفحه جابه‌جا شده باشد.",
         "home": "رفتن به صفحهٔ اصلی"
       },
-      "language": "زبان"
+      "language": "زبان",
+      "slug": {
+        "title": "عنوان",
+        "persian": "با حروف فارسی",
+        "finglish": "فینگلیش",
+        "next": "یک عنوان دیگر"
+      }
     }
   },
   "author": {

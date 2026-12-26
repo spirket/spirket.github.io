@@ -185,5 +185,180 @@
         ]
       ]
     }
+  },
+  {
+    "name": "laravel-sluggable-fa",
+    "featured": true,
+    "picture": "slug",
+    "repo": "https://github.com/spirket/laravel-sluggable-fa",
+    "docs": {
+      "en": "https://spirket.github.io/laravel-sluggable-fa/",
+      "fa": "https://spirket.github.io/laravel-sluggable-fa/fa/"
+    },
+    "sitemap": "https://spirket.github.io/laravel-sluggable-fa/sitemap.xml",
+    "summary": {
+      "en": "URL slugs from Persian text for Laravel, the same for every keyboard, in Persian letters or Finglish.",
+      "fa": "اسلاگ از متن فارسی برای لاراول؛ برای همه‌ی کیبوردها یکسان، با حروف فارسی یا فینگلیش."
+    },
+    "install": {
+      "PHP": {
+        "command": "composer require spirket/laravel-sluggable-fa",
+        "registry": [
+          "Packagist",
+          "https://packagist.org/packages/spirket/laravel-sluggable-fa"
+        ],
+        "code": [
+          [
+            "Slug::make('كتابهاي تاريخي ۱۴۰۵');",
+            "کتاب-های-تاریخی-1405"
+          ],
+          [
+            "Slug::finglish('قیمت طلا در ۱۴۰۵');",
+            "gheymat-tala-dar-1405"
+          ],
+          [
+            "Post::findBySlug('كتاب-هاي-تاريخي')->slug;",
+            "کتاب-های-تاریخی"
+          ]
+        ]
+      },
+      "Go": {
+        "command": "go get github.com/spirket/laravel-sluggable-fa",
+        "registry": [
+          "pkg.go.dev",
+          "https://pkg.go.dev/github.com/spirket/laravel-sluggable-fa"
+        ],
+        "code": [
+          [
+            "slug.Make(\"كتابهاي تاريخي ۱۴۰۵\")",
+            "کتاب-های-تاریخی-1405"
+          ],
+          [
+            "slug.Finglish(\"قیمت طلا در ۱۴۰۵\")",
+            "gheymat-tala-dar-1405"
+          ],
+          [
+            "slug.Find[Post](ctx, \"كتاب-هاي-تاريخي\")",
+            "کتاب-های-تاریخی"
+          ]
+        ]
+      },
+      "Rust": {
+        "command": "cargo add laravel-sluggable-fa",
+        "registry": [
+          "crates.io",
+          "https://crates.io/crates/laravel-sluggable-fa"
+        ],
+        "code": [
+          [
+            "slug(\"كتابهاي تاريخي ۱۴۰۵\")",
+            "کتاب-های-تاریخی-1405"
+          ],
+          [
+            "finglish(\"قیمت طلا در ۱۴۰۵\")",
+            "gheymat-tala-dar-1405"
+          ],
+          [
+            "Post::slugs().find(\"كتاب-هاي-تاريخي\").await?",
+            "کتاب-های-تاریخی"
+          ]
+        ]
+      }
+    },
+    "features": {
+      "en": [
+        [
+          "Keyboards",
+          "Arabic ي and ك, half-spaces, vowel marks, and Persian or Arabic digits don’t change a slug."
+        ],
+        [
+          "Finglish",
+          "Slugs in Persian letters or in Finglish, with a list of about 250 common words that you can add to."
+        ],
+        [
+          "Models",
+          "A model makes its own slug when it is saved. A second row with the same title gets -2, then -3."
+        ],
+        [
+          "Links",
+          "A link stays the same when its title changes, and a link typed with an Arabic keyboard finds its page."
+        ]
+      ],
+      "fa": [
+        [
+          "کیبورد",
+          "«ي» و «ك» عربی، نیم‌فاصله، اِعراب و رقم فارسی یا عربی اسلاگ را عوض نمی‌کنند."
+        ],
+        [
+          "فینگلیش",
+          "اسلاگ با حروف فارسی یا فینگلیش، با فهرستی از حدود ۲۵۰ کلمه‌ی پرکاربرد که می‌توانید به آن اضافه کنید."
+        ],
+        [
+          "مدل",
+          "مدل هنگام ذخیره اسلاگ خودش را می‌سازد. ردیف دوم با همان عنوان -2 می‌گیرد و بعدی -3."
+        ],
+        [
+          "لینک",
+          "با تغییر عنوان، لینک عوض نمی‌شود و لینکی که با کیبورد عربی تایپ شده باشد صفحه‌اش را پیدا می‌کند."
+        ]
+      ]
+    },
+    "license": "MIT",
+    "requires": {
+      "en": "Laravel 10 to 13 for PHP, Laravel Go, and Laravel Rust",
+      "fa": "لاراول ۱۰ تا ۱۳ برای PHP، لاراول گو و لاراول راست"
+    },
+    "keywords": {
+      "en": "slug slugs sluggable persian farsi finglish url permalink seo arabic keyboard",
+      "fa": "اسلاگ فارسی فینگلیش نامک لینک آدرس سئو کیبورد عربی"
+    },
+    "seo": {
+      "en": {
+        "title": "laravel-sluggable-fa: Persian slugs for Laravel | Spirket",
+        "description": "URL slugs from Persian (Farsi) text for Laravel in PHP, Go, and Rust: the same slug for every keyboard, Persian letters or Finglish, and unique slugs for models. MIT licensed."
+      },
+      "fa": {
+        "title": "laravel-sluggable-fa: پکیج اسلاگ فارسی لاراول | اسپرکت",
+        "description": "ساخت اسلاگ از متن فارسی برای لاراول در PHP، Go و Rust: اسلاگ یکسان برای همه‌ی کیبوردها، حروف فارسی یا فینگلیش و اسلاگ یکتا برای مدل‌ها. با مجوز MIT."
+      }
+    },
+    "reliability": {
+      "en": [
+        [
+          "Honest about Finglish",
+          "Persian doesn’t write its short vowels. Words in the list are right, and the others are a guess: راحت becomes raht."
+        ],
+        [
+          "Links don’t break",
+          "A slug’s own slug is itself, and a slug changes with its title only when you ask for it."
+        ],
+        [
+          "The database decides",
+          "Whether two slugs are equal is the database’s answer, never the code’s, because collations differ."
+        ],
+        [
+          "Checked in the open",
+          "Go, Rust, and PHP are tested on the same titles, on SQLite, PostgreSQL, and MySQL."
+        ]
+      ],
+      "fa": [
+        [
+          "روراست دربارهٔ فینگلیش",
+          "فارسی مصوت‌های کوتاه را نمی‌نویسد. کلمه‌های فهرست درست‌اند و بقیه حدس است: «راحت» می‌شود raht."
+        ],
+        [
+          "لینک خراب نمی‌شود",
+          "اسلاگِ یک اسلاگ خودش است و اسلاگ فقط وقتی با عنوان عوض می‌شود که خودتان بخواهید."
+        ],
+        [
+          "پایگاه داده تعیین می‌کند",
+          "یکی بودن دو اسلاگ را پایگاه داده تعیین می‌کند، نه کد، چون collationها فرق دارند."
+        ],
+        [
+          "تست با عنوان‌های یکسان",
+          "Go، Rust و PHP با عنوان‌های یکسان روی SQLite، PostgreSQL و MySQL تست می‌شوند."
+        ]
+      ]
+    }
   }
 ]
