@@ -247,10 +247,15 @@ const home = (lang, pkgs) => {
     <div class="shell relative z-10 pt-[clamp(48px,7vw,96px)]">
       <h1 class="poster max-w-[9em] text-[clamp(60px,10.4vw,158px)] text-pine rtl:max-w-[6.2em] rtl:text-[clamp(56px,10vw,150px)]">${escape(t.title)}</h1>
       <p class="mt-7 max-w-[24em] text-pretty text-xl leading-relaxed text-white">${escape(t.intro)}</p>
-      <p class="mt-8"><a class="${primary}" href="#packages">${escape(t.see)}</a></p>
+      <p class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3"><a class="${primary}" href="#packages">${escape(t.see)}</a><a class="${link}" href="${escape(site.github)}">${escape(t.source)}</a></p>
     </div>
     <div class="relative -z-10 -mt-[max(120px,29vw)] max-md:mt-2 max-md:-ms-[62%] max-md:w-[165%]">
-      <img class="mirror h-auto w-full" src="/assets/images/hull.webp" width="2400" height="1350" alt="${escape(t.hull)}" fetchpriority="high">
+      <div class="mirror">
+        <div class="ship relative">
+          <img class="h-auto w-full" src="/assets/images/hull.webp" width="2400" height="1350" alt="${escape(t.hull)}" fetchpriority="high">
+          <div class="lantern absolute inset-0" aria-hidden="true"></div>
+        </div>
+      </div>
       <div class="hull absolute inset-0"></div>
     </div>
   </div>
@@ -290,14 +295,15 @@ const one = (pkg, lang, pkgs) => {
   const facts = [
     [t.package.languages, Object.keys(pkg.install).join(', '), 'ltr'],
     pkg.license && [t.package.license, pkg.license, 'ltr'],
+    pkg.release && [t.package.release, pkg.release.tag, 'ltr', pkg.release.url, pkg.release.at],
     pkg.requires && [t.package.requires, pkg.requires[lang]],
   ].filter(Boolean);
   const others = ordered(pkgs).filter((other) => other !== pkg).slice(0, 3);
   return `
   <main id="main">${panel(pkg, lang, true)}
     <section class="shell pb-20">
-      <dl class="grid gap-x-12 gap-y-8 border-y border-foam/20 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]">${each(facts, ([term, text, dir]) => `
-        <div><dt class="text-foam">${escape(term)}</dt><dd class="mt-1 text-xl font-bold">${dir ? `<bdi dir="${dir}">${escape(text)}</bdi>` : escape(text)}</dd></div>`)}
+      <dl class="grid gap-x-12 gap-y-8 border-y border-foam/20 py-8 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-between">${each(facts, ([term, text, dir, href, date]) => `
+        <div><dt class="text-foam">${escape(term)}</dt><dd class="mt-1 text-xl font-bold">${href ? `<a class="underline decoration-1 underline-offset-[6px] transition-colors duration-150 hover:text-lamp" href="${escape(href)}"><bdi dir="ltr">${escape(text)}</bdi></a>${date ? ` <time class="ms-2 font-mono text-base font-normal text-foam" datetime="${date}" dir="ltr">${date}</time>` : ''}` : dir ? `<bdi dir="${dir}">${escape(text)}</bdi>` : escape(text)}</dd></div>`)}
       </dl>
     </section>${pkg.reliability ? `
     <section class="shell pb-24">
@@ -405,7 +411,21 @@ export const page = (route, lang, pkgs = packages) => {
   return head({ lang, ...route.seo(t, lang), url, alternates, preload, data: route.data(lang, t, url) }) + body(route, lang, pkgs) + foot;
 };
 
+// The newest release of a package, read from GitHub while the site is built. A package without one, or a failed request, shows nothing.
+const release = async (pkg) => {
+  const [, path] = pkg.repo.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)$/) ?? [];
+  if (!path) return;
+  try {
+    const headers = { 'user-agent': 'spirket-site', accept: 'application/vnd.github+json', ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) };
+    const answer = await fetch(`https://api.github.com/repos/${path}/releases/latest`, { headers, signal: AbortSignal.timeout(8000) });
+    if (!answer.ok) return;
+    const { tag_name: tag, published_at: at, html_url: url } = await answer.json();
+    if (tag && url) pkg.release = { tag, url, at: at?.slice(0, 10) };
+  } catch {}
+};
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await Promise.all(packages.map(release));
   const dist = new URL('dist/', root);
   const write = (path, text) => {
     mkdirSync(new URL('.', new URL(path, dist)), { recursive: true });

@@ -53,6 +53,25 @@
 .hull { background: linear-gradient(to bottom, var(--color-night), transparent 22%, transparent 80%, var(--color-night)); }
 [dir="rtl"] .mirror { transform: scaleX(-1); }
 
+/* The ship is lit from inside. The light of its lamps wavers, and the picture drifts very slowly towards the reader.
+   Only opacity and transform change, so the page isn't laid out or painted again. */
+.lantern { background: radial-gradient(ellipse 40% 30% at 61% 70%, rgb(255 176 96), rgb(255 150 60 / 0.5) 45%, transparent 72%); mix-blend-mode: color-dodge; opacity: 0.2; }
+@media (prefers-reduced-motion: no-preference) {
+  .ship { transform-origin: 62% 72%; animation: drift 26s ease-in-out infinite alternate; will-change: transform; }
+  .lantern { animation: lamp 7.5s ease-in-out infinite; will-change: opacity; }
+}
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.045) translateY(-0.6%); } }
+@keyframes lamp {
+  0%, 100% { opacity: 0.16; }
+  14% { opacity: 0.34; }
+  22% { opacity: 0.26; }
+  37% { opacity: 0.44; }
+  49% { opacity: 0.22; }
+  63% { opacity: 0.38; }
+  71% { opacity: 0.3; }
+  86% { opacity: 0.4; }
+}
+
 /* The tear-off calendar */
 .calendar { filter: drop-shadow(0 40px 50px rgb(0 0 0 / 0.55)); }
 .calendar .leaf {

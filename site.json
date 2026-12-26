@@ -60,7 +60,8 @@
         "requires": "Works with",
         "reliability": "What you can count on",
         "more": "More packages",
-        "breadcrumb": "Breadcrumb"
+        "breadcrumb": "Breadcrumb",
+        "release": "Latest release"
       },
       "footer": {
         "packages": "Packages",
@@ -131,7 +132,8 @@
         "requires": "سازگار با",
         "reliability": "چیزهایی که می‌توانید رویشان حساب کنید",
         "more": "پکیج‌های دیگر",
-        "breadcrumb": "مسیر صفحه"
+        "breadcrumb": "مسیر صفحه",
+        "release": "آخرین نسخه"
       },
       "footer": {
         "packages": "پکیج‌ها",
