@@ -30,7 +30,7 @@ const glow = 'bg-[radial-gradient(55%_34%_at_22%_36%,#0f5e68,transparent),linear
 
 const mark = `<svg class="h-9 w-9 shrink-0" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v10c0 8 3 13 8 15M27 3v10c0 8-3 13-8 15" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M13.75 7h4.5v13h-4.5z" fill="#ff9d45"/></svg>`;
 const brand = (t, lang) =>
-  `<a class="flex min-h-11 items-center gap-3 text-pine" href="${prefix[lang]}/">${mark}<span class="poster text-4xl ltr:font-[Big_Shoulders_Stencil]">${escape(t.brand)}</span></a>`;
+  `<a class="flex min-h-11 items-center gap-2 text-pine sm:gap-3" href="${prefix[lang]}/">${mark}<span class="poster text-3xl sm:text-4xl ltr:font-[Big_Shoulders_Stencil]">${escape(t.brand)}</span></a>`;
 
 // Small flags for the language switch. The language's name always stands beside its flag.
 const flags = {
@@ -38,7 +38,7 @@ const flags = {
   en: `<svg class="h-4 w-6 shrink-0 rounded-[3px] ring-1 ring-white/25" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.3" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="5.4" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3.2" d="M12 0v16M0 8h24"/></svg>`,
 };
 const languageName = { fa: 'فارسی', en: 'English' };
-const languageLink = (other) => `${flags[other]}<span>${languageName[other]}</span>`;
+const languageLink = (other, name = '') => `${flags[other]}<span class="${name}">${languageName[other]}</span>`;
 
 // Pictures that a package can ask for by name with "picture" in packages.json.
 const pictures = {
@@ -177,14 +177,14 @@ const header = (lang, path) => {
   return `
   <a class="sr-only z-50 rounded-md bg-lamp px-5 py-3 font-bold text-night focus:not-sr-only focus:fixed! focus:top-4 focus:start-4" href="#main">${escape(t.skip)}</a>
   <header class="sticky top-0 z-40 border-b border-foam/10 bg-night/85 backdrop-blur-md">
-    <div class="shell flex min-h-18 items-center justify-between gap-6">
+    <div class="shell flex min-h-16 items-center justify-between gap-3 sm:min-h-18 sm:gap-6">
       ${brand(t, lang)}
-      <nav class="flex items-center gap-x-8" aria-label="${escape(t.nav.main)}">${each(links, ([href, label]) => `
+      <nav class="flex items-center gap-x-2 sm:gap-x-8" aria-label="${escape(t.nav.main)}">${each(links, ([href, label]) => `
         <a class="${plain} max-md:hidden" href="${href}">${escape(label)}</a>`)}
         <a class="${plain} max-md:hidden" href="${escape(site.github)}" lang="en">GitHub</a>
-        <a class="language ${plain} gap-2.5" href="${prefix[other]}${path}" lang="${other}" hreflang="${other}">${languageLink(other)}</a>
+        <a class="language ${plain} gap-2 px-1 sm:gap-2.5" href="${prefix[other]}${path}" lang="${other}" hreflang="${other}">${languageLink(other, 'max-[359px]:sr-only')}</a>
         <details class="relative md:hidden">
-          <summary class="flex min-h-11 cursor-pointer list-none items-center rounded-md px-4 font-semibold ring-1 ring-foam/30 [&::-webkit-details-marker]:hidden">${escape(t.nav.menu)}</summary>
+          <summary class="flex min-h-11 cursor-pointer list-none items-center rounded-md px-3 font-semibold ring-1 sm:px-4 ring-foam/30 [&::-webkit-details-marker]:hidden">${escape(t.nav.menu)}</summary>
           <div class="absolute end-0 top-full mt-3 grid min-w-56 rounded-xl bg-deep p-3 shadow-2xl ring-1 ring-foam/20">${each(links, ([href, label]) => `
             <a class="${plain} min-h-12 rounded-md px-4 hover:bg-sea" href="${href}">${escape(label)}</a>`)}
             <a class="${plain} min-h-12 rounded-md px-4 hover:bg-sea" href="${escape(site.github)}" lang="en">GitHub</a>
