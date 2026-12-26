@@ -1,4 +1,5 @@
 // Writes the site into dist/ from site.json and packages.json. Run it with: npm run build
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -7,6 +8,8 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 
 export const site = JSON.parse(read('site.json'));
 export const packages = JSON.parse(read('packages.json'));
+// A browser keeps a stylesheet for a while. Its address changes with its source, so a new page never gets an old stylesheet.
+const version = createHash('sha1').update(['build.mjs', 'src/style.css', 'src/site.js'].map(read).join('')).digest('hex').slice(0, 8);
 
 const languages = ['en', 'fa'];
 const origin = site.domain ? `https://${site.domain}` : site.url;
@@ -389,13 +392,13 @@ const head = ({ lang, title, description, url, alternates, data, preload = '', i
   <link rel="apple-touch-icon" href="/assets/images/icon-180.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/${lang === 'fa' ? 'lalezar' : 'big-shoulders'}.woff2" as="font" type="font/woff2" crossorigin>${preload}
-  <link rel="stylesheet" href="/assets/style.css">${data ? `
+  <link rel="stylesheet" href="/assets/style.css?v=${version}">${data ? `
   <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="overflow-x-clip bg-night text-[17px] text-white antialiased">`;
 
 const foot = `
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=${version}" defer></script>
   <script src="/assets/packages-menu.js" defer></script>
 </body>
 </html>
