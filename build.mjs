@@ -273,7 +273,11 @@ const home = (lang, pkgs) => {
     </section>` : ''}
     </div>
     <section class="relative isolate grid min-h-[max(800px,62vw)] scroll-mt-18 overflow-hidden" id="name">
-      <img class="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_100%]" src="/assets/images/frames.webp" width="2000" height="1250" alt="" loading="lazy">
+      <div class="hold absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <img class="inside h-full w-full object-cover object-[50%_100%]" src="/assets/images/frames.webp" width="2000" height="1250" alt="" loading="lazy">
+        <div class="swing absolute inset-y-0 start-[20%] w-[60%]"></div>
+        <div class="dust absolute inset-0"><i style="left:18%;top:62%;--time:9s;--wait:0s;--side:60px"></i><i style="left:31%;top:48%;--time:12s;--wait:2s;--side:-40px"></i><i style="left:44%;top:70%;--time:10s;--wait:4.5s;--side:30px"></i><i style="left:57%;top:55%;--time:13s;--wait:1s;--side:-70px"></i><i style="left:66%;top:66%;--time:9.5s;--wait:6s;--side:50px"></i><i style="left:78%;top:50%;--time:11s;--wait:3s;--side:-30px"></i><i style="left:86%;top:72%;--time:12.5s;--wait:7.5s;--side:40px"></i><i style="left:25%;top:78%;--time:10.5s;--wait:8s;--side:80px"></i><i style="left:50%;top:44%;--time:14s;--wait:5.5s;--side:-20px"></i><i style="left:71%;top:80%;--time:9s;--wait:9.5s;--side:-60px"></i></div>
+      </div>
       <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,var(--color-night),rgb(0_14_18/.82)_30%,transparent_58%,transparent_80%,var(--color-night))] max-md:bg-[linear-gradient(to_bottom,var(--color-night)_12%,rgb(0_14_18/.88)_46%,transparent_72%,transparent_84%,var(--color-night))]"></div>
       <div class="shell pt-10 text-center">
         <h2 class="poster text-[clamp(52px,8vw,120px)] text-pine">${escape(t.nameTitle)}</h2>
