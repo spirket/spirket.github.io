@@ -44,20 +44,20 @@ const languageLink = (other, name = '') => `${flags[other]}<span class="${name}"
 const pictures = {
   calendar: (t) => `
         <div>
-          <div class="calendar mx-auto w-full max-w-[430px]" data-calendar dir="rtl">
+          <div class="calendar mx-auto w-full max-w-[340px]" data-calendar dir="rtl">
             <div class="relative z-10 flex h-11 items-center justify-around rounded-t-lg bg-print px-16" aria-hidden="true">
               <i class="h-3.5 w-3.5 rounded-full bg-night"></i><i class="h-3.5 w-3.5 rounded-full bg-night"></i>
             </div>
             <div class="stack relative rounded-b-md">
-              <div class="leaf group flex flex-col items-center px-6 pt-6 pb-7 text-night" data-leaf>
-                <p class="font-[Lalezar] text-4xl" data-weekday lang="fa"></p>
-                <p class="font-[Lalezar] text-[clamp(190px,46vw,270px)] leading-[.86] group-data-friday:text-print" data-day lang="fa"></p>
-                <p class="font-[Lalezar] text-4xl" data-month lang="fa"></p>
-                <p class="mt-1 text-lg text-night/75" data-gregorian lang="en" dir="ltr"></p>
+              <div class="leaf group flex flex-col items-center px-6 pt-5 pb-6 text-night" data-leaf>
+                <p class="font-[Lalezar] text-3xl" data-weekday lang="fa"></p>
+                <p class="font-[Lalezar] text-[clamp(150px,38vw,200px)] leading-[.86] group-data-friday:text-print" data-day lang="fa"></p>
+                <p class="font-[Lalezar] text-3xl" data-month lang="fa"></p>
+                <p class="mt-1 text-night/75" data-gregorian lang="en" dir="ltr"></p>
               </div>
             </div>
           </div>
-          <div class="relative mt-12 flex flex-col items-center gap-2">
+          <div class="relative mt-9 flex flex-col items-center gap-2">
             <button type="button" class="min-h-12 rounded-md bg-pine px-5 font-bold text-night transition-colors duration-150 hover:bg-lamp" data-tear>${escape(t.calendar.tear)}</button>
             <button type="button" class="${link} disabled:invisible" data-today disabled>${escape(t.calendar.today)}</button>
           </div>
@@ -99,28 +99,28 @@ const panel = (pkg, lang, own) => {
           <li aria-current="page" lang="en" dir="ltr">${escape(pkg.name)}</li>
         </ol>
       </nav>` : ''}
-      <div class="shell grid grid-cols-[minmax(0,1fr)] items-center gap-x-20 gap-y-14 pb-20 ${own ? 'pt-12 lg:pt-16' : 'pt-24 lg:pt-36'} lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pb-28">${pkg.picture ? pictures[pkg.picture](t) : ''}
-        <div class="max-lg:-order-1">
-          <${h} class="poster text-[clamp(56px,8.4vw,124px)] text-pine rtl:text-right" lang="en" dir="ltr">${escape(pkg.name)}</${h}>
-          <p class="mt-6 max-w-[32em] text-xl leading-relaxed text-white">${escape(pkg.summary[lang])}</p>${pkg.picture === 'calendar' ? `
-          <dl class="mt-10 grid gap-8 sm:grid-cols-2" aria-live="polite">
-            <div><dt class="text-foam">${escape(t.calendar.page)}</dt><dd class="mt-1 text-2xl font-bold"><bdi data-page lang="fa"></bdi></dd></div>
-            <div><dt class="text-foam">${escape(t.calendar.database)}</dt><dd class="mt-1 font-mono text-2xl font-bold tabular-nums rtl:text-right" data-database dir="ltr"></dd></div>
-          </dl>` : ''}
-          <p class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">${pkg.docs ? `
+      <div class="shell grid grid-cols-[minmax(0,1fr)] items-start gap-x-16 gap-y-14 pb-16 ${own ? 'pt-8 lg:pt-10' : 'pt-20 lg:pt-28'} lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:pb-20">
+        <div>
+          <${h} class="poster text-[clamp(44px,6.6vw,96px)] text-pine wrap-anywhere sm:whitespace-nowrap rtl:text-right" lang="en" dir="ltr">${escape(pkg.name)}</${h}>
+          <p class="mt-5 max-w-[34em] text-xl leading-relaxed text-white">${escape(pkg.summary[lang])}</p>
+          <div class="mt-8">${install(pkg, t)}
+          </div>
+          <p class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">${pkg.docs ? `
             <a class="${primary}" href="${escape(pkg.docs[lang])}">${escape(t.docs)}</a>` : ''}${own ? '' : `
             <a class="${link}" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
             <a class="${link}" href="${escape(pkg.repo)}">${escape(t.source)}</a>
           </p>
-        </div>
-      </div>
-      <div class="shell grid grid-cols-[minmax(0,1fr)] gap-x-20 gap-y-14 pb-28 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:pb-36">
-        <div>${install(pkg, t)}
-        </div>${pkg.features ? `
-        <dl class="grid content-between gap-x-10 gap-y-9 sm:grid-cols-2">${each(pkg.features[lang], ([term, text]) => `
-          <div><dt class="poster text-4xl text-pine">${escape(term)}</dt><dd class="mt-3 leading-relaxed text-foam">${escape(text)}</dd></div>`)}
-        </dl>` : ''}
-      </div>
+        </div>${pkg.picture ? `
+        <div class="lg:pt-3">${pictures[pkg.picture](t)}${pkg.picture === 'calendar' ? `
+          <dl class="mx-auto mt-8 grid max-w-[340px] grid-cols-2 gap-6 border-t border-foam/20 pt-6" aria-live="polite">
+            <div><dt class="text-sm text-foam">${escape(t.calendar.page)}</dt><dd class="mt-1 text-lg font-bold"><bdi data-page lang="fa"></bdi></dd></div>
+            <div><dt class="text-sm text-foam">${escape(t.calendar.database)}</dt><dd class="mt-1 font-mono text-lg font-bold tabular-nums rtl:text-right" data-database dir="ltr"></dd></div>
+          </dl>` : ''}
+        </div>` : ''}
+      </div>${pkg.features ? `
+      <dl class="shell grid gap-x-10 gap-y-9 pb-20 sm:grid-cols-2 lg:grid-cols-4 lg:pb-24">${each(pkg.features[lang], ([term, text]) => `
+        <div class="border-t border-foam/20 pt-5"><dt class="poster text-3xl text-pine">${escape(term)}</dt><dd class="mt-3 leading-relaxed text-foam">${escape(text)}</dd></div>`)}
+      </dl>` : ''}
     </article>`;
 };
 
@@ -295,14 +295,14 @@ const one = (pkg, lang, pkgs) => {
   const others = ordered(pkgs).filter((other) => other !== pkg).slice(0, 3);
   return `
   <main id="main">${panel(pkg, lang, true)}
-    <section class="shell pb-28">
-      <dl class="grid gap-x-12 gap-y-8 border-y border-foam/20 py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]">${each(facts, ([term, text, dir]) => `
+    <section class="shell pb-20">
+      <dl class="grid gap-x-12 gap-y-8 border-y border-foam/20 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]">${each(facts, ([term, text, dir]) => `
         <div><dt class="text-foam">${escape(term)}</dt><dd class="mt-1 text-xl font-bold">${dir ? `<bdi dir="${dir}">${escape(text)}</bdi>` : escape(text)}</dd></div>`)}
       </dl>
     </section>${pkg.reliability ? `
-    <section class="shell pb-32">
-      <h2 class="poster max-w-[12em] text-[clamp(44px,6vw,80px)] text-pine">${escape(t.package.reliability)}</h2>
-      <dl class="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">${each(pkg.reliability[lang], ([term, text]) => `
+    <section class="shell pb-24">
+      <h2 class="poster text-[clamp(40px,5vw,68px)] text-pine">${escape(t.package.reliability)}</h2>
+      <dl class="mt-10 grid gap-x-14 gap-y-10 md:grid-cols-2">${each(pkg.reliability[lang], ([term, text]) => `
         <div class="border-t border-foam/20 pt-6"><dt class="text-2xl font-bold">${escape(term)}</dt><dd class="mt-3 max-w-[34em] leading-relaxed text-foam">${escape(text)}</dd></div>`)}
       </dl>
     </section>` : ''}${others.length ? `
