@@ -1,0 +1,153 @@
+{
+  "url": "https://spirket.github.io",
+  "domain": "",
+  "github": "https://github.com/m-negahi",
+  "text": {
+    "en": {
+      "brand": "Spirket",
+      "author": "Made by Morteza Negahi",
+      "skip": "Skip to content",
+      "nav": {
+        "packages": "Packages",
+        "name": "The name",
+        "contribute": "Contribute",
+        "menu": "Menu",
+        "main": "Main"
+      },
+      "title": "Open-source packages for Laravel",
+      "intro": "Built for PHP, Go, and Rust. Free to use under the MIT License.",
+      "see": "See the packages",
+      "hull": "The wooden frame of a ship on a dark shipyard floor, lit by lamps from inside.",
+      "docs": "Read the docs",
+      "source": "View on GitHub",
+      "copy": "Copy",
+      "copied": "Copied",
+      "calendar": {
+        "tear": "Tear off a page",
+        "today": "Back to today",
+        "page": "Your page shows",
+        "database": "Your database stores"
+      },
+      "nameTitle": "What is a spirket?",
+      "nameText": "In a wooden ship, it is the space between two floor timbers. A package should fit your app the same way: into the space, with the frame left alone.",
+      "helpTitle": "Found a bug, or missing something?",
+      "helpText": "Open an issue in the package’s repository. Bug reports, ideas, and pull requests are all welcome.",
+      "issues": "Open an issue for",
+      "authorName": "Morteza Negahi",
+      "seo": {
+        "title": "Spirket: open-source Laravel packages for PHP, Go and Rust",
+        "description": "Free, MIT-licensed packages for Laravel in PHP, Go, and Rust, made by Morteza Negahi. Start with laravel-jalali: Persian (Jalali, Shamsi) dates for models, validation, and queries."
+      },
+      "details": "Package details",
+      "catalog": {
+        "title": "Packages",
+        "intro": "Every package is free to use under the MIT License.",
+        "search": "Search packages",
+        "placeholder": "Name or keyword…",
+        "all": "All",
+        "one": "{n} package",
+        "many": "{n} packages",
+        "none": "No package matches your search.",
+        "clear": "Clear the search",
+        "seeAll": "See all packages",
+        "filter": "Filter by language",
+        "seoTitle": "All packages: Laravel for PHP, Go and Rust | Spirket",
+        "seoDescription": "The full list of Spirket’s open-source Laravel packages. Search by name or keyword, and filter by PHP, Go, or Rust."
+      },
+      "package": {
+        "languages": "Languages",
+        "license": "License",
+        "requires": "Works with",
+        "reliability": "What you can count on",
+        "more": "More packages",
+        "breadcrumb": "Breadcrumb"
+      },
+      "footer": {
+        "packages": "Packages",
+        "project": "Project",
+        "license": "The packages are free to use under the MIT License."
+      },
+      "notFound": {
+        "title": "This page does not exist",
+        "text": "The address may be wrong, or the page has moved.",
+        "home": "Go to the home page"
+      },
+      "language": "Language"
+    },
+    "fa": {
+      "brand": "اسپرکت",
+      "author": "ساختهٔ مرتضی نگهی",
+      "skip": "رفتن به محتوا",
+      "nav": {
+        "packages": "پکیج‌ها",
+        "name": "معنی اسم",
+        "contribute": "مشارکت",
+        "menu": "منو",
+        "main": "اصلی"
+      },
+      "title": "پکیج‌های متن‌باز لاراول",
+      "intro": "برای PHP و Go و Rust. استفاده از همه رایگان است، با مجوز MIT.",
+      "see": "دیدن پکیج‌ها",
+      "hull": "اسکلت چوبی یک کشتی در کارگاهی تاریک که چراغ‌ها از درون روشنش کرده‌اند.",
+      "docs": "خواندن مستندات",
+      "source": "دیدن در گیت‌هاب",
+      "copy": "کپی",
+      "copied": "کپی شد",
+      "calendar": {
+        "tear": "کندن یک برگ",
+        "today": "برگشت به امروز",
+        "page": "صفحهٔ شما نشان می‌دهد",
+        "database": "پایگاه داده نگه می‌دارد"
+      },
+      "nameTitle": "اسپرکت یعنی چه؟",
+      "nameText": "در کشتی چوبی، به فاصلهٔ بین دو تیر کف می‌گویند. پکیج هم باید همین‌طور در برنامه جا بگیرد: در جای خالی، بدون دست زدن به اسکلت.",
+      "helpTitle": "باگی دیدید یا چیزی کم است؟",
+      "helpText": "در مخزن همان پکیج یک issue باز کنید. گزارش باگ، ایده و pull request همه خوش‌آمدند.",
+      "issues": "ثبت issue برای",
+      "authorName": "مرتضی نگهی",
+      "seo": {
+        "title": "اسپرکت: پکیج‌های متن‌باز لاراول برای PHP، Go و Rust",
+        "description": "پکیج‌های رایگان و متن‌باز لاراول برای PHP، Go و Rust با مجوز MIT، ساختهٔ مرتضی نگهی. با laravel-jalali شروع کنید: پکیج تاریخ شمسی (جلالی) برای مدل، اعتبارسنجی و کوئری."
+      },
+      "details": "جزئیات پکیج",
+      "catalog": {
+        "title": "پکیج‌ها",
+        "intro": "استفاده از همهٔ پکیج‌ها رایگان است، با مجوز MIT.",
+        "search": "جست‌وجوی پکیج",
+        "placeholder": "نام یا کلیدواژه…",
+        "all": "همه",
+        "one": "{n} پکیج",
+        "many": "{n} پکیج",
+        "none": "هیچ پکیجی با این جست‌وجو پیدا نشد.",
+        "clear": "پاک کردن جست‌وجو",
+        "seeAll": "دیدن همهٔ پکیج‌ها",
+        "filter": "فیلتر بر اساس زبان",
+        "seoTitle": "همهٔ پکیج‌ها: لاراول برای PHP، Go و Rust | اسپرکت",
+        "seoDescription": "فهرست کامل پکیج‌های متن‌باز لاراول اسپرکت. با نام یا کلیدواژه جست‌وجو کنید و بر اساس PHP، Go یا Rust فیلتر کنید."
+      },
+      "package": {
+        "languages": "زبان‌ها",
+        "license": "مجوز",
+        "requires": "سازگار با",
+        "reliability": "چیزهایی که می‌توانید رویشان حساب کنید",
+        "more": "پکیج‌های دیگر",
+        "breadcrumb": "مسیر صفحه"
+      },
+      "footer": {
+        "packages": "پکیج‌ها",
+        "project": "پروژه",
+        "license": "استفاده از پکیج‌ها رایگان است، با مجوز MIT."
+      },
+      "notFound": {
+        "title": "این صفحه وجود ندارد",
+        "text": "شاید نشانی اشتباه باشد یا صفحه جابه‌جا شده باشد.",
+        "home": "رفتن به صفحهٔ اصلی"
+      },
+      "language": "زبان"
+    }
+  },
+  "author": {
+    "name": "Morteza Negahi",
+    "url": "https://github.com/m-negahi"
+  }
+}

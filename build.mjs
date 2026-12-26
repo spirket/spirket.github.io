@@ -1,0 +1,434 @@
+// Writes the site into dist/ from site.json and packages.json. Run it with: npm run build
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const root = new URL('./', import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), 'utf8');
+
+export const site = JSON.parse(read('site.json'));
+export const packages = JSON.parse(read('packages.json'));
+
+const languages = ['en', 'fa'];
+const origin = site.domain ? `https://${site.domain}` : site.url;
+const prefix = { en: '', fa: '/fa' };
+const locale = { en: 'en_US', fa: 'fa_IR' };
+
+const escape = (text) =>
+  String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const each = (items, render) => items.map(render).join('');
+const number = (n, lang) => new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en').format(n);
+const count = (n, t, lang) => (n === 1 ? t.catalog.one : t.catalog.many).replace('{n}', number(n, lang));
+// Featured packages come first, then the rest by name.
+const ordered = (pkgs) => [...pkgs].sort((a, b) => !!b.featured - !!a.featured || a.name.localeCompare(b.name));
+const packagePath = (pkg, lang) => `${prefix[lang]}/packages/${pkg.name}/`;
+
+const primary = 'inline-flex min-h-13 items-center rounded-md bg-lamp px-6 text-lg font-bold text-night transition-colors duration-150 hover:bg-pine';
+const link = 'inline-flex min-h-11 items-center font-semibold underline decoration-1 underline-offset-[6px] transition-colors duration-150 hover:text-lamp';
+const plain = 'inline-flex min-h-11 items-center font-medium transition-colors duration-150 hover:text-lamp';
+const chip = 'rounded-md bg-night/60 px-2.5 py-1 text-sm font-semibold text-foam ring-1 ring-foam/15';
+const glow = 'bg-[radial-gradient(55%_34%_at_22%_36%,#0f5e68,transparent),linear-gradient(to_bottom,var(--color-night),var(--color-deep)_18%,var(--color-deep)_78%,var(--color-night))] rtl:bg-[radial-gradient(55%_34%_at_78%_36%,#0f5e68,transparent),linear-gradient(to_bottom,var(--color-night),var(--color-deep)_18%,var(--color-deep)_78%,var(--color-night))]';
+
+const mark = `<svg class="h-9 w-9 shrink-0" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3v10c0 8 3 13 8 15M27 3v10c0 8-3 13-8 15" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M13.75 7h4.5v13h-4.5z" fill="#ff9d45"/></svg>`;
+const brand = (t, lang) =>
+  `<a class="flex min-h-11 items-center gap-3 text-pine" href="${prefix[lang]}/">${mark}<span class="poster text-4xl ltr:font-[Big_Shoulders_Stencil]">${escape(t.brand)}</span></a>`;
+
+// Small flags for the language switch. The language's name always stands beside its flag.
+const flags = {
+  fa: `<svg class="h-4 w-6 shrink-0 rounded-[3px] ring-1 ring-white/25" viewBox="0 0 24 16" aria-hidden="true"><path fill="#239f40" d="M0 0h24v5.4H0z"/><path fill="#fff" d="M0 5.4h24v5.2H0z"/><path fill="#da0000" d="M0 10.6h24V16H0z"/><circle cx="12" cy="8" r="1.5" fill="#da0000"/></svg>`,
+  en: `<svg class="h-4 w-6 shrink-0 rounded-[3px] ring-1 ring-white/25" viewBox="0 0 24 16" aria-hidden="true"><path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.3" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="5.4" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3.2" d="M12 0v16M0 8h24"/></svg>`,
+};
+const languageName = { fa: 'فارسی', en: 'English' };
+const languageLink = (other) => `${flags[other]}<span>${languageName[other]}</span>`;
+
+// Pictures that a package can ask for by name with "picture" in packages.json.
+const pictures = {
+  calendar: (t) => `
+        <div>
+          <div class="calendar mx-auto w-full max-w-[430px]" data-calendar dir="rtl">
+            <div class="relative z-10 flex h-11 items-center justify-around rounded-t-lg bg-print px-16" aria-hidden="true">
+              <i class="h-3.5 w-3.5 rounded-full bg-night"></i><i class="h-3.5 w-3.5 rounded-full bg-night"></i>
+            </div>
+            <div class="stack relative rounded-b-md">
+              <div class="leaf group flex flex-col items-center px-6 pt-6 pb-7 text-night" data-leaf>
+                <p class="font-[Lalezar] text-4xl" data-weekday lang="fa"></p>
+                <p class="font-[Lalezar] text-[clamp(190px,46vw,270px)] leading-[.86] group-data-friday:text-print" data-day lang="fa"></p>
+                <p class="font-[Lalezar] text-4xl" data-month lang="fa"></p>
+                <p class="mt-1 text-lg text-night/75" data-gregorian lang="en" dir="ltr"></p>
+              </div>
+            </div>
+          </div>
+          <div class="relative mt-12 flex flex-col items-center gap-2">
+            <button type="button" class="min-h-12 rounded-md bg-pine px-5 font-bold text-night transition-colors duration-150 hover:bg-lamp" data-tear>${escape(t.calendar.tear)}</button>
+            <button type="button" class="${link} disabled:invisible" data-today disabled>${escape(t.calendar.today)}</button>
+          </div>
+        </div>`,
+};
+
+const code = (lines) =>
+  each(lines, ([source, result]) => `<span class="block">${escape(source)}${result ? ` <span class="whitespace-nowrap text-lamp"><span class="text-foam/70">//</span> <bdi>${escape(result)}</bdi></span>` : ''}</span>`);
+
+const install = (pkg, t) => {
+  const entries = Object.entries(pkg.install);
+  const id = (language, kind) => `${pkg.name}-${language.toLowerCase()}-${kind}`;
+  return `
+          <div class="overflow-hidden rounded-xl bg-night ring-1 ring-foam/20">
+            <div class="flex border-b border-foam/20" role="tablist" aria-label="${escape(t.language)}">${each(entries, ([language], i) => `
+              <button type="button" role="tab" id="${id(language, 'tab')}" aria-controls="${id(language, 'panel')}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}" class="min-h-13 flex-1 text-lg font-bold text-foam -outline-offset-4! transition-colors duration-150 hover:text-white aria-selected:bg-deep aria-selected:text-lamp">${escape(language)}</button>`)}
+            </div>${each(entries, ([language, { command, registry, code: lines }], i) => `
+            <div role="tabpanel" id="${id(language, 'panel')}" aria-labelledby="${id(language, 'tab')}"${i ? ' hidden' : ''}>
+              <div class="flex items-center gap-3 border-b border-foam/20 ps-5 sm:ps-7">
+                <code class="min-w-0 flex-1 py-4 font-mono text-[15px] max-sm:text-sm wrap-anywhere rtl:text-right" dir="ltr">${command.split(' ').map((word) => `<span class="inline-block max-w-full">${escape(word)}</span>`).join(' ')}</code>
+                <button type="button" class="min-h-14 shrink-0 px-5 font-semibold text-foam -outline-offset-4! transition-colors duration-150 hover:text-lamp sm:px-7" data-copy="${escape(command)}" data-done="${escape(t.copied)}" aria-label="${escape(`${t.copy}: ${command}`)}" aria-live="polite">${escape(t.copy)}</button>
+              </div>
+              <pre class="overflow-x-auto px-5 py-6 font-mono text-[15px] leading-8 sm:px-7" dir="ltr" tabindex="0" aria-label="${escape(language)}"><code>${code(lines)}</code></pre>
+              <p class="px-5 pb-4 sm:px-7"><a class="${link} text-foam" href="${escape(registry[1])}" dir="ltr">${escape(registry[0])}</a></p>
+            </div>`)}
+          </div>`;
+};
+
+// The panel of one package: on the home page for a featured package, and at the top of its own page.
+const panel = (pkg, lang, own) => {
+  const t = site.text[lang];
+  const h = own ? 'h1' : 'h2';
+  return `
+    <article class="relative overflow-hidden ${glow}" data-package>${own ? `
+      <nav class="shell pt-8" aria-label="${escape(t.package.breadcrumb)}">
+        <ol class="flex flex-wrap items-center gap-x-3 text-foam">
+          <li><a class="${plain} underline decoration-1 underline-offset-[6px]" href="${prefix[lang]}/packages/">${escape(t.catalog.title)}</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" lang="en" dir="ltr">${escape(pkg.name)}</li>
+        </ol>
+      </nav>` : ''}
+      <div class="shell grid grid-cols-[minmax(0,1fr)] items-center gap-x-20 gap-y-14 pb-20 ${own ? 'pt-12 lg:pt-16' : 'pt-24 lg:pt-36'} lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:pb-28">${pkg.picture ? pictures[pkg.picture](t) : ''}
+        <div class="max-lg:-order-1">
+          <${h} class="poster text-[clamp(56px,8.4vw,124px)] text-pine rtl:text-right" lang="en" dir="ltr">${escape(pkg.name)}</${h}>
+          <p class="mt-6 max-w-[32em] text-xl leading-relaxed text-white">${escape(pkg.summary[lang])}</p>${pkg.picture === 'calendar' ? `
+          <dl class="mt-10 grid gap-8 sm:grid-cols-2" aria-live="polite">
+            <div><dt class="text-foam">${escape(t.calendar.page)}</dt><dd class="mt-1 text-2xl font-bold"><bdi data-page lang="fa"></bdi></dd></div>
+            <div><dt class="text-foam">${escape(t.calendar.database)}</dt><dd class="mt-1 font-mono text-2xl font-bold tabular-nums rtl:text-right" data-database dir="ltr"></dd></div>
+          </dl>` : ''}
+          <p class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">${pkg.docs ? `
+            <a class="${primary}" href="${escape(pkg.docs[lang])}">${escape(t.docs)}</a>` : ''}${own ? '' : `
+            <a class="${link}" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
+            <a class="${link}" href="${escape(pkg.repo)}">${escape(t.source)}</a>
+          </p>
+        </div>
+      </div>
+      <div class="shell grid grid-cols-[minmax(0,1fr)] gap-x-20 gap-y-14 pb-28 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:pb-36">
+        <div>${install(pkg, t)}
+        </div>${pkg.features ? `
+        <dl class="grid content-between gap-x-10 gap-y-9 sm:grid-cols-2">${each(pkg.features[lang], ([term, text]) => `
+          <div><dt class="poster text-4xl text-pine">${escape(term)}</dt><dd class="mt-3 leading-relaxed text-foam">${escape(text)}</dd></div>`)}
+        </dl>` : ''}
+      </div>
+    </article>`;
+};
+
+const card = (pkg, lang) => {
+  const used = Object.keys(pkg.install);
+  const words = [pkg.name, pkg.summary.en, pkg.summary.fa, pkg.keywords?.en, pkg.keywords?.fa, ...used].filter(Boolean).join(' ').toLowerCase();
+  return `
+        <li class="[&[hidden]]:hidden" data-languages="${escape(used.join(' '))}" data-words="${escape(words)}">
+          <a class="flex h-full flex-col rounded-xl bg-deep p-7 ring-1 ring-foam/15 transition-colors duration-150 hover:bg-sea hover:ring-foam/40" href="${packagePath(pkg, lang)}">
+            <strong class="poster text-3xl text-pine wrap-anywhere rtl:text-right" lang="en" dir="ltr">${escape(pkg.name)}</strong>
+            <span class="mt-3 flex-1 leading-relaxed text-foam">${escape(pkg.summary[lang])}</span>
+            <span class="mt-6 flex flex-wrap gap-2 rtl:justify-end" dir="ltr">${each(used, (language) => `<span class="${chip}">${escape(language)}</span>`)}</span>
+          </a>
+        </li>`;
+};
+const cards = (pkgs, lang) => `
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-cards>${each(ordered(pkgs), (pkg) => card(pkg, lang))}
+      </ul>`;
+
+// The catalog: search by name or keyword, and filter by language.
+const catalog = (pkgs, lang) => {
+  const t = site.text[lang];
+  const used = [...new Set(pkgs.flatMap((pkg) => Object.keys(pkg.install)))];
+  const filter = (value, label, on) => `
+          <button type="button" class="min-h-11 rounded-md px-4 font-semibold text-foam ring-1 ring-foam/20 transition-colors duration-150 hover:text-white aria-pressed:bg-pine aria-pressed:text-night aria-pressed:ring-pine" data-filter="${escape(value)}" aria-pressed="${on}">${escape(label)}</button>`;
+  return `
+    <section class="shell pb-32" data-catalog data-one="${escape(t.catalog.one)}" data-many="${escape(t.catalog.many)}">
+      <form class="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end" role="search" data-search>
+        <label class="grid gap-2 font-semibold">${escape(t.catalog.search)}
+          <span class="relative block">
+            <svg class="pointer-events-none absolute start-4 top-1/2 h-5 w-5 -translate-y-1/2 text-foam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input class="min-h-13 w-full rounded-md bg-deep ps-12 pe-4 text-[17px] font-normal text-white ring-1 ring-foam/30 placeholder:text-foam/70 focus-visible:ring-lamp" type="search" name="q" placeholder="${escape(t.catalog.placeholder)}" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          </span>
+        </label>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="${escape(t.catalog.filter)}">${filter('', t.catalog.all, true)}${each(used, (language) => filter(language, language, false))}
+        </div>
+      </form>
+      <p class="mt-8 mb-5 text-foam" data-count aria-live="polite">${escape(count(pkgs.length, t, lang))}</p>${cards(pkgs, lang)}
+      <div class="rounded-xl bg-deep px-7 py-12 text-center ring-1 ring-foam/15" data-empty hidden>
+        <p class="text-xl">${escape(t.catalog.none)}</p>
+        <p class="mt-4"><button type="button" class="${link}" data-clear>${escape(t.catalog.clear)}</button></p>
+      </div>
+    </section>`;
+};
+
+const header = (lang, path) => {
+  const t = site.text[lang];
+  const other = lang === 'en' ? 'fa' : 'en';
+  const links = [
+    [`${prefix[lang]}/packages/`, t.nav.packages],
+    [`${prefix[lang]}/#name`, t.nav.name],
+    [`${prefix[lang]}/#contribute`, t.nav.contribute],
+  ];
+  return `
+  <a class="sr-only z-50 rounded-md bg-lamp px-5 py-3 font-bold text-night focus:not-sr-only focus:fixed! focus:top-4 focus:start-4" href="#main">${escape(t.skip)}</a>
+  <header class="sticky top-0 z-40 border-b border-foam/10 bg-night/85 backdrop-blur-md">
+    <div class="shell flex min-h-18 items-center justify-between gap-6">
+      ${brand(t, lang)}
+      <nav class="flex items-center gap-x-8" aria-label="${escape(t.nav.main)}">${each(links, ([href, label]) => `
+        <a class="${plain} max-md:hidden" href="${href}">${escape(label)}</a>`)}
+        <a class="${plain} max-md:hidden" href="${escape(site.github)}" lang="en">GitHub</a>
+        <a class="language ${plain} gap-2.5" href="${prefix[other]}${path}" lang="${other}" hreflang="${other}">${languageLink(other)}</a>
+        <details class="relative md:hidden">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center rounded-md px-4 font-semibold ring-1 ring-foam/30 [&::-webkit-details-marker]:hidden">${escape(t.nav.menu)}</summary>
+          <div class="absolute end-0 top-full mt-3 grid min-w-56 rounded-xl bg-deep p-3 shadow-2xl ring-1 ring-foam/20">${each(links, ([href, label]) => `
+            <a class="${plain} min-h-12 rounded-md px-4 hover:bg-sea" href="${href}">${escape(label)}</a>`)}
+            <a class="${plain} min-h-12 rounded-md px-4 hover:bg-sea" href="${escape(site.github)}" lang="en">GitHub</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>`;
+};
+
+// The closing band asks for contributions; below it are the site's links.
+const footer = (lang, pkgs, own) => {
+  const t = site.text[lang];
+  const other = lang === 'en' ? 'fa' : 'en';
+  const list = ordered(pkgs);
+  const heading = 'font-semibold text-pine';
+  const item = `${plain} text-foam hover:text-white`;
+  return `
+  <footer class="bg-[linear-gradient(to_bottom,var(--color-night),var(--color-sea)_62%)]" id="contribute">
+    <div class="shell grid gap-x-20 gap-y-8 pt-28 pb-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+      <h2 class="poster text-[clamp(48px,7.4vw,112px)] text-pine">${escape(t.helpTitle)}</h2>
+      <div>
+        <p class="max-w-[32em] text-xl leading-relaxed">${escape(t.helpText)}</p>
+        <ul class="mt-7 flex flex-wrap gap-4">${each(own ? [own] : list.filter((pkg) => pkg.featured).slice(0, 2), (pkg) => `
+          <li><a class="${primary}" href="${escape(pkg.repo)}/issues"><span>${escape(t.issues)} <bdi>${escape(pkg.name)}</bdi></span></a></li>`)}
+        </ul>
+      </div>
+    </div>
+    <div class="shell grid gap-x-16 gap-y-10 border-t border-white/15 py-14 md:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,3fr)]">
+      <div>
+        ${brand(t, lang)}
+        <p class="mt-4 max-w-[26em] leading-relaxed">${escape(t.footer.license)}</p>
+        <p class="mt-2">${escape(t.author)}</p>
+      </div>
+      <nav aria-label="${escape(t.footer.packages)}">
+        <h2 class="${heading}">${escape(t.footer.packages)}</h2>
+        <ul class="mt-2">${each(list.slice(0, 5), (pkg) => `
+          <li><a class="${item}" href="${packagePath(pkg, lang)}" lang="en" dir="ltr">${escape(pkg.name)}</a></li>`)}
+          <li><a class="${item}" href="${prefix[lang]}/packages/">${escape(t.catalog.seeAll)}</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="${escape(t.footer.project)}">
+        <h2 class="${heading}">${escape(t.footer.project)}</h2>
+        <ul class="mt-2">
+          <li><a class="${item}" href="${escape(site.github)}" lang="en">GitHub</a></li>
+          <li><a class="${item}" href="${prefix[lang]}/#name">${escape(t.nav.name)}</a></li>
+          <li><a class="${item} gap-2.5" href="${prefix[other]}/" lang="${other}" hreflang="${other}">${languageLink(other)}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>`;
+};
+
+const home = (lang, pkgs) => {
+  const t = site.text[lang];
+  const rest = pkgs.length > 1;
+  return `
+  <div class="relative isolate overflow-hidden">
+    <div class="shell relative z-10 pt-[clamp(48px,7vw,96px)]">
+      <h1 class="poster max-w-[9em] text-[clamp(60px,10.4vw,158px)] text-pine rtl:max-w-[6.2em] rtl:text-[clamp(56px,10vw,150px)]">${escape(t.title)}</h1>
+      <p class="mt-7 max-w-[24em] text-pretty text-xl leading-relaxed text-white">${escape(t.intro)}</p>
+      <p class="mt-8"><a class="${primary}" href="#packages">${escape(t.see)}</a></p>
+    </div>
+    <div class="relative -z-10 -mt-[max(120px,29vw)] max-md:mt-2 max-md:-ms-[62%] max-md:w-[165%]">
+      <img class="mirror h-auto w-full" src="/assets/images/hull.webp" width="2400" height="1350" alt="${escape(t.hull)}" fetchpriority="high">
+      <div class="hull absolute inset-0"></div>
+    </div>
+  </div>
+  <main id="main">
+    <div class="scroll-mt-18" id="packages">${each(pkgs.filter((pkg) => pkg.featured), (pkg) => panel(pkg, lang, false))}${rest ? `
+    <section class="shell pt-6 pb-32">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <h2 class="poster text-[clamp(44px,6vw,80px)] text-pine">${escape(t.catalog.title)}</h2>
+        <a class="${link}" href="${prefix[lang]}/packages/">${escape(t.catalog.seeAll)} (${number(pkgs.length, lang)})</a>
+      </div>${cards(ordered(pkgs).slice(0, 6), lang)}
+    </section>` : ''}
+    </div>
+    <section class="relative isolate grid min-h-[max(800px,62vw)] scroll-mt-18 overflow-hidden" id="name">
+      <img class="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_100%]" src="/assets/images/frames.webp" width="2000" height="1250" alt="" loading="lazy">
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,var(--color-night),rgb(0_14_18/.82)_30%,transparent_58%,transparent_80%,var(--color-night))] max-md:bg-[linear-gradient(to_bottom,var(--color-night)_12%,rgb(0_14_18/.88)_46%,transparent_72%,transparent_84%,var(--color-night))]"></div>
+      <div class="shell pt-10 text-center">
+        <h2 class="poster text-[clamp(52px,8vw,120px)] text-pine">${escape(t.nameTitle)}</h2>
+        <p class="mx-auto mt-6 max-w-[30em] text-balance text-xl leading-relaxed text-white">${escape(t.nameText)}</p>
+      </div>
+    </section>
+  </main>`;
+};
+
+const all = (lang, pkgs) => {
+  const t = site.text[lang];
+  return `
+  <main id="main">
+    <div class="shell pt-[clamp(48px,7vw,96px)] pb-12">
+      <h1 class="poster text-[clamp(60px,10.4vw,158px)] text-pine">${escape(t.catalog.title)}</h1>
+      <p class="mt-6 max-w-[30em] text-xl leading-relaxed text-white">${escape(t.catalog.intro)}</p>
+    </div>${catalog(pkgs, lang)}
+  </main>`;
+};
+
+const one = (pkg, lang, pkgs) => {
+  const t = site.text[lang];
+  const facts = [
+    [t.package.languages, Object.keys(pkg.install).join(', '), 'ltr'],
+    pkg.license && [t.package.license, pkg.license, 'ltr'],
+    pkg.requires && [t.package.requires, pkg.requires[lang]],
+  ].filter(Boolean);
+  const others = ordered(pkgs).filter((other) => other !== pkg).slice(0, 3);
+  return `
+  <main id="main">${panel(pkg, lang, true)}
+    <section class="shell pb-28">
+      <dl class="grid gap-x-12 gap-y-8 border-y border-foam/20 py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]">${each(facts, ([term, text, dir]) => `
+        <div><dt class="text-foam">${escape(term)}</dt><dd class="mt-1 text-xl font-bold">${dir ? `<bdi dir="${dir}">${escape(text)}</bdi>` : escape(text)}</dd></div>`)}
+      </dl>
+    </section>${pkg.reliability ? `
+    <section class="shell pb-32">
+      <h2 class="poster max-w-[12em] text-[clamp(44px,6vw,80px)] text-pine">${escape(t.package.reliability)}</h2>
+      <dl class="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">${each(pkg.reliability[lang], ([term, text]) => `
+        <div class="border-t border-foam/20 pt-6"><dt class="text-2xl font-bold">${escape(term)}</dt><dd class="mt-3 max-w-[34em] leading-relaxed text-foam">${escape(text)}</dd></div>`)}
+      </dl>
+    </section>` : ''}${others.length ? `
+    <section class="shell pb-32">
+      <h2 class="poster mb-10 text-[clamp(44px,6vw,80px)] text-pine">${escape(t.package.more)}</h2>${cards(others, lang)}
+    </section>` : ''}
+  </main>`;
+};
+
+const missing = () => `
+  <main class="shell grid min-h-[70vh] content-center gap-14 py-24 md:grid-cols-2" id="main">${each(languages, (lang) => `
+    <div lang="${lang}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}">
+      <h1 class="poster text-[clamp(44px,6vw,80px)] text-pine">${escape(site.text[lang].notFound.title)}</h1>
+      <p class="mt-5 text-xl">${escape(site.text[lang].notFound.text)}</p>
+      <p class="mt-8"><a class="${primary}" href="${prefix[lang]}/">${escape(site.text[lang].notFound.home)}</a></p>
+    </div>`)}
+  </main>`;
+
+// Every page of the site: its address without the language, and what goes in it.
+export const routes = (pkgs = packages) => [
+  {
+    path: '/',
+    body: (lang) => home(lang, pkgs),
+    seo: (t) => t.seo,
+    data: (lang, t, url) => [
+      { '@type': 'WebSite', '@id': `${origin}/#site`, url: `${origin}/`, name: site.text.en.brand, alternateName: site.text.fa.brand, inLanguage: languages, description: t.seo.description, publisher: { '@id': `${origin}/#author` } },
+      { '@type': 'Person', '@id': `${origin}/#author`, name: site.author.name, alternateName: site.text.fa.authorName, url: site.author.url, sameAs: [site.github] },
+    ],
+  },
+  {
+    path: '/packages/',
+    body: (lang) => all(lang, pkgs),
+    seo: (t) => ({ title: t.catalog.seoTitle, description: t.catalog.seoDescription }),
+    data: (lang, t, url) => [
+      { '@type': 'CollectionPage', url, name: t.catalog.title, inLanguage: lang, isPartOf: { '@id': `${origin}/#site` } },
+      { '@type': 'ItemList', numberOfItems: pkgs.length, itemListElement: ordered(pkgs).map((pkg, i) => ({ '@type': 'ListItem', position: i + 1, name: pkg.name, url: origin + packagePath(pkg, lang) })) },
+    ],
+  },
+  ...pkgs.map((pkg) => ({
+    path: `/packages/${pkg.name}/`,
+    pkg,
+    body: (lang) => one(pkg, lang, pkgs),
+    seo: (t, lang) => pkg.seo?.[lang] ?? { title: `${pkg.name} | ${t.brand}`, description: pkg.summary[lang] },
+    data: (lang, t, url) => [
+      { '@type': 'SoftwareSourceCode', url, name: pkg.name, description: pkg.summary[lang], inLanguage: lang, codeRepository: pkg.repo, programmingLanguage: Object.keys(pkg.install), ...(pkg.license && { license: `https://spdx.org/licenses/${pkg.license}.html` }), author: { '@id': `${origin}/#author` }, isPartOf: { '@id': `${origin}/#site` } },
+      { '@type': 'BreadcrumbList', itemListElement: [[t.brand, `${prefix[lang]}/`], [t.catalog.title, `${prefix[lang]}/packages/`], [pkg.name, packagePath(pkg, lang)]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: origin + item })) },
+    ],
+  })),
+];
+
+export const body = (route, lang, pkgs = packages) =>
+  `${header(lang, route.path)}${route.body(lang)}${footer(lang, pkgs, route.pkg)}`;
+
+const head = ({ lang, title, description, url, alternates, data, preload = '', index = true }) => `<!DOCTYPE html>
+<html lang="${lang}" dir="${lang === 'fa' ? 'rtl' : 'ltr'}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escape(title)}</title>
+  <meta name="description" content="${escape(description)}">
+  <meta name="author" content="${escape(site.text[lang].authorName)}">
+  <meta name="theme-color" content="#000e12">${index ? `
+  <link rel="canonical" href="${url}">${alternates}` : `
+  <meta name="robots" content="noindex">`}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${escape(site.text[lang].brand)}">
+  <meta property="og:locale" content="${locale[lang]}">
+  <meta property="og:locale:alternate" content="${locale[lang === 'en' ? 'fa' : 'en']}">
+  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${origin}/assets/images/share-${lang}.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escape(site.text[lang].hull)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/icon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/${lang === 'fa' ? 'lalezar' : 'big-shoulders'}.woff2" as="font" type="font/woff2" crossorigin>${preload}
+  <link rel="stylesheet" href="/assets/style.css">${data ? `
+  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': data }).replace(/</g, '\\u003c')}</script>` : ''}
+</head>
+<body class="overflow-x-clip bg-night text-[17px] text-white antialiased">`;
+
+const foot = `
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
+`;
+
+export const page = (route, lang, pkgs = packages) => {
+  const t = site.text[lang];
+  const url = `${origin}${prefix[lang]}${route.path}`;
+  const alternates = [...languages.map((l) => [l, l]), ['x-default', 'en']]
+    .map(([code, l]) => `\n  <link rel="alternate" hreflang="${code}" href="${origin}${prefix[l]}${route.path}">`)
+    .join('');
+  const preload = route.path === '/' ? `\n  <link rel="preload" href="/assets/images/hull.webp" as="image" type="image/webp" fetchpriority="high">` : '';
+  return head({ lang, ...route.seo(t, lang), url, alternates, preload, data: route.data(lang, t, url) }) + body(route, lang, pkgs) + foot;
+};
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const dist = new URL('dist/', root);
+  const write = (path, text) => {
+    mkdirSync(new URL('.', new URL(path, dist)), { recursive: true });
+    writeFileSync(new URL(path, dist), text);
+  };
+  rmSync(dist, { recursive: true, force: true });
+  mkdirSync(dist);
+  cpSync(new URL('assets/', root), new URL('assets/', dist), { recursive: true });
+  cpSync(new URL('src/site.js', root), new URL('assets/site.js', dist));
+
+  const pages = routes();
+  for (const route of pages) for (const lang of languages) write(`${prefix[lang].slice(1)}${route.path}index.html`.replace(/^\//, ''), page(route, lang));
+  write('404.html', head({ lang: 'en', title: `${site.text.en.notFound.title} | ${site.text.en.brand}`, description: site.text.en.notFound.text, url: `${origin}/404.html`, index: false }) + header('en', '/') + missing() + footer('en', packages) + foot);
+
+  const today = new Date().toISOString().slice(0, 10);
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${pages.flatMap((route) => languages.map((lang) => `  <url>
+    <loc>${origin}${prefix[lang]}${route.path}</loc>
+    <lastmod>${today}</lastmod>
+${[...languages.map((l) => [l, l]), ['x-default', 'en']].map(([code, l]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${origin}${prefix[l]}${route.path}"/>`).join('\n')}
+  </url>`)).join('\n')}
+</urlset>
+`);
+  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+  write('site.webmanifest', JSON.stringify({ name: site.text.en.brand, short_name: site.text.en.brand, start_url: '/', display: 'browser', background_color: '#000e12', theme_color: '#000e12', icons: [{ src: '/assets/images/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 2));
+  console.log(`Built ${pages.length * languages.length} pages for ${packages.length} package(s) into dist/`);
+}

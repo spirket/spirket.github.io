@@ -1,0 +1,38 @@
+# Spirket
+
+The website that lists our open-source packages, in English and Persian.
+
+It has a home page, a catalog at `/packages/` with search and a language filter, and a page for each package. Every page exists in both languages, with its own title, description and structured data for search engines.
+
+## Add a package
+
+Add an entry to `packages.json` and push to `main`. The site publishes itself, and the package gets its own page, a card in the catalog and a line in the sitemap.
+
+- `name`, `repo`, `summary` and `install` are required. `install` holds, for each language, the `command`, the `registry` link and a few lines of `code` with their results.
+- `docs` is the documentation link in each language.
+- `keywords` are extra words that the catalog search finds, in each language.
+- `seo` is the page's title and description for search engines, in each language. Without it, the name and the summary are used.
+- `license`, `requires`, `features` and `reliability` fill the package's page.
+- `"featured": true` also shows the package's panel on the home page.
+- `picture` is optional. `"calendar"` shows the tear-off Jalali calendar. The pictures are in `build.mjs`.
+
+## Build it on your computer
+
+Node 22 or newer:
+
+```
+npm install
+npm run build
+```
+
+The result is in `dist/`. The links start at the root of the site, so serve that folder, for example with `npx serve dist`.
+
+## Change the address
+
+The address without a custom domain is `url` in `site.json`.
+
+For your own domain, put the domain in `domain` in `site.json`, then set the same domain in the repository under Settings, Pages, and add the DNS records that GitHub shows.
+
+## After the first publish
+
+Add the site to Google Search Console and Bing Webmaster Tools, and submit `sitemap.xml` there.

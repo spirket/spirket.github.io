@@ -1,0 +1,188 @@
+[
+  {
+    "name": "laravel-jalali",
+    "featured": true,
+    "picture": "calendar",
+    "repo": "https://github.com/m-negahi/laravel-jalali",
+    "docs": {
+      "en": "https://m-negahi.github.io/laravel-jalali/",
+      "fa": "https://m-negahi.github.io/laravel-jalali/fa/"
+    },
+    "summary": {
+      "en": "Persian calendar dates in your models, forms, and queries. The database stays Gregorian.",
+      "fa": "مدل‌ها، فرم‌ها و کوئری‌ها با تاریخ شمسی کار می‌کنند و پایگاه داده میلادی می‌ماند."
+    },
+    "install": {
+      "PHP": {
+        "command": "composer require m-negahi/laravel-jalali",
+        "registry": [
+          "Packagist",
+          "https://packagist.org/packages/m-negahi/laravel-jalali"
+        ],
+        "code": [
+          [
+            "$date = JalaliDate::of(1405, 10, 5);",
+            ""
+          ],
+          [
+            "$date->addDays(30);",
+            "1405-11-05"
+          ],
+          [
+            "$date->endOfMonth();",
+            "1405-10-30"
+          ],
+          [
+            "JalaliDate::of(1405, 10, 16)->holiday();",
+            "مبعث پیامبر اکرم (ص)"
+          ]
+        ]
+      },
+      "Go": {
+        "command": "go get github.com/m-negahi/laravel-jalali",
+        "registry": [
+          "pkg.go.dev",
+          "https://pkg.go.dev/github.com/m-negahi/laravel-jalali"
+        ],
+        "code": [
+          [
+            "date := jalali.D(1405, 10, 5)",
+            ""
+          ],
+          [
+            "date.AddDays(30)",
+            "1405-11-05"
+          ],
+          [
+            "date.EndOfMonth()",
+            "1405-10-30"
+          ],
+          [
+            "jalali.D(1405, 10, 16).Holiday()",
+            "مبعث پیامبر اکرم (ص)"
+          ]
+        ]
+      },
+      "Rust": {
+        "command": "cargo add laravel-jalali",
+        "registry": [
+          "crates.io",
+          "https://crates.io/crates/laravel-jalali"
+        ],
+        "code": [
+          [
+            "let date = jalali!(1405/10/5);",
+            ""
+          ],
+          [
+            "date.add_days(30);",
+            "1405-11-05"
+          ],
+          [
+            "date.end_of_month();",
+            "1405-10-30"
+          ],
+          [
+            "jalali!(1405/10/16).holiday();",
+            "Some(\"مبعث پیامبر اکرم (ص)\")"
+          ]
+        ]
+      }
+    },
+    "features": {
+      "en": [
+        [
+          "Models",
+          "A Jalali field type takes the place of the accessor and the mutator."
+        ],
+        [
+          "Validation",
+          "19 rules, with messages in Persian and Arabic."
+        ],
+        [
+          "Queries",
+          "Filter or count by Jalali day, week, month, quarter, or year, and keep the column’s index."
+        ],
+        [
+          "Holidays",
+          "Iran’s official holidays from 1403 to 1406, and working-day calculations."
+        ]
+      ],
+      "fa": [
+        [
+          "مدل",
+          "یک نوع فیلد شمسی جای accessor و mutator را می‌گیرد."
+        ],
+        [
+          "اعتبارسنجی",
+          "۱۹ قانون، با پیام فارسی و عربی."
+        ],
+        [
+          "کوئری",
+          "فیلتر و شمارش با روز، هفته، ماه، فصل یا سال شمسی، بدون از دست دادن ایندکس ستون."
+        ],
+        [
+          "تعطیلات",
+          "تعطیلات رسمی ایران از ۱۴۰۳ تا ۱۴۰۶ و محاسبهٔ روزهای کاری."
+        ]
+      ]
+    },
+    "license": "MIT",
+    "requires": {
+      "en": "Laravel 10 to 13 for PHP, Laravel Go, and Laravel Rust",
+      "fa": "لاراول ۱۰ تا ۱۳ برای PHP، لاراول گو و لاراول راست"
+    },
+    "keywords": {
+      "en": "jalali shamsi persian iranian calendar date dates holidays validation",
+      "fa": "تاریخ شمسی جلالی هجری تقویم فارسی تعطیلات اعتبارسنجی"
+    },
+    "seo": {
+      "en": {
+        "title": "laravel-jalali: Jalali (Shamsi) dates for Laravel | Spirket",
+        "description": "A Jalali (Shamsi, Persian) date package for Laravel in PHP, Go, and Rust: model fields, 19 validation rules, queries by Jalali month, and Iran’s official holidays. MIT licensed."
+      },
+      "fa": {
+        "title": "laravel-jalali: پکیج تاریخ شمسی (جلالی) لاراول | اسپرکت",
+        "description": "پکیج تاریخ شمسی (جلالی) برای لاراول در PHP، Go و Rust: فیلد مدل، ۱۹ قانون اعتبارسنجی، کوئری بر اساس ماه شمسی و تعطیلات رسمی ایران. با مجوز MIT."
+      }
+    },
+    "reliability": {
+      "en": [
+        [
+          "No hidden state",
+          "Dates never change in place, and a request’s time zone and language are arguments. One request can’t change the dates of another."
+        ],
+        [
+          "No silent surprises",
+          "Creating or reading a day that isn’t in the calendar is an error, never a neighbouring day. A Gregorian date in a Jalali field is refused."
+        ],
+        [
+          "Your data stays standard",
+          "Columns are Gregorian DATE and TIMESTAMP, so reports, replicas, and other services read them without this package."
+        ],
+        [
+          "Checked in the open",
+          "The tests run on SQLite, PostgreSQL, and MySQL, in Go, Rust, and PHP, for every push."
+        ]
+      ],
+      "fa": [
+        [
+          "بدون وضعیت پنهان",
+          "تاریخ‌ها در جا عوض نمی‌شوند و منطقهٔ زمانی و زبان هر درخواست آرگومان هستند. هیچ درخواستی تاریخ درخواست دیگر را عوض نمی‌کند."
+        ],
+        [
+          "بدون خطای خاموش",
+          "ساختن یا خواندن روزی که در تقویم نیست خطاست و به روز کناری تبدیل نمی‌شود. تاریخ میلادی در فیلد شمسی رد می‌شود."
+        ],
+        [
+          "دادهٔ استاندارد",
+          "ستون‌ها DATE و TIMESTAMP میلادی هستند، پس گزارش‌ها، replicaها و سرویس‌های دیگر بدون این پکیج آن‌ها را می‌خوانند."
+        ],
+        [
+          "تست در هر تغییر",
+          "تست‌ها با هر push روی SQLite، PostgreSQL و MySQL، در Go، Rust و PHP، اجرا می‌شوند."
+        ]
+      ]
+    }
+  }
+]

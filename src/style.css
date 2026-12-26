@@ -1,0 +1,69 @@
+@import "tailwindcss" source(none);
+@source "../build.mjs";
+@source "./site.js";
+
+@font-face { font-family: "Big Shoulders Stencil"; src: url(fonts/big-shoulders-stencil.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Big Shoulders"; src: url(fonts/big-shoulders.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Lalezar; src: url(fonts/lalezar.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Vazirmatn; src: url(fonts/vazirmatn-arabic.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Vazirmatn; src: url(fonts/vazirmatn-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026; }
+@font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+
+@theme {
+  --color-night: #000e12;
+  --color-deep: #05232a;
+  --color-sea: #0b4c55;
+  --color-foam: #a9c6c8;
+  --color-pine: #f6e3c5;
+  --color-lamp: #ff9d45;
+  --color-paper: #fffaf0;
+  --color-print: #cf2f1b;
+  --font-display: "Big Shoulders", Lalezar, Impact, sans-serif;
+  --font-body: "Schibsted Grotesk", Vazirmatn, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Vazirmatn, ui-monospace, monospace;
+}
+
+@layer base {
+  html { color-scheme: dark; background: var(--color-night); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body, [lang] { font-family: var(--font-body); }
+  [lang="en"] { --font-body: "Schibsted Grotesk", Vazirmatn, system-ui, sans-serif; --font-display: "Big Shoulders", Lalezar, Impact, sans-serif; }
+  [lang="fa"] { --font-body: Vazirmatn, Tahoma, sans-serif; --font-display: Lalezar, Vazirmatn, sans-serif; }
+  :focus-visible { outline: 3px solid var(--color-lamp); outline-offset: 4px; }
+  button { cursor: pointer; touch-action: manipulation; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { animation: none !important; transition: none !important; }
+  }
+}
+
+/* Poster lettering: condensed capitals in English, Lalezar in Persian. */
+@utility poster {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  &:lang(fa) { font-weight: 400; line-height: 1.12; letter-spacing: 0; }
+}
+@utility shell { width: min(1320px, 100%); margin-inline: auto; padding-inline: clamp(20px, 4.5vw, 64px); }
+
+/* The hull is one picture for both languages; Persian reads from the other side, so it is mirrored. */
+.hull { background: linear-gradient(to bottom, var(--color-night), transparent 22%, transparent 80%, var(--color-night)); }
+[dir="rtl"] .mirror { transform: scaleX(-1); }
+
+/* The tear-off calendar */
+.calendar { filter: drop-shadow(0 40px 50px rgb(0 0 0 / 0.55)); }
+.calendar .leaf {
+  background: linear-gradient(to bottom, #e9dcc4, var(--color-paper) 9%);
+  border-radius: 0 0 6px 6px;
+  backface-visibility: hidden;
+}
+.calendar .stack { box-shadow: 0 4px 0 -1px #efe3cd, 0 5px 0 -1px #cdbfa6, 0 9px 0 -2px #efe3cd, 0 10px 0 -2px #c5b69c, 0 14px 0 -3px #e6d9c1; }
+.calendar .torn { transform-origin: 20% 0; animation: tear 0.75s cubic-bezier(0.5, 0, 0.8, 0.6) forwards; }
+@keyframes tear {
+  25% { transform: translateY(6px) rotate(3deg); }
+  70% { opacity: 1; }
+  100% { transform: translate(-12%, 130%) rotate(-24deg); opacity: 0; }
+}

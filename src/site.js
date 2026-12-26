@@ -1,0 +1,164 @@
+{
+  const plusDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, 12);
+  const iso = (date) => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  const persian = (options) => new Intl.DateTimeFormat('fa-IR-u-ca-persian', options);
+  const part = (date, type) =>
+    persian({ day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }).formatToParts(date).find((p) => p.type === type).value;
+
+  // Sets up everything inside root: the calendars, the language tabs and the catalog.
+  const start = (root = document) => {
+    root.querySelectorAll('[data-calendar]').forEach((calendar) => {
+      const leaf = calendar.querySelector('[data-leaf]');
+      const root = calendar.closest('[data-package]');
+      const tear = root.querySelector('[data-tear]');
+      const back = root.querySelector('[data-today]');
+      const today = plusDays(new Date(), 0);
+      let shown = today;
+
+      const draw = () => {
+        const text = {
+          weekday: part(shown, 'weekday'),
+          day: part(shown, 'day'),
+          month: `${part(shown, 'month')} ${part(shown, 'year')}`,
+          gregorian: new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(shown),
+        };
+        for (const [name, value] of Object.entries(text)) leaf.querySelector(`[data-${name}]`).textContent = value;
+        leaf.toggleAttribute('data-friday', shown.getDay() === 5);
+        root.querySelector('[data-page]').textContent = `${text.weekday} ${text.day} ${text.month}`;
+        root.querySelector('[data-database]').textContent = iso(shown);
+        back.disabled = +shown === +today;
+      };
+
+      tear.addEventListener('click', () => {
+        calendar.querySelector('.torn')?.remove();
+        const torn = leaf.cloneNode(true);
+        torn.classList.add('torn', 'absolute', 'inset-0');
+        torn.setAttribute('aria-hidden', 'true');
+        leaf.after(torn);
+        setTimeout(() => torn.remove(), 760);
+        shown = plusDays(shown, 1);
+        draw();
+      });
+      back.addEventListener('click', () => {
+        shown = today;
+        draw();
+        tear.focus();
+      });
+      draw();
+    });
+
+    // Language tabs, with the arrow keys that a tab list needs.
+    root.querySelectorAll('[role=tablist]').forEach((list) => {
+      const tabs = [...list.querySelectorAll('[role=tab]')];
+      const select = (tab) =>
+        tabs.forEach((other) => {
+          const on = other === tab;
+          other.setAttribute('aria-selected', on);
+          other.tabIndex = on ? 0 : -1;
+          document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
+        });
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', (event) => {
+          const forward = getComputedStyle(list).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+          const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+          const next = { Home: tabs[0], End: tabs.at(-1) }[event.key] ?? (step && tabs.at((index + (event.key === forward ? 1 : -1)) % tabs.length));
+          if (!next) return;
+          event.preventDefault();
+          select(next);
+          next.focus();
+        });
+      });
+    });
+
+    // The catalog: the search words and the language filter work together, and stay in the address.
+    root.querySelectorAll('[data-catalog]').forEach((catalog) => {
+      const input = catalog.querySelector('input[type=search]');
+      const filters = [...catalog.querySelectorAll('[data-filter]')];
+      const rows = [...catalog.querySelectorAll('[data-cards] > li')];
+      const total = catalog.querySelector('[data-count]');
+      const fa = document.documentElement.lang === 'fa' || catalog.closest('[lang]')?.lang === 'fa';
+      let language = '';
+
+      const apply = (remember = true) => {
+        const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let shown = 0;
+        for (const row of rows) {
+          const match = (!language || row.dataset.languages.split(' ').includes(language)) && words.every((word) => row.dataset.words.includes(word));
+          row.hidden = !match;
+          shown += match;
+        }
+        filters.forEach((button) => button.setAttribute('aria-pressed', button.dataset.filter === language));
+        const number = new Intl.NumberFormat(fa ? 'fa-IR' : 'en').format(shown);
+        total.textContent = (shown === 1 ? catalog.dataset.one : catalog.dataset.many).replace('{n}', number);
+        catalog.querySelector('[data-cards]').hidden = !shown;
+        catalog.querySelector('[data-empty]').hidden = !!shown;
+        if (!remember) return;
+        const query = new URLSearchParams();
+        if (input.value.trim()) query.set('q', input.value.trim());
+        if (language) query.set('language', language);
+        try {
+          history.replaceState(null, '', `${location.pathname}${query.size ? `?${query}` : ''}`);
+        } catch {
+          // The address can't always be changed; the list still works.
+        }
+      };
+
+      const asked = new URLSearchParams(location.search);
+      input.value = asked.get('q') ?? '';
+      if (filters.some((button) => button.dataset.filter === asked.get('language'))) language = asked.get('language');
+      apply(false);
+
+      input.addEventListener('input', () => apply());
+      catalog.querySelector('[data-search]').addEventListener('submit', (event) => event.preventDefault());
+      filters.forEach((button) =>
+        button.addEventListener('click', () => {
+          language = button.dataset.filter;
+          apply();
+        }),
+      );
+      catalog.querySelector('[data-clear]').addEventListener('click', () => {
+        input.value = '';
+        language = '';
+        apply();
+        input.focus();
+      });
+    });
+  };
+
+  document.addEventListener('click', async ({ target }) => {
+    const copy = target.closest('[data-copy]');
+    if (copy && !copy.dataset.label) {
+      try {
+        await navigator.clipboard.writeText(copy.dataset.copy);
+      } catch {
+        // Without clipboard access, select the command so that it can be copied by hand.
+        getSelection().selectAllChildren(copy.previousElementSibling);
+        return;
+      }
+      copy.dataset.label = copy.textContent;
+      copy.textContent = copy.dataset.done;
+      setTimeout(() => {
+        copy.textContent = copy.dataset.label;
+        delete copy.dataset.label;
+      }, 1600);
+    }
+  });
+
+  // Close the phone menu after a choice, or with Escape.
+  document.addEventListener('click', ({ target }) => {
+    document.querySelectorAll('header details[open]').forEach((menu) => {
+      if (!menu.contains(target) || target.closest('a')) menu.open = false;
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('header details[open]').forEach((menu) => {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  });
+
+  window.spirket = { start };
+  start();
+}
