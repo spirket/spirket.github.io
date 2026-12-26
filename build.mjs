@@ -65,6 +65,25 @@ const pictures = {
             <button type="button" class="${link} disabled:invisible" data-today disabled>${escape(t.calendar.today)}</button>
           </div>
         </div>`,
+  message: (t) => {
+    const row = (name, part, value) => `
+            <li class="flex min-h-12 items-center gap-3 rounded-full bg-night px-5 py-2 text-[15px] ring-1 ring-foam/25"><span class="shrink-0 font-mono text-foam/70" dir="ltr">${name}</span><span class="font-bold text-lamp" ${part}>${escape(value)}</span></li>`;
+    const [first, second, result] = t.message.states[0];
+    return `
+        <div class="mx-auto w-full max-w-[380px]" data-failover="${escape(JSON.stringify(t.message.states))}">
+          <p class="font-bold text-pine">${escape(t.message.title)}</p>
+          <div class="mt-3 rounded-2xl rounded-ee-sm bg-paper px-5 py-4 text-night">
+            <p class="font-[Vazirmatn] text-xl font-bold" lang="fa" dir="rtl">کد ورود شما: 4821</p>
+            <p class="mt-1 font-mono text-sm text-night/65" dir="ltr">09121234567</p>
+          </div>
+          <div aria-live="polite">
+            <ol class="mt-6 grid gap-3">${row('kavenegar', 'data-failover-first', first)}${row('smsir', 'data-failover-second', second)}
+            </ol>
+            <p class="mt-5 min-h-[3.5rem] text-center font-bold text-pine" data-failover-result>${escape(result)}</p>
+          </div>
+          <p class="mt-3 text-center"><button type="button" class="min-h-12 rounded-md bg-pine px-5 font-bold text-night transition-colors duration-150 hover:bg-lamp" data-failover-next>${escape(t.message.next)}</button></p>
+        </div>`;
+  },
   slug: (t, pkg) => {
     const titles = [
       ['قیمت طلا در ۱۴۰۵', 'قیمت-طلا-در-1405', 'gheymat-tala-dar-1405'],

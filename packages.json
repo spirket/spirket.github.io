@@ -367,5 +367,183 @@
     "heading": {
       "fa": "ساخت اسلاگ فارسی در لاراول"
     }
+  },
+  {
+    "name": "laravel-payamak",
+    "featured": true,
+    "picture": "message",
+    "repo": "https://github.com/spirket/laravel-payamak",
+    "docs": {
+      "en": "https://spirket.github.io/laravel-payamak/",
+      "fa": "https://spirket.github.io/laravel-payamak/fa/"
+    },
+    "sitemap": "https://spirket.github.io/laravel-payamak/sitemap.xml",
+    "summary": {
+      "en": "Text messages through 16 Iranian providers for Laravel, with failover, templates, and a fake provider for development.",
+      "fa": "پیامک از طریق ۱۶ سرویس ایرانی برای لاراول، با جایگزین خودکار، پترن و سرویس fake برای زمان توسعه."
+    },
+    "install": {
+      "PHP": {
+        "command": "composer require spirket/laravel-payamak",
+        "registry": [
+          "Packagist",
+          "https://packagist.org/packages/spirket/laravel-payamak"
+        ],
+        "code": [
+          [
+            "Payamak::to('09121234567')->send('سفارش شما ارسال شد.');",
+            ""
+          ],
+          [
+            "Payamak::to($mobile)->template('login', ['code' => 4821]);",
+            ""
+          ],
+          [
+            "Payamak::to($mobile)->failover('smsir', 'niksms')->send($text);",
+            ""
+          ]
+        ]
+      },
+      "Go": {
+        "command": "go get github.com/spirket/laravel-payamak",
+        "registry": [
+          "pkg.go.dev",
+          "https://pkg.go.dev/github.com/spirket/laravel-payamak"
+        ],
+        "code": [
+          [
+            "payamak.To(\"09121234567\").Send(ctx, \"سفارش شما ارسال شد.\")",
+            ""
+          ],
+          [
+            "payamak.To(mobile).Template(ctx, \"login\", payamak.Vars{\"code\": \"4821\"})",
+            ""
+          ],
+          [
+            "payamak.To(mobile).Failover(payamak.SMSIR, payamak.NikSMS).Send(ctx, text)",
+            ""
+          ]
+        ]
+      },
+      "Rust": {
+        "command": "cargo add laravel-payamak",
+        "registry": [
+          "crates.io",
+          "https://crates.io/crates/laravel-payamak"
+        ],
+        "code": [
+          [
+            "to(\"09121234567\").send(\"سفارش شما ارسال شد.\").await?",
+            ""
+          ],
+          [
+            "to(mobile).template(\"login\", [(\"code\", 4821)]).await?",
+            ""
+          ],
+          [
+            "to(mobile).failover([\"smsir\", \"niksms\"]).send(text).await?",
+            ""
+          ]
+        ]
+      }
+    },
+    "features": {
+      "en": [
+        [
+          "Providers",
+          "One way to send through Kavenegar, sms.ir, Melipayamak, and 13 more. Change the provider in .env, not in the code."
+        ],
+        [
+          "Failover",
+          "When a provider refuses a message or is down, the next one sends it. You turn it on by listing the next providers."
+        ],
+        [
+          "Templates",
+          "One name of your own for a template at every provider, for login codes and orders."
+        ],
+        [
+          "Development",
+          "The fake provider sends nothing and shows every message on a page, so you read a login code without a phone."
+        ]
+      ],
+      "fa": [
+        [
+          "سرویس‌ها",
+          "یک روش ارسال برای کاوه‌نگار، sms.ir، ملی‌پیامک و ۱۳ سرویس دیگر. سرویس را در ‎.env‎ عوض می‌کنید، نه در کد."
+        ],
+        [
+          "جایگزین خودکار",
+          "اگر سرویسی پیام را رد کند یا قطع باشد، سرویس بعدی آن را می‌فرستد. با نوشتن سرویس‌های بعدی روشن می‌شود."
+        ],
+        [
+          "پترن",
+          "یک اسم دلخواه برای پترن در همه‌ی سرویس‌ها، برای کد ورود و سفارش."
+        ],
+        [
+          "زمان توسعه",
+          "سرویس fake چیزی نمی‌فرستد و همه‌ی پیام‌ها را در یک صفحه نشان می‌دهد، پس کد ورود را بدون گوشی می‌بینید."
+        ]
+      ]
+    },
+    "license": "MIT",
+    "requires": {
+      "en": "Laravel 10 to 13 for PHP, Laravel Go, and Laravel Rust",
+      "fa": "لاراول ۱۰ تا ۱۳ برای PHP، لاراول گو و لاراول راست"
+    },
+    "keywords": {
+      "en": "sms text message payamak kavenegar smsir melipayamak farapayamak ghasedak ippanel otp login code failover notification",
+      "fa": "پیامک اس‌ام‌اس کاوه‌نگار ملی‌پیامک فراپیامک قاصدک کد ورود پترن نوتیفیکیشن جایگزین"
+    },
+    "seo": {
+      "en": {
+        "title": "laravel-payamak: Iranian SMS for Laravel | Spirket",
+        "description": "Text messages through Kavenegar, sms.ir, Melipayamak, and 13 more Iranian providers for Laravel in PHP, Go, and Rust, with failover, templates, and a fake provider. MIT licensed."
+      },
+      "fa": {
+        "title": "laravel-payamak: پکیج پیامک لاراول | اسپرکت",
+        "description": "ارسال پیامک از طریق کاوه‌نگار، sms.ir، ملی‌پیامک و ۱۳ سرویس ایرانی دیگر برای لاراول در PHP، Go و Rust، با جایگزین خودکار، پترن و سرویس fake. با مجوز MIT."
+      }
+    },
+    "reliability": {
+      "en": [
+        [
+          "Honest about the tests",
+          "The tests run against fake servers built from each provider’s documentation. No real account was used, so try your provider before you go live."
+        ],
+        [
+          "Careful about duplicates",
+          "When an answer never comes, the message may have been sent, so failover stops unless you allow duplicates."
+        ],
+        [
+          "Keys stay out of logs",
+          "Keys and passwords never go into an error or the log."
+        ],
+        [
+          "The same in three languages",
+          "Go, Rust, and PHP are tested on the same requests and answers."
+        ]
+      ],
+      "fa": [
+        [
+          "روراست دربارهٔ تست‌ها",
+          "تست‌ها روی سرورهای ساختگی اجرا می‌شوند که از روی مستندات هر سرویس ساخته شده‌اند. با حساب واقعی تست نشده است، پس قبل از استفاده‌ی واقعی سرویس خودتان را امتحان کنید."
+        ],
+        [
+          "مراقب ارسال تکراری",
+          "وقتی پاسخی نمی‌آید شاید پیام ارسال شده باشد، پس جایگزین خودکار متوقف می‌شود، مگر ارسال تکراری را مجاز کنید."
+        ],
+        [
+          "کلید در لاگ نمی‌آید",
+          "کلید و رمز هیچ‌وقت در خطا یا لاگ نوشته نمی‌شوند."
+        ],
+        [
+          "یکسان در هر سه زبان",
+          "Go، Rust و PHP با درخواست‌ها و پاسخ‌های یکسان تست می‌شوند."
+        ]
+      ]
+    },
+    "heading": {
+      "fa": "ارسال پیامک در لاراول"
+    }
   }
 ]

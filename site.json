@@ -82,6 +82,37 @@
         "type": "Type your own title",
         "none": "A title needs a letter or a digit.",
         "placeholder": "For example: قیمت طلا در ۱۴۰۵"
+      },
+      "message": {
+        "title": "A login code, sent with failover",
+        "next": "Another answer",
+        "states": [
+          [
+            "No credit",
+            "Sent",
+            "Sent by smsir"
+          ],
+          [
+            "Sent",
+            "Not asked",
+            "Sent by kavenegar"
+          ],
+          [
+            "It is down",
+            "Sent",
+            "Sent by smsir"
+          ],
+          [
+            "Wrong number",
+            "Not asked",
+            "Stopped: no provider should send it"
+          ],
+          [
+            "No answer",
+            "Not asked",
+            "Stopped: it may have been sent"
+          ]
+        ]
       }
     },
     "fa": {
@@ -163,6 +194,37 @@
         "type": "عنوان خودتان را بنویسید",
         "none": "عنوان باید حرف یا رقم داشته باشد.",
         "placeholder": "مثلاً: قیمت طلا در ۱۴۰۵"
+      },
+      "message": {
+        "title": "کد ورود، با جایگزین خودکار",
+        "next": "یک پاسخ دیگر",
+        "states": [
+          [
+            "اعتبار ندارد",
+            "ارسال شد",
+            "ارسال با smsir"
+          ],
+          [
+            "ارسال شد",
+            "از آن خواسته نشد",
+            "ارسال با kavenegar"
+          ],
+          [
+            "قطع است",
+            "ارسال شد",
+            "ارسال با smsir"
+          ],
+          [
+            "شماره اشتباه است",
+            "از آن خواسته نشد",
+            "متوقف شد: هیچ سرویسی نباید آن را بفرستد"
+          ],
+          [
+            "پاسخی نمی‌آید",
+            "از آن خواسته نشد",
+            "متوقف شد: شاید ارسال شده باشد"
+          ]
+        ]
       }
     }
   },

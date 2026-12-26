@@ -56,6 +56,16 @@
 
   // Sets up everything inside root: the calendars, the language tabs and the catalog.
   const start = (root = document) => {
+    root.querySelectorAll('[data-failover]').forEach((picture) => {
+      const states = JSON.parse(picture.dataset.failover);
+      const part = (name) => picture.querySelector(`[data-failover-${name}]`);
+      let at = 0;
+      part('next').addEventListener('click', () => {
+        at = (at + 1) % states.length;
+        ['first', 'second', 'result'].forEach((name, index) => (part(name).textContent = states[at][index]));
+      });
+    });
+
     root.querySelectorAll('[data-slugs]').forEach((picture) => {
       const titles = JSON.parse(picture.dataset.slugs);
       const part = (name) => picture.querySelector(`[data-slug-${name}]`);
