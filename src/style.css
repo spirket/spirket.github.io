@@ -115,3 +115,10 @@
   70% { opacity: 1; }
   100% { transform: translate(-12%, 130%) rotate(-24deg); opacity: 0; }
 }
+
+/* The sample title that types itself into the field until the visitor touches it */
+.typed { position: absolute; inset: 0; display: flex; align-items: center; gap: 2px; padding: 0 1rem 0 3rem; overflow: hidden; white-space: nowrap; pointer-events: none; color: var(--color-night); font: 700 1.5rem/1.4 Vazirmatn, sans-serif; }
+.typed i { flex: none; inline-size: 2px; block-size: 1.3em; background: currentColor; animation: caret 1s steps(1) infinite; }
+.typing input::placeholder { color: transparent; }
+@keyframes caret { 50% { opacity: 0; } }
+.typing [data-slug-persian], .typing [data-slug-finglish] { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

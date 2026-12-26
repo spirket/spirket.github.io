@@ -5,6 +5,55 @@
   const part = (date, type) =>
     persian({ day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }).formatToParts(date).find((p) => p.type === type).value;
 
+  // Types sample titles into a field that nobody has touched yet, one letter at a time,
+  // and stops for good at the first touch. The field is then empty for the visitor.
+  const typing = (box, field, titles, show) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const live = box.querySelector('[aria-live]');
+    const layer = Object.assign(document.createElement('span'), { className: 'typed', dir: 'rtl', lang: 'fa', ariaHidden: 'true' });
+    const text = document.createElement('span');
+    layer.append(text, document.createElement('i'));
+    let at = 0;
+    let shown = [...titles[0]];
+    let grow = false;
+    let timer;
+    const step = () => {
+      const whole = [...titles[at]];
+      let wait = 35;
+      if (grow) {
+        shown = whole.slice(0, shown.length + 1);
+        grow = shown.length < whole.length;
+        wait = grow ? 60 + Math.random() * 80 : 1800;
+      } else {
+        shown.pop();
+        if (!shown.length) {
+          at = (at + 1) % titles.length;
+          grow = true;
+          wait = 450;
+        }
+      }
+      text.textContent = shown.join('');
+      show(text.textContent);
+      timer = setTimeout(step, wait);
+    };
+    const stop = () => {
+      if (!layer.isConnected) return;
+      clearTimeout(timer);
+      layer.remove();
+      box.classList.remove('typing');
+      live?.setAttribute('aria-live', 'polite');
+      show('');
+    };
+    text.textContent = titles[0];
+    field.value = '';
+    field.after(layer);
+    box.classList.add('typing');
+    live?.setAttribute('aria-live', 'off');
+    show(titles[0]);
+    for (const touch of ['pointerdown', 'focusin', 'keydown']) box.addEventListener(touch, stop);
+    timer = setTimeout(step, 1800);
+  };
+
   // Sets up everything inside root: the calendars, the language tabs and the catalog.
   const start = (root = document) => {
     root.querySelectorAll('[data-slugs]').forEach((picture) => {
@@ -26,11 +75,13 @@
         if (!window.spirketSlug) return;
         title.readOnly = false;
         part('label').textContent = picture.dataset.type;
-        title.addEventListener('input', () => {
-          const persian = window.spirketSlug.persian(title.value);
-          part('persian').textContent = persian || (title.value.trim() ? picture.dataset.none : '');
-          part('finglish').textContent = persian ? window.spirketSlug.finglish(title.value).slug : '';
-        });
+        const show = (value) => {
+          const persian = window.spirketSlug.persian(value);
+          part('persian').textContent = persian || (value.trim() ? picture.dataset.none : '');
+          part('finglish').textContent = persian ? window.spirketSlug.finglish(value).slug : '';
+        };
+        title.addEventListener('input', () => show(title.value));
+        typing(picture, title, titles.map(([text]) => text), show);
         title.addEventListener('keydown', (event) => event.key === 'Enter' && event.preventDefault());
       };
       document.head.append(rules);
