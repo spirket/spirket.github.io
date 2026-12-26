@@ -184,6 +184,9 @@
           "تست‌ها با هر push روی SQLite، PostgreSQL و MySQL، در Go، Rust و PHP، اجرا می‌شوند."
         ]
       ]
+    },
+    "heading": {
+      "fa": "تاریخ شمسی در لاراول"
     }
   },
   {
@@ -360,6 +363,9 @@
         ]
       ]
     },
-    "slugs": "https://spirket.github.io/laravel-sluggable-fa/slug.js"
+    "slugs": "https://spirket.github.io/laravel-sluggable-fa/slug.js",
+    "heading": {
+      "fa": "ساخت اسلاگ فارسی در لاراول"
+    }
   }
 ]

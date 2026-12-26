@@ -126,7 +126,10 @@ const panel = (pkg, lang, own) => {
       </nav>` : ''}
       <div class="shell grid grid-cols-[minmax(0,1fr)] items-start gap-x-16 gap-y-14 pb-16 ${own ? 'pt-8 lg:pt-10' : 'pt-20 lg:pt-28'} lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:pb-20">
         <div>
-          <${h} class="poster ${pkg.name.length > 16 ? 'text-[clamp(38px,5.2vw,78px)]' : 'text-[clamp(44px,6.6vw,96px)]'} text-pine wrap-anywhere sm:whitespace-nowrap rtl:text-right" lang="en" dir="ltr">${escape(pkg.name)}</${h}>
+          <${h} class="text-pine">
+            <span class="poster block ${pkg.name.length > 16 ? 'text-[clamp(38px,5.2vw,78px)]' : 'text-[clamp(44px,6.6vw,96px)]'} wrap-anywhere sm:whitespace-nowrap rtl:text-right" lang="en" dir="ltr">${escape(pkg.name)}</span>${pkg.heading?.[lang] ? `
+            <span class="mt-3 block font-[Lalezar] text-[clamp(28px,3.4vw,44px)] leading-[1.4] text-lamp">${escape(pkg.heading[lang])}</span>` : ''}
+          </${h}>
           <p class="mt-5 max-w-[34em] text-xl leading-relaxed text-white">${escape(pkg.summary[lang])}</p>
           <div class="mt-8">${install(pkg, t)}
           </div>
