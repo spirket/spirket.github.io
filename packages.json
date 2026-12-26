@@ -15,10 +15,10 @@
     },
     "install": {
       "PHP": {
-        "command": "composer require m-negahi/laravel-jalali",
+        "command": "composer require spirket/laravel-jalali",
         "registry": [
           "Packagist",
-          "https://packagist.org/packages/m-negahi/laravel-jalali"
+          "https://packagist.org/packages/spirket/laravel-jalali"
         ],
         "code": [
           [
@@ -40,10 +40,10 @@
         ]
       },
       "Go": {
-        "command": "go get github.com/m-negahi/laravel-jalali",
+        "command": "go get github.com/spirket/laravel-jalali",
         "registry": [
           "pkg.go.dev",
-          "https://pkg.go.dev/github.com/m-negahi/laravel-jalali"
+          "https://pkg.go.dev/github.com/spirket/laravel-jalali"
         ],
         "code": [
           [
