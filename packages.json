@@ -473,7 +473,15 @@
         ],
         [
           "Development",
-          "The fake provider sends nothing and shows every message on a page, so you read a login code without a phone."
+          "The fake provider sends nothing and writes every message to the log. Publish its page to read a login code without a phone."
+        ],
+        [
+          "Accounts",
+          "Read the providers and their keys from your own database, so an admin’s change works at once."
+        ],
+        [
+          "Your database",
+          "The package makes no table, route, or page by itself. You publish what you want."
         ]
       ],
       "fa": [
@@ -491,7 +499,15 @@
         ],
         [
           "زمان توسعه",
-          "سرویس fake چیزی نمی‌فرستد و همه‌ی پیام‌ها را در یک صفحه نشان می‌دهد، پس کد ورود را بدون گوشی می‌بینید."
+          "سرویس fake چیزی نمی‌فرستد و همه‌ی پیام‌ها را در لاگ می‌نویسد. صفحه‌اش را منتشر کنید تا کد ورود را بدون گوشی ببینید."
+        ],
+        [
+          "حساب‌ها",
+          "سرویس‌ها و کلیدها را از پایگاه داده‌ی خودتان بخوانید تا تغییر مدیر سایت همان لحظه کار کند."
+        ],
+        [
+          "پایگاه داده‌ی شما",
+          "پکیج خودبه‌خود جدول، مسیر یا صفحه‌ای نمی‌سازد. هر چه بخواهید خودتان منتشر می‌کنید."
         ]
       ]
     },
@@ -517,8 +533,8 @@
     "reliability": {
       "en": [
         [
-          "Honest about the tests",
-          "The tests run against fake servers built from each provider’s documentation. No real account was used, so try your provider before you go live."
+          "A code for every failure",
+          "No credit, a wrong key, or a missing template each has its own code, for your own text and alerts."
         ],
         [
           "Careful about duplicates",
@@ -535,8 +551,8 @@
       ],
       "fa": [
         [
-          "روراست دربارهٔ تست‌ها",
-          "تست‌ها روی سرورهای ساختگی اجرا می‌شوند که از روی مستندات هر سرویس ساخته شده‌اند. با حساب واقعی تست نشده است، پس قبل از استفاده‌ی واقعی سرویس خودتان را امتحان کنید."
+          "یک کد برای هر خطا",
+          "اعتبار ناکافی، کلید اشتباه و پترن ناموجود هر کدام کد خودشان را دارند، برای متن و هشدار خودتان."
         ],
         [
           "مراقب ارسال تکراری",
@@ -566,8 +582,8 @@
         "fa": "اسم سرویس را در ‎.env‎ بنویسید. کد همان می‌ماند."
       },
       "note": {
-        "en": "The names and logos belong to their owners. The package works with their public APIs and isn’t made with them. It was tested against fake servers, not real accounts.",
-        "fa": "نام‌ها و نشان‌ها متعلق به صاحبانشان است. پکیج با API عمومی این سرویس‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است. تست‌ها با سرورهای ساختگی انجام شده‌اند، نه حساب واقعی."
+        "en": "The names and logos belong to their owners. The package works with their public APIs and isn’t made with them.",
+        "fa": "نام‌ها و نشان‌ها متعلق به صاحبانشان است. پکیج با API عمومی این سرویس‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است."
       },
       "more": {
         "en": "What each provider can do",
