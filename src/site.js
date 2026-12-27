@@ -292,6 +292,43 @@
     });
   });
 
+  // A long list shows its first rows on a phone, with a button for the rest.
+  document.querySelectorAll('[data-fold]').forEach((list) => {
+    if (list.children.length <= Number(list.dataset.fold) + 2) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'unfold';
+    button.textContent = list.dataset.foldLabel;
+    button.addEventListener('click', () => {
+      list.classList.remove('folded');
+      button.remove();
+    });
+    list.classList.add('folded');
+    list.after(button);
+  });
+
+  // The latest version comes from Packagist when the page opens. Downloads show only once they say something.
+  const asked = new Map();
+  document.querySelectorAll('[data-packagist]').forEach((place) => {
+    const name = place.dataset.packagist;
+    if (!asked.has(name)) asked.set(name, fetch(`https://packagist.org/packages/${name}.json`).then((answer) => (answer.ok ? answer.json() : null)).catch(() => null));
+    asked.get(name).then((data) => {
+      const versions = Object.values(data?.package?.versions ?? {}).filter((version) => /^v?\d+\.\d+\.\d+$/.test(version.version));
+      const latest = versions.sort((a, b) => new Date(b.time) - new Date(a.time))[0];
+      if (!latest) return;
+      const persian = document.documentElement.lang === 'fa';
+      const total = data.package.downloads?.total ?? 0;
+      if (place.dataset.least && total < Number(place.dataset.least)) return;
+      place.querySelectorAll('[data-version]').forEach((part) => (part.textContent = latest.version.replace(/^v?/, 'v')));
+      place.querySelectorAll('[data-released]').forEach((part) => {
+        part.dateTime = latest.time.slice(0, 10);
+        part.textContent = new Intl.DateTimeFormat(persian ? 'fa-IR-u-ca-persian' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(latest.time));
+      });
+      place.querySelectorAll('[data-downloads]').forEach((part) => (part.textContent = total.toLocaleString(persian ? 'fa-IR' : 'en-US')));
+      place.hidden = false;
+    });
+  });
+
   window.spirket = { start };
   start();
 }

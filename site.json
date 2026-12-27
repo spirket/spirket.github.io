@@ -63,7 +63,8 @@
         "breadcrumb": "Breadcrumb",
         "release": "Latest release",
         "guide": "In the guide",
-        "guideText": "Every page opens on its own. Start with the install, or go straight to what you need."
+        "guideText": "Every page opens on its own. Start with the install, or go straight to what you need.",
+        "downloads": "Downloads"
       },
       "footer": {
         "packages": "Packages",
@@ -218,7 +219,8 @@
         ],
         "gatewayName": "Zarinpal",
         "amountLabel": "Amount"
-      }
+      },
+      "fold": "Show all {n}"
     },
     "fa": {
       "brand": "اسپرکت",
@@ -280,7 +282,8 @@
         "breadcrumb": "مسیر صفحه",
         "release": "آخرین نسخه",
         "guide": "در راهنما",
-        "guideText": "هر صفحه جدا باز می‌شود. از نصب شروع کنید یا مستقیم سراغ همان چیزی بروید که لازم دارید."
+        "guideText": "هر صفحه جدا باز می‌شود. از نصب شروع کنید یا مستقیم سراغ همان چیزی بروید که لازم دارید.",
+        "downloads": "دانلود"
       },
       "footer": {
         "packages": "پکیج‌ها",
@@ -435,7 +438,8 @@
         ],
         "gatewayName": "زرین‌پال",
         "amountLabel": "مبلغ"
-      }
+      },
+      "fold": "نمایش هر {n} مورد"
     }
   },
   "author": {

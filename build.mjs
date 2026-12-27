@@ -226,7 +226,7 @@ const supports = (pkg, lang) => {
         <h2 class="poster text-[clamp(40px,5vw,68px)] text-pine">${escape(title[lang])}</h2>
         <p class="max-w-[30em] text-lg leading-relaxed text-foam">${escape(text[lang])} <a class="${link}" href="${escape(pkg.docs[lang])}${escape(page)}">${escape(more[lang])}</a></p>
       </div>
-      <ul class="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">${each(items, ([id, en, fa, logo]) => `
+      <ul class="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-fold="8" data-fold-label="${escape(site.text[lang].fold.replace('{n}', number(items.length, lang)))}">${each(items, ([id, en, fa, logo]) => `
         <li class="flex min-h-20 min-w-0 items-center gap-3 rounded-lg bg-deep px-4 py-3 ring-1 ring-foam/15 max-sm:min-h-16 max-sm:gap-2 max-sm:px-2.5">${logo ? `
           <img class="h-11 w-11 shrink-0 rounded-lg bg-[#fff] object-contain p-1.5 ring-1 ring-foam/15 max-sm:h-8 max-sm:w-8 max-sm:p-1" src="/assets/images/supports/${escape(logo)}" width="44" height="44" alt="" loading="lazy">` : `
           <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-night text-lg font-bold text-foam ring-1 ring-foam/20 max-sm:h-8 max-sm:w-8 max-sm:text-base" aria-hidden="true">${escape((lang === 'fa' ? fa : en)[0])}</span>`}
@@ -237,6 +237,9 @@ const supports = (pkg, lang) => {
     </section>`;
 };
 
+// The name on Packagist, from which the page reads the latest version when it opens.
+const packagist = (pkg) => pkg.install.PHP?.command?.match(/composer require (\S+)/)?.[1];
+
 const card = (pkg, lang) => {
   const t = site.text[lang];
   const used = Object.keys(pkg.install);
@@ -244,7 +247,7 @@ const card = (pkg, lang) => {
   return `
         <li class="[&[hidden]]:hidden" data-languages="${escape(used.join(' '))}" data-words="${escape(words)}">
           <article class="relative flex h-full flex-col rounded-2xl bg-night p-7 shadow-[0_1px_2px_rgb(6_42_49/.06),0_8px_24px_-12px_rgb(6_42_49/.18)] ring-1 ring-foam/15 transition duration-200 hover:-translate-y-1 hover:shadow-[0_2px_4px_rgb(6_42_49/.08),0_20px_40px_-16px_rgb(6_42_49/.28)] hover:ring-foam/30 has-[a:focus-visible]:ring-lamp">
-            <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-glow text-lamp">${glyph(pkg)}</span>
+            <p class="mb-5 flex items-center justify-between gap-3"><span class="grid h-12 w-12 place-items-center rounded-xl bg-glow text-lamp">${glyph(pkg)}</span>${packagist(pkg) ? `<span class="font-mono text-sm text-foam" dir="ltr" hidden data-packagist="${escape(packagist(pkg))}"><span data-version></span></span>` : ''}</p>
             <h3><a class="poster block text-[clamp(22px,1.75vw,28px)] text-pine wrap-anywhere outline-none after:absolute after:inset-0 after:rounded-xl rtl:text-right" href="${packagePath(pkg, lang)}" lang="en" dir="ltr">${escape(pkg.name)}</a></h3>${pkg.heading?.[lang] ? `
             <p class="mt-2 font-semibold text-lamp">${escape(pkg.heading[lang])}</p>` : ''}
             <p class="mt-3 max-w-[34em] flex-1 leading-relaxed text-foam">${escape(pkg.summary[lang])}</p>${pkg.features ? `
@@ -496,13 +499,15 @@ const one = (pkg, lang, pkgs) => {
         <h2 class="poster text-[clamp(40px,5vw,68px)] text-pine">${escape(t.package.guide)}</h2>
         <p class="max-w-[30em] text-lg leading-relaxed text-foam">${escape(t.package.guideText)}</p>
       </div>
-      <ol class="mt-9 grid gap-x-6 min-[480px]:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">${each(guides[pkg.name], ([page, en, fa]) => `
+      <ol class="mt-9 grid gap-x-6 min-[480px]:grid-cols-2 sm:gap-x-10 lg:grid-cols-3" data-fold="6" data-fold-label="${escape(t.fold.replace('{n}', number(guides[pkg.name].length, lang)))}">${each(guides[pkg.name], ([page, en, fa]) => `
         <li class="border-t border-foam/20"><a class="group flex min-h-14 items-center justify-between gap-3 py-3 font-semibold leading-snug sm:text-lg transition-colors duration-150 hover:text-lamp" href="${escape(pkg.docs[lang])}${escape(page)}/">${escape(lang === 'fa' ? fa : en)}<svg class="h-4 w-4 shrink-0 text-foam transition-transform duration-150 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>`)}
       </ol>
     </section>` : ''}${pkg.supports ? supports(pkg, lang) : ''}
     <section class="shell pb-20">
       <dl class="grid gap-x-12 gap-y-8 border-y border-foam/15 py-8 sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none">${each(facts, ([term, text, dir, href, date]) => `
-        <div><dt class="text-foam">${escape(term)}</dt><dd class="mt-1 text-xl font-bold">${href ? `<a class="underline decoration-1 underline-offset-[6px] transition-colors duration-150 hover:text-lamp" href="${escape(href)}"><bdi dir="ltr">${escape(text)}</bdi></a>${date ? ` <time class="ms-2 font-mono text-base font-normal text-foam" datetime="${date}" dir="ltr">${date}</time>` : ''}` : dir ? `<bdi dir="${dir}">${escape(text)}</bdi>` : escape(text)}</dd></div>`)}
+        <div><dt class="text-foam">${escape(term)}</dt><dd class="mt-1 text-xl font-bold">${href ? `<a class="underline decoration-1 underline-offset-[6px] transition-colors duration-150 hover:text-lamp" href="${escape(href)}"><bdi dir="ltr">${escape(text)}</bdi></a>${date ? ` <time class="ms-2 font-mono text-base font-normal text-foam" datetime="${date}" dir="ltr">${date}</time>` : ''}` : dir ? `<bdi dir="${dir}">${escape(text)}</bdi>` : escape(text)}</dd></div>`)}${packagist(pkg) && !pkg.release ? `
+        <div hidden data-packagist="${escape(packagist(pkg))}"><dt class="text-foam">${escape(t.package.release)}</dt><dd class="mt-1 text-xl font-bold"><a class="underline decoration-1 underline-offset-[6px] transition-colors duration-150 hover:text-lamp" href="https://packagist.org/packages/${escape(packagist(pkg))}"><bdi dir="ltr" data-version></bdi></a> <time class="ms-2 text-base font-normal text-foam" data-released></time></dd></div>
+        <div hidden data-packagist="${escape(packagist(pkg))}" data-least="1000"><dt class="text-foam">${escape(t.package.downloads)}</dt><dd class="mt-1 text-xl font-bold" data-downloads></dd></div>` : ''}
       </dl>
     </section>${pkg.reliability ? `
     <section class="shell pb-24">
