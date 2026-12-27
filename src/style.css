@@ -19,6 +19,7 @@
   --color-lamp: #ff9d45;
   --color-paper: #fffaf0;
   --color-print: #cf2f1b;
+  --color-glow: #0f5e68;
   --font-display: "Big Shoulders", Lalezar, Impact, sans-serif;
   --font-body: "Schibsted Grotesk", Vazirmatn, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", Vazirmatn, ui-monospace, monospace;
@@ -138,3 +139,18 @@ details.report[open] summary svg { rotate: 180deg; }
 .receipt [data-state="paid"], .receipt [data-state="refunded"] { color: #17643c; }
 .receipt [data-state="canceled"] { color: #8a4a12; }
 .receipt [data-state="unknown"] { color: #a3271b; }
+
+/* Day: the pages below the first picture are light. The names of the colors stay, and their values change,
+   so "night" is the page and "pine" is the ink. Code keeps the dark colors inside .ink. */
+.day {
+  --color-night: #ffffff; --color-deep: #f4f6f5; --color-sea: #e9eeed; --color-foam: #4f666a; --color-pine: #062a31;
+  --color-white: #1b3a40; --color-lamp: #d4560c; --color-glow: #fff1e0;
+  background: var(--color-night); color: var(--color-white); color-scheme: light;
+}
+.ink, .day .dark {
+  --color-night: #000e12; --color-deep: #05232a; --color-sea: #0b4c55; --color-foam: #a9c6c8; --color-pine: #f6e3c5;
+  --color-white: #ffffff; --color-lamp: #ff9d45; --color-glow: #0f5e68; color-scheme: dark;
+}
+.day :is(.calendar, .phone, .receipt, .slugfield) { --color-night: #000e12; }
+.day .calendar { filter: drop-shadow(0 30px 40px rgb(6 42 49 / 0.25)); }
+.day :is(.phone, .receipt) { box-shadow: 0 0 0 1px rgb(6 42 49 / 0.12), 0 30px 40px -10px rgb(6 42 49 / 0.25); }
