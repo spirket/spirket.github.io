@@ -162,7 +162,7 @@ const panel = (pkg, lang, own) => {
           <div class="mt-8">${install(pkg, t)}
           </div>
           <p class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">${pkg.docs ? `
-            <a class="${primary}" href="${escape(pkg.docs[lang])}">${escape(t.docs)}</a>` : ''}${own ? '' : `
+            <a class="${primary}" href="${escape(pkg.docs[lang])}${escape(pkg.guide ?? 'install/')}">${escape(t.docs)}</a>` : ''}${own ? '' : `
             <a class="${link}" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
             <a class="${link}" href="${escape(pkg.repo)}">${escape(t.source)}</a>
           </p>
