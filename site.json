@@ -30,7 +30,7 @@
       },
       "nameTitle": "What is a spirket?",
       "nameText": "In a wooden ship, it is the space between two floor timbers. A package should fit your app the same way: into the space, with the frame left alone.",
-      "helpTitle": "Found a bug, or missing something?",
+      "helpTitle": "Found a bug, or have an idea?",
       "helpText": "Open an issue in the package’s repository. Bug reports, ideas, and pull requests are all welcome.",
       "issues": "Open an issue for",
       "authorName": "Morteza Negahi",
@@ -58,12 +58,12 @@
         "languages": "Languages",
         "license": "License",
         "requires": "Works with",
-        "reliability": "What you can count on",
+        "reliability": "Reliability",
         "more": "More packages",
         "breadcrumb": "Breadcrumb",
         "release": "Latest release",
-        "guide": "In the guide",
-        "guideText": "Every page opens on its own. Start with the install, or go straight to what you need.",
+        "guide": "Documentation",
+        "guideText": "Start with the installation, or open the page you need.",
         "downloads": "Downloads"
       },
       "footer": {
@@ -155,8 +155,8 @@
             "Each package has the same features in PHP, Go, and Rust, and the three are tested on the same cases."
           ],
           [
-            "Two guides",
-            "Every page of every guide is written in Persian and in English."
+            "Two languages of docs",
+            "Every documentation page is written in both Persian and English."
           ],
           [
             "Made for Iran",
@@ -208,7 +208,7 @@
           ],
           [
             "unknown",
-            "Say neither yes nor no, and verify again",
+            "Don’t report a result yet, and verify again",
             "Not certain"
           ],
           [
@@ -259,11 +259,11 @@
     },
     "fa": {
       "brand": "اسپرکت",
-      "author": "ساختهٔ مرتضی نگهی",
+      "author": "ساخته‌ی مرتضی نگهی",
       "skip": "رفتن به محتوا",
       "nav": {
         "packages": "پکیج‌ها",
-        "name": "معنی اسم",
+        "name": "معنی نام",
         "contribute": "مشارکت",
         "menu": "منو",
         "main": "اصلی"
@@ -279,23 +279,23 @@
       "calendar": {
         "tear": "کندن یک برگ",
         "today": "برگشت به امروز",
-        "page": "صفحهٔ شما نشان می‌دهد",
-        "database": "پایگاه داده نگه می‌دارد"
+        "page": "صفحه‌ی شما نشان می‌دهد",
+        "database": "دیتابیس نگه می‌دارد"
       },
       "nameTitle": "اسپرکت یعنی چه؟",
-      "nameText": "در کشتی چوبی، به فاصلهٔ بین دو تیر کف می‌گویند. پکیج هم باید همین‌طور در برنامه جا بگیرد: در جای خالی، بدون دست زدن به اسکلت.",
-      "helpTitle": "باگی دیدید یا چیزی کم است؟",
-      "helpText": "در مخزن همان پکیج یک issue باز کنید. گزارش باگ، ایده و pull request همه خوش‌آمدند.",
+      "nameText": "در کشتی چوبی، به فاصله‌ی بین دو تیر کف می‌گویند. پکیج هم باید همین‌طور در برنامه جا بگیرد: در جای خالی، بدون دست زدن به اسکلت.",
+      "helpTitle": "باگی پیدا کرده‌اید یا پیشنهادی دارید؟",
+      "helpText": "در مخزن همان پکیج یک issue باز کنید. گزارش باگ، ایده و pull request را با کمال میل می‌پذیریم.",
       "issues": "ثبت issue برای",
       "authorName": "مرتضی نگهی",
       "seo": {
         "title": "اسپرکت: پکیج‌های متن‌باز لاراول برای PHP، Go و Rust",
-        "description": "پکیج‌های رایگان و متن‌باز لاراول برای PHP، Go و Rust با مجوز MIT، ساختهٔ مرتضی نگهی. با laravel-jalali شروع کنید: پکیج تاریخ شمسی (جلالی) برای مدل، اعتبارسنجی و کوئری."
+        "description": "پکیج‌های رایگان و متن‌باز لاراول برای PHP، Go و Rust با مجوز MIT، ساخته‌ی مرتضی نگهی. با laravel-jalali شروع کنید: پکیج تاریخ شمسی (جلالی) برای مدل، اعتبارسنجی و کوئری."
       },
       "details": "جزئیات پکیج",
       "catalog": {
         "title": "پکیج‌ها",
-        "intro": "استفاده از همهٔ پکیج‌ها رایگان است، با مجوز MIT.",
+        "intro": "استفاده از همه‌ی پکیج‌ها رایگان است، با مجوز MIT.",
         "search": "جست‌وجوی پکیج",
         "placeholder": "نام یا کلیدواژه…",
         "all": "همه",
@@ -303,21 +303,21 @@
         "many": "{n} پکیج",
         "none": "هیچ پکیجی با این جست‌وجو پیدا نشد.",
         "clear": "پاک کردن جست‌وجو",
-        "seeAll": "دیدن همهٔ پکیج‌ها",
+        "seeAll": "دیدن همه‌ی پکیج‌ها",
         "filter": "فیلتر بر اساس زبان",
-        "seoTitle": "همهٔ پکیج‌ها: لاراول برای PHP، Go و Rust | اسپرکت",
+        "seoTitle": "همه‌ی پکیج‌ها: لاراول برای PHP، Go و Rust | اسپرکت",
         "seoDescription": "فهرست کامل پکیج‌های متن‌باز لاراول اسپرکت. با نام یا کلیدواژه جست‌وجو کنید و بر اساس PHP، Go یا Rust فیلتر کنید."
       },
       "package": {
         "languages": "زبان‌ها",
         "license": "مجوز",
         "requires": "سازگار با",
-        "reliability": "چیزهایی که می‌توانید رویشان حساب کنید",
+        "reliability": "اطمینان‌پذیری",
         "more": "پکیج‌های دیگر",
         "breadcrumb": "مسیر صفحه",
         "release": "آخرین نسخه",
-        "guide": "در راهنما",
-        "guideText": "هر صفحه جدا باز می‌شود. از نصب شروع کنید یا مستقیم سراغ همان چیزی بروید که لازم دارید.",
+        "guide": "مستندات",
+        "guideText": "از صفحه‌ی نصب شروع کنید یا صفحه‌ای را که لازم دارید باز کنید.",
         "downloads": "دانلود"
       },
       "footer": {
@@ -327,8 +327,8 @@
       },
       "notFound": {
         "title": "این صفحه وجود ندارد",
-        "text": "شاید نشانی اشتباه باشد یا صفحه جابه‌جا شده باشد.",
-        "home": "رفتن به صفحهٔ اصلی"
+        "text": "شاید نشانی اشتباه باشد یا صفحه منتقل شده باشد.",
+        "home": "رفتن به صفحه‌ی اصلی"
       },
       "language": "زبان",
       "slug": {
@@ -371,7 +371,7 @@
           [
             "شماره اشتباه است",
             "از آن خواسته نشد",
-            "متوقف شد: هیچ سرویسی نباید آن را بفرستد",
+            "متوقف شد: هیچ سرویسی نباید آن را ارسال کند",
             "none",
             "fail",
             "skip"
@@ -402,15 +402,15 @@
       "pick": "انتخاب پکیج",
       "guideShort": "مستندات",
       "ways": {
-        "title": "همهٔ پکیج‌ها، به یک روش",
+        "title": "همه‌ی پکیج‌ها، به یک روش",
         "items": [
           [
             "سه زبان",
-            "هر پکیج همان امکانات را در PHP و Go و Rust دارد و هر سه با همان نمونه‌ها تست می‌شوند."
+            "هر پکیج در PHP، Go و Rust امکانات یکسانی دارد و هر سه نسخه با نمونه‌های یکسان تست می‌شوند."
           ],
           [
-            "دو راهنما",
-            "هر صفحه از هر راهنما به فارسی و انگلیسی نوشته شده است."
+            "مستندات دوزبانه",
+            "هر صفحه از مستندات به فارسی و انگلیسی نوشته شده است."
           ],
           [
             "برای ایران",
@@ -430,7 +430,7 @@
         },
         "free": [
           [
-            "پروژهٔ تجاری",
+            "پروژه‌ی تجاری",
             "تغییر دادن کد",
             "قیمت"
           ],
@@ -448,7 +448,7 @@
         "gateway": "zarinpal",
         "status": "وضعیت",
         "then": "کاری که می‌کنید",
-        "next": "یک جواب دیگر",
+        "next": "یک پاسخ دیگر",
         "states": [
           [
             "paid",
@@ -462,13 +462,13 @@
           ],
           [
             "unknown",
-            "نه بگویید شد و نه بگویید نشد، و دوباره تأیید کنید",
+            "نتیجه را قطعی اعلام نکنید و دوباره تایید کنید",
             "نامشخص"
           ],
           [
             "refunded",
             "پول به مشتری برگشت",
-            "برگشت داده شد"
+            "مسترد شد"
           ]
         ],
         "gatewayName": "زرین‌پال",
@@ -482,7 +482,7 @@
         "exact": "دقیقاً این مبلغ را کارت به کارت کنید",
         "unit": "ریال",
         "equals": "برابر با {t} تومان",
-        "order": "سفارش ۹۶,۰۰۰ تومانی، به‌اضافهٔ {n}",
+        "order": "سفارش ۹۶,۰۰۰ تومانی، به‌اضافه‌ی {n}",
         "warn": "رقم‌های آخر را گرد نکنید؛ پرداخت شما را نشان می‌دهند.",
         "to": "به این کارت",
         "holder": "سارا احمدی، بانک ملی",
@@ -509,7 +509,7 @@
           ]
         ]
       },
-      "app": "دریافت برنامهٔ اندروید"
+      "app": "دریافت برنامه‌ی اندروید"
     }
   },
   "author": {

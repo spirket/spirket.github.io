@@ -10,8 +10,8 @@
     },
     "sitemap": "https://spirket.github.io/laravel-jalali/sitemap.xml",
     "summary": {
-      "en": "Persian calendar dates in your models, forms, and queries. The database stays Gregorian.",
-      "fa": "مدل‌ها، فرم‌ها و کوئری‌ها با تاریخ شمسی کار می‌کنند و پایگاه داده میلادی می‌ماند."
+      "en": "Use Persian calendar dates in your models, forms, and queries, while the database stores Gregorian dates.",
+      "fa": "استفاده از تاریخ شمسی در مدل‌ها، فرم‌ها و کوئری‌ها، در حالی که تاریخ‌ها در دیتابیس میلادی ذخیره می‌شوند."
     },
     "install": {
       "PHP": {
@@ -94,11 +94,11 @@
       "en": [
         [
           "Models",
-          "A Jalali field type takes the place of the accessor and the mutator."
+          "A Jalali field type for your models, with no accessor or mutator to write."
         ],
         [
           "Validation",
-          "19 rules, with messages in Persian and Arabic."
+          "19 validation rules, with error messages in Persian and Arabic."
         ],
         [
           "Queries",
@@ -113,18 +113,18 @@
           "Month names and phrases in eight languages, such as Persian, English, Dari, and Kurdish."
         ],
         [
-          "Your admin panel",
-          "Your application can give the time zone, the language, the weekend, and the holidays. A change in the panel needs no restart."
+          "Admin panel",
+          "Your application can provide the time zone, language, weekend, and holidays. A change in the admin panel applies without a restart."
         ]
       ],
       "fa": [
         [
           "مدل",
-          "یک نوع فیلد شمسی جای accessor و mutator را می‌گیرد."
+          "یک نوع فیلد شمسی به مدل اضافه می‌شود و به accessor و mutator نیازی نیست."
         ],
         [
           "اعتبارسنجی",
-          "۱۹ قانون، با پیام فارسی و عربی."
+          "۱۹ قانون اعتبارسنجی، با پیام خطای فارسی و عربی."
         ],
         [
           "کوئری",
@@ -132,7 +132,7 @@
         ],
         [
           "تعطیلات",
-          "تعطیلات رسمی ایران از ۱۴۰۳ تا ۱۴۰۶ و محاسبهٔ روزهای کاری."
+          "تعطیلات رسمی ایران از ۱۴۰۳ تا ۱۴۰۶ و محاسبه‌ی روزهای کاری."
         ],
         [
           "زبان",
@@ -140,7 +140,7 @@
         ],
         [
           "پنل مدیریت",
-          "برنامهٔ شما می‌تواند منطقهٔ زمانی، زبان، آخر هفته و تعطیلات را بدهد. تغییر در پنل به راه‌اندازی دوباره نیاز ندارد."
+          "منطقه‌ی زمانی، زبان، آخر هفته و تعطیلات را می‌توان از برنامه‌ی شما خواند. تغییر آن‌ها در پنل به راه‌اندازی دوباره نیاز ندارد."
         ]
       ]
     },
@@ -166,34 +166,34 @@
     "reliability": {
       "en": [
         [
-          "No hidden state",
+          "No global state",
           "Dates never change in place, and a request’s time zone and language are arguments. One request can’t change the dates of another."
         ],
         [
-          "No silent surprises",
+          "Invalid dates are errors",
           "Creating or reading a day that isn’t in the calendar is an error, never a neighbouring day. A Gregorian date in a Jalali field is refused."
         ],
         [
-          "Your data stays standard",
+          "Standard columns",
           "Columns are Gregorian DATE and TIMESTAMP, so reports, replicas, and other services read them without this package."
         ],
         [
-          "Checked in the open",
+          "Tested on every push",
           "The tests run on SQLite, PostgreSQL, and MySQL, in Go, Rust, and PHP, for every push."
         ]
       ],
       "fa": [
         [
-          "بدون وضعیت پنهان",
-          "تاریخ‌ها در جا عوض نمی‌شوند و منطقهٔ زمانی و زبان هر درخواست آرگومان هستند. هیچ درخواستی تاریخ درخواست دیگر را عوض نمی‌کند."
+          "بدون وضعیت سراسری",
+          "هر تاریخ پس از ساخته شدن ثابت می‌ماند و منطقه‌ی زمانی و زبان هر درخواست به صورت آرگومان داده می‌شوند. هیچ درخواستی روی تاریخ‌های درخواست دیگر اثر نمی‌گذارد."
         ],
         [
-          "بدون خطای خاموش",
-          "ساختن یا خواندن روزی که در تقویم نیست خطاست و به روز کناری تبدیل نمی‌شود. تاریخ میلادی در فیلد شمسی رد می‌شود."
+          "تاریخ نامعتبر خطاست",
+          "ساختن یا خواندن روزی که در تقویم نیست خطا می‌دهد و به روز کناری تبدیل نمی‌شود. تاریخ میلادی در فیلد شمسی پذیرفته نمی‌شود."
         ],
         [
-          "دادهٔ استاندارد",
-          "ستون‌ها DATE و TIMESTAMP میلادی هستند، پس گزارش‌ها، replicaها و سرویس‌های دیگر بدون این پکیج آن‌ها را می‌خوانند."
+          "ستون‌های استاندارد",
+          "ستون‌ها از نوع DATE و TIMESTAMP میلادی هستند، بنابراین گزارش‌ها، replicaها و سرویس‌های دیگر بدون این پکیج هم آن‌ها را می‌خوانند."
         ],
         [
           "تست در هر تغییر",
@@ -305,7 +305,7 @@
         ],
         [
           "Models",
-          "A model makes its own slug when it is saved. A second row with the same title gets -2, then -3."
+          "A model makes its own slug when it is saved. For a second row with the same title, -2 is added, and then -3."
         ],
         [
           "Links",
@@ -316,34 +316,34 @@
           "Slugs can be unique within one shop, so two shops can have a product with the same slug."
         ],
         [
-          "Your admin panel",
-          "Your application can give the style, the separator, the length, and your own words. A change in the panel needs no restart."
+          "Admin panel",
+          "Your application can provide the style, separator, length, and your own words. A change in the admin panel applies without a restart."
         ]
       ],
       "fa": [
         [
           "کیبورد",
-          "«ي» و «ك» عربی، نیم‌فاصله، اِعراب و رقم فارسی یا عربی اسلاگ را عوض نمی‌کنند."
+          "«ي» و «ك» عربی، نیم‌فاصله، اعراب و رقم فارسی یا عربی، اسلاگ را تغییر نمی‌دهند."
         ],
         [
           "فینگلیش",
-          "اسلاگ با حروف فارسی یا فینگلیش، با فهرستی از حدود ۲۵۰ کلمه‌ی پرکاربرد که می‌توانید به آن اضافه کنید."
+          "اسلاگ با حروف فارسی یا فینگلیش، با فهرستی از حدود ۲۵۰ کلمه‌ی پرکاربرد که می‌توانید کلمه‌های خودتان را به آن اضافه کنید."
         ],
         [
           "مدل",
-          "مدل هنگام ذخیره اسلاگ خودش را می‌سازد. ردیف دوم با همان عنوان -2 می‌گیرد و بعدی -3."
+          "مدل هنگام ذخیره شدن اسلاگ خود را می‌سازد. به اسلاگ ردیف دوم با همان عنوان، -2 و به ردیف بعدی -3 اضافه می‌شود."
         ],
         [
           "لینک",
-          "با تغییر عنوان، لینک عوض نمی‌شود و لینکی که با کیبورد عربی تایپ شده باشد صفحه‌اش را پیدا می‌کند."
+          "با تغییر عنوان، لینک ثابت می‌ماند. لینکی که با کیبورد عربی تایپ شده باشد هم صفحه‌ی خود را پیدا می‌کند."
         ],
         [
           "چند فروشگاه",
-          "اسلاگ می‌تواند فقط در یک فروشگاه یکتا باشد، پس دو فروشگاه می‌توانند محصولی با اسلاگ یکسان داشته باشند."
+          "اسلاگ می‌تواند فقط در یک فروشگاه یکتا باشد، بنابراین دو فروشگاه می‌توانند محصولی با اسلاگ یکسان داشته باشند."
         ],
         [
           "پنل مدیریت",
-          "برنامه‌ی شما می‌تواند سبک، جداکننده، طول و کلمه‌های خودتان را بدهد. تغییر در پنل به راه‌اندازی دوباره نیاز ندارد."
+          "سبک، جداکننده، طول و کلمه‌های دلخواه را می‌توان از برنامه‌ی شما خواند. تغییر آن‌ها در پنل به راه‌اندازی دوباره نیاز ندارد."
         ]
       ]
     },
@@ -369,34 +369,34 @@
     "reliability": {
       "en": [
         [
-          "Honest about Finglish",
-          "Persian doesn’t write its short vowels. Words in the list are right, and the others are a guess: راحت becomes raht."
+          "Finglish is a guess",
+          "Persian doesn’t write its short vowels. Words in the list are correct, and every other word is a guess: راحت becomes raht."
         ],
         [
-          "Links don’t break",
+          "Stable links",
           "A slug’s own slug is itself, and a slug changes with its title only when you ask for it."
         ],
         [
-          "The database decides",
+          "The database decides uniqueness",
           "Whether two slugs are equal is the database’s answer, never the code’s, because collations differ."
         ],
         [
-          "Checked in the open",
+          "Tested on every push",
           "Go, Rust, and PHP are tested on the same titles, on SQLite, PostgreSQL, and MySQL."
         ]
       ],
       "fa": [
         [
-          "روراست دربارهٔ فینگلیش",
-          "فارسی مصوت‌های کوتاه را نمی‌نویسد. کلمه‌های فهرست درست‌اند و بقیه حدس است: «راحت» می‌شود raht."
+          "محدودیت فینگلیش",
+          "در فارسی مصوت‌های کوتاه نوشته نمی‌شوند. کلمه‌های فهرست درست تبدیل می‌شوند و بقیه حدس زده می‌شوند. برای نمونه، «راحت» به raht تبدیل می‌شود."
         ],
         [
-          "لینک خراب نمی‌شود",
-          "اسلاگِ یک اسلاگ خودش است و اسلاگ فقط وقتی با عنوان عوض می‌شود که خودتان بخواهید."
+          "لینک‌های پایدار",
+          "اسلاگ ساخته‌شده از یک اسلاگ، همان اسلاگ است. تغییر عنوان فقط وقتی اسلاگ را تغییر می‌دهد که خودتان خواسته باشید."
         ],
         [
-          "پایگاه داده تعیین می‌کند",
-          "یکی بودن دو اسلاگ را پایگاه داده تعیین می‌کند، نه کد، چون collationها فرق دارند."
+          "یکتایی را دیتابیس تعیین می‌کند",
+          "برابر بودن دو اسلاگ را دیتابیس تعیین می‌کند، نه کد، چون collationها با هم فرق دارند."
         ],
         [
           "تست با عنوان‌های یکسان",
@@ -509,7 +509,7 @@
         ],
         [
           "Templates",
-          "One name of your own for a template at every provider, from your settings or from your database."
+          "Each template has one name of your choice at every provider, read from your settings or from your database."
         ],
         [
           "Development",
@@ -517,11 +517,11 @@
         ],
         [
           "Accounts",
-          "Read the providers and their keys from your own database, so an admin’s change works at once."
+          "Read the providers and their keys from your own database, so an admin’s change applies at once."
         ],
         [
           "Your database",
-          "The package makes no table, route, or page by itself. You publish what you want."
+          "The package makes no table, route, or page by itself. You publish the ones you need."
         ]
       ],
       "fa": [
@@ -531,23 +531,23 @@
         ],
         [
           "جایگزین خودکار",
-          "اگر سرویسی پیام را رد کند یا قطع باشد، سرویس بعدی آن را می‌فرستد. با نوشتن سرویس‌های بعدی روشن می‌شود."
+          "اگر سرویسی پیام را رد کند یا قطع باشد، سرویس بعدی آن را ارسال می‌کند. برای فعال کردن آن، سرویس‌های بعدی را به ترتیب می‌نویسید."
         ],
         [
           "پترن",
-          "یک اسم دلخواه برای پترن در همه‌ی سرویس‌ها، از تنظیمات یا از پایگاه داده‌ی خودتان."
+          "هر پترن در همه‌ی سرویس‌ها یک نام دلخواه دارد که از تنظیمات یا از دیتابیس خودتان خوانده می‌شود."
         ],
         [
           "زمان توسعه",
-          "سرویس fake چیزی نمی‌فرستد و همه‌ی پیام‌ها را در لاگ می‌نویسد. صفحه‌اش را منتشر کنید تا کد ورود را بدون گوشی ببینید."
+          "سرویس fake پیامکی ارسال نمی‌کند و همه‌ی پیام‌ها را در لاگ می‌نویسد. صفحه‌اش را منتشر کنید تا کد ورود را بدون گوشی بخوانید."
         ],
         [
           "حساب‌ها",
-          "سرویس‌ها و کلیدها را از پایگاه داده‌ی خودتان بخوانید تا تغییر مدیر سایت همان لحظه کار کند."
+          "سرویس‌ها و کلیدها را از دیتابیس خودتان بخوانید تا تغییر مدیر سایت بلافاصله اعمال شود."
         ],
         [
-          "پایگاه داده‌ی شما",
-          "پکیج خودبه‌خود جدول، مسیر یا صفحه‌ای نمی‌سازد. هر چه بخواهید خودتان منتشر می‌کنید."
+          "دیتابیس شما",
+          "پکیج خودبه‌خود جدول، مسیر یا صفحه‌ای نمی‌سازد. هر کدام را که لازم دارید خودتان منتشر می‌کنید."
         ]
       ]
     },
@@ -574,11 +574,11 @@
       "en": [
         [
           "A code for every failure",
-          "No credit, a wrong key, or a missing template each has its own code, for your own text and alerts."
+          "No credit, a wrong key, and a missing template each have their own code, so you can write your own messages and alerts."
         ],
         [
-          "Careful about duplicates",
-          "When an answer never comes, the message may have been sent, so failover stops unless you allow duplicates."
+          "No accidental duplicates",
+          "When an answer never arrives, the message may have been sent, so failover stops unless you allow duplicates."
         ],
         [
           "Keys stay out of logs",
@@ -592,14 +592,14 @@
       "fa": [
         [
           "یک کد برای هر خطا",
-          "اعتبار ناکافی، کلید اشتباه و پترن ناموجود هر کدام کد خودشان را دارند، برای متن و هشدار خودتان."
+          "اعتبار ناکافی، کلید اشتباه و پترن ناموجود هر کدام کد جداگانه‌ای دارند تا متن خطا و هشدار را خودتان تعیین کنید."
         ],
         [
-          "مراقب ارسال تکراری",
-          "وقتی پاسخی نمی‌آید شاید پیام ارسال شده باشد، پس جایگزین خودکار متوقف می‌شود، مگر ارسال تکراری را مجاز کنید."
+          "جلوگیری از ارسال تکراری",
+          "وقتی پاسخ سرویس نمی‌رسد، شاید پیام ارسال شده باشد. در این حالت جایگزین خودکار متوقف می‌شود، مگر این‌که ارسال تکراری را مجاز کرده باشید."
         ],
         [
-          "کلید در لاگ نمی‌آید",
+          "کلیدها در لاگ نوشته نمی‌شوند",
           "کلید و رمز هیچ‌وقت در خطا یا لاگ نوشته نمی‌شوند."
         ],
         [
@@ -845,53 +845,53 @@
       "en": [
         [
           "Gateways",
-          "24 gateways, from Saman, Mellat, and Parsian to Zarinpal and Zibal, take the same order and return the same payment."
+          "24 gateways, from Saman, Mellat, and Parsian to Zarinpal and Zibal, accept the same order and return the same payment."
         ],
         [
           "Pay later",
-          "Digipay, TorobPay, SnappPay, and 5 more credit services are gateways like the others, and only ask for more about the order."
+          "Digipay, TorobPay, SnappPay, and 5 more credit services work like the other gateways. They only need more details of the order."
         ],
         [
           "Errors",
-          "About 650 codes of the gateways become 33 codes and 9 statuses, with the bank’s own code beside them."
+          "About 650 gateway codes are mapped to 33 error codes and 9 statuses, and the bank’s own code is kept beside them."
         ],
         [
           "Lost answers",
-          "When a verify has no answer, the payment is unknown and not failed, and a job verifies again."
+          "When a verify gets no answer, the payment is unknown, not failed, and a job verifies it again."
         ],
         [
-          "Who paid",
-          "Give the order a payer, and verify tells whether the money came from their own card, where the gateway can prove it."
+          "Checking the payer",
+          "Add a payer to the order, and verify tells you whether the money came from their own card, for gateways that can prove it."
         ],
         [
           "Accounts",
-          "Read the gateways and their keys from your own database, with a priority and a limit for each, so an admin’s change works at once."
+          "Read the gateways and their keys from your own database, with a priority and a limit for each, so an admin’s change applies at once."
         ]
       ],
       "fa": [
         [
           "درگاه‌ها",
-          "۲۴ درگاه، از سامان، ملت و پارسیان تا زرین‌پال و زیبال، یک نوع سفارش می‌گیرند و یک نوع پرداخت برمی‌گردانند."
+          "۲۴ درگاه، از سامان، ملت و پارسیان تا زرین‌پال و زیبال، همه یک نوع سفارش می‌گیرند و یک نوع پرداخت برمی‌گردانند."
         ],
         [
           "خرید اقساطی",
-          "دیجی‌پی، ترب‌پی، اسنپ‌پی و ۵ سرویس اعتباری دیگر هم درگاه‌هایی مثل بقیه‌اند و فقط اطلاعات بیشتری از سفارش می‌خواهند."
+          "دیجی‌پی، ترب‌پی، اسنپ‌پی و ۵ سرویس اعتباری دیگر هم مثل بقیه‌ی درگاه‌ها کار می‌کنند و فقط اطلاعات بیشتری از سفارش می‌خواهند."
         ],
         [
           "خطاها",
           "حدود ۶۵۰ کد درگاه‌ها به ۳۳ کد و ۹ وضعیت تبدیل می‌شوند، و کد خود بانک هم کنارشان هست."
         ],
         [
-          "پاسخ گم‌شده",
-          "وقتی تأیید پاسخی ندارد، پرداخت unknown است نه failed، و یک job دوباره تأیید می‌کند."
+          "پاسخ نرسیده",
+          "وقتی پاسخ تایید نمی‌رسد، وضعیت پرداخت unknown است، نه failed، و یک job دوباره آن را تایید می‌کند."
         ],
         [
-          "چه کسی پول داده",
-          "به سفارش یک پرداخت‌کننده بدهید تا تأیید بگوید پول از کارت خود او آمده یا نه، در درگاه‌هایی که می‌توانند ثابتش کنند."
+          "بررسی پرداخت‌کننده",
+          "پرداخت‌کننده را به سفارش اضافه کنید تا هنگام تایید مشخص شود پول از کارت خود او پرداخت شده است یا نه. این امکان در درگاه‌هایی کار می‌کند که اطلاعات لازم را می‌دهند."
         ],
         [
           "حساب‌ها",
-          "درگاه‌ها و کلیدها را از پایگاه داده‌ی خودتان بخوانید، هر کدام با اولویت و سقف خودش، تا تغییر مدیر سایت همان لحظه کار کند."
+          "درگاه‌ها و کلیدها را از دیتابیس خودتان بخوانید و برای هر کدام اولویت و سقف مبلغ تعیین کنید. تغییر مدیر سایت بلافاصله اعمال می‌شود."
         ]
       ]
     },
@@ -902,7 +902,7 @@
     },
     "keywords": {
       "en": "payment gateway pardakht zarinpal saman zibal jibit vandar payping nextpay paystar sepal digipay torobpay bnpl buy now pay later refund payer national code",
-      "fa": "درگاه پرداخت زرین‌پال سامان زیبال جیبیت وندار پی‌پینگ دیجی‌پی ترب‌پی خرید اقساطی برگشت پول"
+      "fa": "درگاه پرداخت زرین‌پال سامان زیبال جیبیت وندار پی‌پینگ دیجی‌پی ترب‌پی خرید اقساطی برگشت پول استرداد"
     },
     "seo": {
       "en": {
@@ -917,12 +917,12 @@
     "reliability": {
       "en": [
         [
-          "Your database is yours",
-          "The package makes no table, route, or page by itself. You publish what you want."
+          "Nothing is added by itself",
+          "The package makes no table, route, or page by itself. You publish the ones you need."
         ],
         [
-          "Careful with money",
-          "A second callback, a callback of another payment, a wrong amount, and a lost answer each have their own rule and tests."
+          "Rules for every edge case",
+          "A repeated callback, the callback of another payment, a wrong amount, and a lost answer each have their own rule and tests."
         ],
         [
           "Keys stay out of logs",
@@ -935,15 +935,15 @@
       ],
       "fa": [
         [
-          "پایگاه داده مال شماست",
-          "پکیج خودبه‌خود جدول، مسیر یا صفحه‌ای نمی‌سازد. هر چه بخواهید خودتان منتشر می‌کنید."
+          "دیتابیس در اختیار شماست",
+          "پکیج خودبه‌خود جدول، مسیر یا صفحه‌ای نمی‌سازد. هر کدام را که لازم دارید خودتان منتشر می‌کنید."
         ],
         [
-          "مراقب پول",
-          "برای callback تکراری، callback یک پرداخت دیگر، مبلغ اشتباه و پاسخ گم‌شده قاعده و تست جدا هست."
+          "قاعده‌ی مشخص برای هر حالت",
+          "بازگشت تکراری، بازگشت یک پرداخت دیگر، مبلغ اشتباه و پاسخ نرسیده، هر کدام قاعده و تست جداگانه دارند."
         ],
         [
-          "کلید در لاگ نمی‌آید",
+          "کلیدها در لاگ نوشته نمی‌شوند",
           "کلید، توکن و شماره‌ی کامل کارت هیچ‌وقت در لاگ، خطا یا جدول‌ها نوشته نمی‌شوند."
         ],
         [
@@ -1183,8 +1183,8 @@
     },
     "sitemap": "https://spirket.github.io/laravel-card-to-card/sitemap.xml",
     "summary": {
-      "en": "Card to card payments for Laravel that confirm themselves from the bank’s deposit SMS on the shop’s own Android phone. Your application can also decide itself.",
-      "fa": "پرداخت کارت به کارت برای لاراول که خودش تأیید می‌شود: از روی پیامک واریز بانک روی گوشی اندروید خود فروشنده. تصمیم آخر می‌تواند با پنل خودتان باشد."
+      "en": "Card to card payments for Laravel, confirmed automatically from the bank’s deposit SMS on the shop’s own Android phone. Your application can also make the final decision.",
+      "fa": "پرداخت کارت به کارت برای لاراول با تایید خودکار، بر اساس پیامک واریز بانک روی گوشی اندروید فروشنده. تصمیم نهایی را می‌توانید به پنل خودتان بسپارید."
     },
     "install": {
       "PHP": {
@@ -1283,35 +1283,35 @@
         ],
         [
           "The SMS’s own time",
-          "The time of the SMS decides, not the time it reached the site, so a phone that was offline loses nothing."
+          "A payment is matched by the time of the SMS, not the time it reached the site, so a phone that was offline misses nothing."
         ],
         [
           "A person decides the rest",
-          "A deposit that fits no payment waits for the shop to pick its order, in the app or in your own panel."
+          "A deposit that matches no payment waits for the shop to pick its order, in the app or in your own panel."
         ],
         [
           "No server in between",
           "The money goes straight to the shop’s account. Only what a deposit SMS says of the deposit goes to your site."
         ],
         [
-          "Run from your admin panel",
+          "Managed from your admin panel",
           "Your own panel adds cards and connects phones through the package’s API, with a QR code. Cards are kept in the database. One phone can serve several shops."
         ],
         [
-          "It learns a new SMS",
-          "A bank whose SMS the app can’t read is taught to it by a tap on the amount."
+          "New SMS formats",
+          "When the app can’t read a bank’s SMS, the shop taps the amount once, and the app reads the next ones."
         ],
         [
           "Your application decides",
-          "The phone can only report, and your panel confirms or rejects with its own access control. Who decided, when, and why is stored."
+          "The phone can be limited to reporting, while your panel confirms or rejects with its own access control. Who decided, when, and why is stored."
         ],
         [
-          "Only an API",
+          "API first",
           "One address gives your page the cards, the exact amount, the time left, and the status. The package adds no table, route, or page by itself, and sample pages come with one command."
         ],
         [
           "Settings from your database",
-          "The package asks your application for its settings each time, so an admin’s change works at once."
+          "The package asks your application for its settings each time, so an admin’s change applies at once."
         ]
       ],
       "fa": [
@@ -1321,11 +1321,11 @@
         ],
         [
           "زمان خود پیامک",
-          "زمان پیامک ملاک است، نه زمان رسیدن آن به سایت. پس اگر گوشی مدتی اینترنت نداشته باشد، پرداخت گم نمی‌شود."
+          "زمان پیامک ملاک است، نه زمان رسیدن آن به سایت. بنابراین اگر گوشی مدتی اینترنت نداشته باشد، پرداختی از دست نمی‌رود."
         ],
         [
-          "بقیه با فروشنده",
-          "واریزی که به هیچ پرداختی نمی‌خورد منتظر می‌ماند تا فروشنده سفارشش را انتخاب کند، در برنامه‌ی گوشی یا پنل خودتان."
+          "تصمیم فروشنده برای بقیه",
+          "واریزی که با هیچ پرداختی مطابقت ندارد منتظر می‌ماند تا فروشنده سفارشش را انتخاب کند، در برنامه‌ی گوشی یا پنل خودتان."
         ],
         [
           "بدون سرور واسط",
@@ -1333,23 +1333,23 @@
         ],
         [
           "از پنل مدیریت خودتان",
-          "پنل خود شما از راه API پکیج کارت اضافه می‌کند و گوشی را با یک کد QR وصل می‌کند. کارت‌ها در پایگاه داده می‌مانند. یک گوشی می‌تواند برای چند فروشگاه کار کند."
+          "پنل شما از طریق API پکیج کارت اضافه می‌کند و گوشی را با کد QR متصل می‌کند. کارت‌ها در دیتابیس ذخیره می‌شوند. یک گوشی می‌تواند برای چند فروشگاه کار کند."
         ],
         [
-          "پیامک تازه را یاد می‌گیرد",
-          "اگر برنامه پیامک بانکی را نخواند، فروشنده روی مبلغ آن می‌زند و برنامه پیامک‌های بعدی را یاد می‌گیرد."
+          "یادگیری پیامک جدید",
+          "اگر برنامه پیامک بانکی را نخواند، فروشنده روی مبلغ آن ضربه می‌زند تا برنامه پیامک‌های بعدی همان بانک را بخواند."
         ],
         [
           "تصمیم با برنامه‌ی شما",
-          "گوشی می‌تواند فقط خبر بدهد و پنل شما با دسترسی‌های خودش تأیید یا رد کند. اینکه چه کسی، کی و چرا تصمیم گرفته ثبت می‌شود."
+          "گوشی می‌تواند فقط واریز را گزارش کند و پنل شما با دسترسی‌های خودش آن را تایید یا رد کند. تصمیم‌گیرنده، زمان و دلیل هر تصمیم ثبت می‌شود."
         ],
         [
-          "فقط API",
-          "یک آدرس کارت‌ها، مبلغ دقیق، زمان باقی‌مانده و وضعیت را به صفحه‌ی شما می‌دهد. پکیج خودبه‌خود جدول، مسیر یا صفحه‌ای نمی‌سازد و صفحه‌های نمونه با یک دستور می‌آیند."
+          "مبتنی بر API",
+          "یک آدرس کارت‌ها، مبلغ دقیق، زمان باقی‌مانده و وضعیت را به صفحه‌ی شما می‌دهد. پکیج خودبه‌خود جدول، مسیر یا صفحه‌ای نمی‌سازد و صفحه‌های نمونه با یک دستور منتشر می‌شوند."
         ],
         [
-          "تنظیمات از پایگاه داده‌ی شما",
-          "پکیج هر بار تنظیمات را از برنامه‌ی شما می‌پرسد، پس تغییر مدیر سایت همان لحظه کار می‌کند."
+          "تنظیمات از دیتابیس شما",
+          "پکیج هر بار تنظیمات را از برنامه‌ی شما می‌خواند، بنابراین تغییر مدیر سایت بلافاصله اعمال می‌شود."
         ]
       ]
     },
@@ -1369,7 +1369,7 @@
       },
       "fa": {
         "title": "laravel-card-to-card: پرداخت کارت به کارت در لاراول | اسپرکت",
-        "description": "پرداخت کارت به کارت برای لاراول که از روی پیامک واریز بانک روی گوشی اندروید فروشنده خودش تأیید می‌شود. یک درگاه برای laravel-pardakht. با API و تأیید در پنل خودتان. با مجوز MIT."
+        "description": "پرداخت کارت به کارت برای لاراول که بر اساس پیامک واریز بانک روی گوشی اندروید فروشنده، خودکار تایید می‌شود. یک درگاه برای laravel-pardakht. با API و تایید در پنل خودتان. با مجوز MIT."
       }
     },
     "reliability": {
@@ -1380,7 +1380,7 @@
         ],
         [
           "Nothing is guessed",
-          "Your application gets the exact amount and time, and who paid when the SMS says it. What the SMS doesn’t say is null."
+          "Your application gets the exact amount and time, and who paid when the SMS includes it. Anything missing from the SMS is null."
         ],
         [
           "Go, Rust, and PHP",
@@ -1394,19 +1394,19 @@
       "fa": [
         [
           "پیامک جعلی",
-          "واریزی که موجودی‌اش با پیامک قبلی نمی‌خواند منتظر تأیید یک نفر می‌ماند، چون پیامک را می‌شود جعل کرد."
+          "پیامک را می‌توان جعل کرد. به همین دلیل، واریزی که موجودی آن با پیامک قبلی سازگار نیست منتظر تایید فروشنده می‌ماند."
         ],
         [
           "بدون حدس",
-          "مبلغ و زمان دقیق به برنامه‌ی شما می‌رسد، و اگر پیامک بگوید، اسم یا چهار رقم آخر کارت واریزکننده. هر چه پیامک نگوید null است."
+          "مبلغ و زمان دقیق به برنامه‌ی شما می‌رسد، و اگر در پیامک آمده باشد، نام یا چهار رقم آخر کارت واریزکننده هم داده می‌شود. هر چه در پیامک نباشد null است."
         ],
         [
           "Go، Rust و PHP",
-          "همان درگاه، API و برنامه در هر سه زبان. یک درگاه به نام card-to-card برای laravel-pardakht است."
+          "درگاه، API و برنامه در هر سه زبان یکسان است. این پکیج یک درگاه با نام card-to-card به laravel-pardakht اضافه می‌کند."
         ],
         [
           "کلید روی گوشی می‌ماند",
-          "کلیدی که درخواست‌های گوشی را امضا می‌کند هیچ‌وقت از گوشی بیرون نمی‌رود. برنامه با الگو، یا اثر انگشت و چهرهٔ گوشی، باز می‌شود."
+          "کلیدی که درخواست‌های گوشی را امضا می‌کند هیچ‌وقت از گوشی بیرون نمی‌رود. برنامه با الگو، یا اثر انگشت و چهره‌ی گوشی، باز می‌شود."
         ]
       ]
     },
@@ -1416,7 +1416,7 @@
     },
     "menu": {
       "en": "Confirmed from the bank’s deposit SMS",
-      "fa": "تأیید خودکار از روی پیامک واریز"
+      "fa": "تایید خودکار از روی پیامک واریز"
     },
     "short": {
       "en": "Card to card",

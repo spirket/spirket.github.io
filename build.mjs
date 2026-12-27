@@ -22,6 +22,7 @@ const each = (items, render) => items.map(render).join('');
 const number = (n, lang) => new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en').format(n);
 const count = (n, t, lang) => (n === 1 ? t.catalog.one : t.catalog.many).replace('{n}', number(n, lang));
 // Featured packages come first. Inside each group the order is that of packages.json, as in the picker.
+// The pages of each package's documentation, in the groups of its own menu.
 const guides = JSON.parse(read('guides.json'));
 const glyphs = {
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -443,7 +444,7 @@ const home = (lang, pkgs) => {
           <div class="${tile} lg:col-span-5">
             <h3 class="${tileTitle}">${escape(t.ways.items[1][0])}</h3>
             <p class="${tileText}">${escape(t.ways.items[1][1])}</p>
-            <ul class="mt-7 border-t border-foam/12">${each(guides[sample.name].slice(0, 4), ([page, en, fa]) => `
+            <ul class="mt-7 border-t border-foam/12">${each(guides[sample.name].flatMap((group) => group.pages).filter(([page]) => ['install', 'models', 'validation', 'queries'].includes(page)), ([page, en, fa]) => `
               <li class="flex min-h-12 items-center justify-between gap-4 border-b border-foam/12 text-[15px]">${each(lang === 'fa' ? ['fa', 'en'] : ['en', 'fa'], (other, i) => `<a class="${plain} min-h-12${i ? ' text-foam' : ''}" href="${escape(sample.docs[other])}${escape(page)}/" lang="${other}" dir="${other === 'fa' ? 'rtl' : 'ltr'}" hreflang="${other}">${escape(other === 'fa' ? fa : en)}</a>`)}</li>`)}
             </ul>
           </div>
@@ -522,9 +523,14 @@ const one = (pkg, lang, pkgs) => {
         <h2 class="poster text-[clamp(40px,5vw,68px)] text-pine">${escape(t.package.guide)}</h2>
         <p class="max-w-[30em] text-lg leading-relaxed text-foam">${escape(t.package.guideText)}</p>
       </div>
-      <ol class="mt-9 grid gap-x-6 min-[480px]:grid-cols-2 sm:gap-x-10 lg:grid-cols-3" data-fold="6" data-fold-label="${escape(t.fold.replace('{n}', number(guides[pkg.name].length, lang)))}">${each(guides[pkg.name], ([page, en, fa]) => `
-        <li class="border-t border-foam/20"><a class="group flex min-h-14 items-center justify-between gap-3 py-3 font-semibold leading-snug sm:text-lg transition-colors duration-150 hover:text-lamp" href="${escape(pkg.docs[lang])}${escape(page)}/">${escape(lang === 'fa' ? fa : en)}<svg class="h-4 w-4 shrink-0 text-foam transition-transform duration-150 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>`)}
-      </ol>
+      <div class="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8 ${{ 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5' }[guides[pkg.name].length]}">${each(guides[pkg.name], (group) => `
+        <div>
+          <h3 class="border-b border-foam/20 pb-3 text-[15px] font-bold text-lamp">${escape(group.title[lang])}</h3>
+          <ul class="mt-2">${each(group.pages, ([page, en, fa]) => `
+            <li><a class="flex min-h-11 items-center py-1.5 leading-snug text-foam transition-colors duration-150 hover:text-white" href="${escape(pkg.docs[lang])}${escape(page)}/">${escape(lang === 'fa' ? fa : en)}</a></li>`)}
+          </ul>
+        </div>`)}
+      </div>
     </section>` : ''}${pkg.supports ? supports(pkg, lang) : ''}
     <section class="shell pb-20">
       <dl class="grid gap-x-12 gap-y-8 border-y border-foam/15 py-8 sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none">${each(facts, ([term, text, dir, href, date]) => `
