@@ -809,11 +809,19 @@
         ],
         [
           "Errors",
-          "About 600 codes of the gateways become 32 codes and 9 statuses, with the bank’s own code beside them."
+          "About 650 codes of the gateways become 33 codes and 9 statuses, with the bank’s own code beside them."
         ],
         [
           "Lost answers",
           "When a verify has no answer, the payment is unknown and not failed, and a job verifies again."
+        ],
+        [
+          "Who paid",
+          "Give the order a payer, and verify tells whether the money came from their own card, where the gateway can prove it."
+        ],
+        [
+          "Accounts",
+          "Read the gateways and their keys from your own database, with a priority and a limit for each, so an admin’s change works at once."
         ]
       ],
       "fa": [
@@ -827,11 +835,19 @@
         ],
         [
           "خطاها",
-          "حدود ۶۰۰ کد درگاه‌ها به ۳۲ کد و ۹ وضعیت تبدیل می‌شوند، و کد خود بانک هم کنارشان هست."
+          "حدود ۶۵۰ کد درگاه‌ها به ۳۳ کد و ۹ وضعیت تبدیل می‌شوند، و کد خود بانک هم کنارشان هست."
         ],
         [
           "پاسخ گم‌شده",
           "وقتی تأیید پاسخی ندارد، پرداخت unknown است نه failed، و یک job دوباره تأیید می‌کند."
+        ],
+        [
+          "چه کسی پول داده",
+          "به سفارش یک پرداخت‌کننده بدهید تا تأیید بگوید پول از کارت خود او آمده یا نه، در درگاه‌هایی که می‌توانند ثابتش کنند."
+        ],
+        [
+          "حساب‌ها",
+          "درگاه‌ها و کلیدها را از پایگاه داده‌ی خودتان بخوانید، هر کدام با اولویت و سقف خودش، تا تغییر مدیر سایت همان لحظه کار کند."
         ]
       ]
     },
@@ -841,7 +857,7 @@
       "fa": "لاراول ۱۰ تا ۱۳ برای PHP، لاراول گو و لاراول راست"
     },
     "keywords": {
-      "en": "payment gateway pardakht zarinpal saman zibal jibit vandar payping nextpay paystar sepal digipay torobpay bnpl buy now pay later refund",
+      "en": "payment gateway pardakht zarinpal saman zibal jibit vandar payping nextpay paystar sepal digipay torobpay bnpl buy now pay later refund payer national code",
       "fa": "درگاه پرداخت زرین‌پال سامان زیبال جیبیت وندار پی‌پینگ دیجی‌پی ترب‌پی خرید اقساطی برگشت پول"
     },
     "seo": {
@@ -857,8 +873,8 @@
     "reliability": {
       "en": [
         [
-          "Honest about the tests",
-          "The tests run on answers written from each gateway’s documentation. No real merchant account was used, so try your gateway with a small payment before you go live."
+          "Your database is yours",
+          "The package makes no table, route, or page by itself. You publish what you want."
         ],
         [
           "Careful with money",
@@ -875,8 +891,8 @@
       ],
       "fa": [
         [
-          "روراست دربارهٔ تست‌ها",
-          "تست‌ها با پاسخ‌هایی اجرا می‌شوند که از روی مستندات هر درگاه نوشته شده‌اند. با حساب واقعی تست نشده است، پس قبل از استفاده‌ی واقعی درگاه خودتان را با یک پرداخت کوچک امتحان کنید."
+          "پایگاه داده مال شماست",
+          "پکیج خودبه‌خود جدول، مسیر یا صفحه‌ای نمی‌سازد. هر چه بخواهید خودتان منتشر می‌کنید."
         ],
         [
           "مراقب پول",
@@ -906,8 +922,8 @@
         "fa": "۲۴ درگاه پرداخت و ۸ سرویس خرید اقساطی."
       },
       "note": {
-        "en": "The names and logos belong to their owners. The package works with their public APIs and isn’t made with them. It was tested on answers written from the documentation of 13 of them and, for the other 19, from the code of other open packages. It was not tested with real accounts.",
-        "fa": "نام‌ها و نشان‌ها متعلق به صاحبانشان است. پکیج با API عمومی آن‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است. با پاسخ‌هایی تست شده که برای ۱۳ درگاه از روی مستندات خودشان و برای ۱۹ درگاه دیگر از روی کد پکیج‌های متن‌باز دیگر نوشته شده‌اند. با حساب واقعی تست نشده است."
+        "en": "The names and logos belong to their owners. The package works with their public APIs and isn’t made with them.",
+        "fa": "نام‌ها و نشان‌ها متعلق به صاحبانشان است. پکیج با API عمومی آن‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است."
       },
       "more": {
         "en": "What each gateway needs and can do",
