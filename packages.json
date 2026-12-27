@@ -1215,7 +1215,7 @@
         ],
         [
           "Run from your admin panel",
-          "A manager adds cards and connects phones on a page of your admin panel, with a QR code and no card in .env. One phone can serve several shops."
+          "Your own panel adds cards and connects phones through the package’s API, with a QR code. Cards are kept in the database. One phone can serve several shops."
         ],
         [
           "It learns a new SMS",
@@ -1241,7 +1241,7 @@
         ],
         [
           "از پنل مدیریت خودتان",
-          "مدیر در صفحه‌ای از پنل مدیریت شما کارت اضافه می‌کند و گوشی را با یک کد QR وصل می‌کند، بدون نوشتن کارت در ‎.env. یک گوشی می‌تواند برای چند فروشگاه کار کند."
+          "پنل خود شما از راه API پکیج کارت اضافه می‌کند و گوشی را با یک کد QR وصل می‌کند. کارت‌ها در پایگاه داده می‌مانند. یک گوشی می‌تواند برای چند فروشگاه کار کند."
         ],
         [
           "پیامک تازه را یاد می‌گیرد",
