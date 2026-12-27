@@ -758,11 +758,11 @@
       "en": [
         [
           "Gateways",
-          "Saman, Zarinpal, Zibal, Jibit, Vandar, PayPing, and five more take the same order and return the same payment."
+          "24 gateways, from Saman, Mellat, and Parsian to Zarinpal and Zibal, take the same order and return the same payment."
         ],
         [
           "Pay later",
-          "Digipay and TorobPay are gateways like the others, and only ask for more about the order."
+          "Digipay, TorobPay, SnappPay, and 5 more credit services are gateways like the others, and only ask for more about the order."
         ],
         [
           "Errors",
@@ -776,11 +776,11 @@
       "fa": [
         [
           "درگاه‌ها",
-          "سامان، زرین‌پال، زیبال، جیبیت، وندار، پی‌پینگ و پنج درگاه دیگر یک نوع سفارش می‌گیرند و یک نوع پرداخت برمی‌گردانند."
+          "۲۴ درگاه، از سامان، ملت و پارسیان تا زرین‌پال و زیبال، یک نوع سفارش می‌گیرند و یک نوع پرداخت برمی‌گردانند."
         ],
         [
           "خرید اقساطی",
-          "دیجی‌پی و ترب‌پی هم درگاه‌هایی مثل بقیه‌اند و فقط اطلاعات بیشتری از سفارش می‌خواهند."
+          "دیجی‌پی، ترب‌پی، اسنپ‌پی و ۵ سرویس اعتباری دیگر هم درگاه‌هایی مثل بقیه‌اند و فقط اطلاعات بیشتری از سفارش می‌خواهند."
         ],
         [
           "خطاها",
@@ -804,11 +804,11 @@
     "seo": {
       "en": {
         "title": "laravel-pardakht: Iranian payment gateways for Laravel | Spirket",
-        "description": "Payments through Saman, Zarinpal, Zibal, Jibit, and 7 more Iranian gateways, and buy now, pay later with Digipay and TorobPay, for Laravel in PHP, Go, and Rust. MIT licensed."
+        "description": "Payments through Saman, Zarinpal, Zibal, Jibit, and 20 more Iranian gateways, and buy now, pay later with Digipay, TorobPay, SnappPay, and 5 more services, for Laravel in PHP, Go, and Rust. MIT licensed."
       },
       "fa": {
         "title": "laravel-pardakht: پکیج درگاه پرداخت لاراول | اسپرکت",
-        "description": "پرداخت از طریق سامان، زرین‌پال، زیبال، جیبیت و ۷ درگاه ایرانی دیگر، و خرید اقساطی با دیجی‌پی و ترب‌پی، برای لاراول در PHP، Go و Rust. با مجوز MIT."
+        "description": "پرداخت از طریق سامان، زرین‌پال، زیبال، جیبیت و ۲۰ درگاه ایرانی دیگر، و خرید اقساطی با دیجی‌پی، ترب‌پی، اسنپ‌پی و ۵ سرویس دیگر، برای لاراول در PHP، Go و Rust. با مجوز MIT."
       }
     },
     "reliability": {

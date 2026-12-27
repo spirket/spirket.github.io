@@ -177,22 +177,22 @@ const panel = (pkg, lang, own) => {
           <li aria-current="page" lang="en" dir="ltr">${escape(pkg.name)}</li>
         </ol>
       </nav>` : ''}
-      <div class="shell grid grid-cols-[minmax(0,1fr)] items-start gap-x-16 gap-y-14 pb-16 ${own ? 'pt-8 lg:pt-10' : 'pt-20 lg:pt-28'} lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:pb-20">
-        <div>
-          <${h} class="text-pine">
+      <div class="shell grid grid-cols-[minmax(0,1fr)] items-start gap-x-16 gap-y-14 pb-16 max-lg:gap-y-0 ${own ? 'pt-8 lg:pt-10' : 'pt-20 lg:pt-28'} lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:pb-20">
+        <div class="max-lg:contents">
+          <${h} class="text-pine max-lg:order-1">
             <span class="poster block ${pkg.name.length > 16 ? 'text-[clamp(38px,5.2vw,78px)]' : 'text-[clamp(44px,6.6vw,96px)]'} wrap-anywhere sm:whitespace-nowrap rtl:text-right" lang="en" dir="ltr">${escape(pkg.name)}</span>${pkg.heading?.[lang] ? `
             <span class="mt-3 block font-[Lalezar] text-[clamp(28px,3.4vw,44px)] leading-[1.4] text-lamp">${escape(pkg.heading[lang])}</span>` : ''}
           </${h}>
-          <p class="mt-5 max-w-[34em] text-xl leading-relaxed text-white">${escape(pkg.summary[lang])}</p>
-          <div class="mt-8">${install(pkg, t)}
+          <p class="mt-5 max-w-[34em] text-xl leading-relaxed text-white max-lg:order-2">${escape(pkg.summary[lang])}</p>
+          <div class="mt-8 max-lg:order-4 max-lg:mt-10">${install(pkg, t)}
           </div>
-          <p class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">${pkg.docs ? `
+          <p class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 max-lg:order-5">${pkg.docs ? `
             <a class="${primary}" href="${escape(pkg.docs[lang])}${escape(pkg.guide ?? 'install/')}">${escape(t.docs)}</a>` : ''}${own ? '' : `
             <a class="${link}" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
             <a class="${link}" href="${escape(pkg.repo)}">${escape(t.source)}</a>
           </p>
         </div>${pkg.picture ? `
-        <div class="lg:pt-3">${pictures[pkg.picture](t, pkg)}${pkg.picture === 'calendar' ? `
+        <div class="max-lg:order-3 max-lg:mt-10 lg:pt-3">${pictures[pkg.picture](t, pkg)}${pkg.picture === 'calendar' ? `
           <dl class="mx-auto mt-8 grid max-w-[340px] grid-cols-2 gap-6 border-t border-foam/20 pt-6" aria-live="polite">
             <div><dt class="text-sm text-foam">${escape(t.calendar.page)}</dt><dd class="mt-1 text-lg font-bold"><bdi data-page lang="fa"></bdi></dd></div>
             <div><dt class="text-sm text-foam">${escape(t.calendar.database)}</dt><dd class="mt-1 font-mono text-lg font-bold tabular-nums rtl:text-right" data-database dir="ltr"></dd></div>
