@@ -1133,6 +1133,66 @@
             "));"
           ]
         ]
+      },
+      "Go": {
+        "command": "go get github.com/spirket/laravel-card-to-card",
+        "registry": [
+          "pkg.go.dev",
+          "https://pkg.go.dev/github.com/spirket/laravel-card-to-card"
+        ],
+        "code": [
+          [
+            "payment, err := pardakht.Start(r, pardakht.Order{"
+          ],
+          [
+            "    ID:          rand.Text(),"
+          ],
+          [
+            "    Amount:      pardakht.Toman(250_000),"
+          ],
+          [
+            "    CallbackURL: back,"
+          ],
+          [
+            "    Gateway:     \"card-to-card\","
+          ],
+          [
+            "})"
+          ]
+        ]
+      },
+      "Rust": {
+        "command": "cargo add laravel-pardakht laravel-card-to-card",
+        "registry": [
+          "crates.io",
+          "https://crates.io/crates/laravel-card-to-card"
+        ],
+        "code": [
+          [
+            "let payment = laravel_pardakht::start(laravel_pardakht::Order {"
+          ],
+          [
+            "    id: Uuid::now_v7().to_string(),"
+          ],
+          [
+            "    amount: Money::toman(250_000),"
+          ],
+          [
+            "    callback_url: route!(callback, order.id)?,"
+          ],
+          [
+            "    gateway: \"card-to-card\".to_owned(),"
+          ],
+          [
+            "    ..Default::default()"
+          ],
+          [
+            "})"
+          ],
+          [
+            ".await?;"
+          ]
+        ]
       }
     },
     "features": {
@@ -1191,8 +1251,8 @@
     },
     "license": "MIT",
     "requires": {
-      "en": "PHP 8.1 or later, Laravel 10 to 13, laravel-pardakht, and an Android phone (8 or later)",
-      "fa": "PHP 8.1 به بالا، لاراول ۱۰ تا ۱۳، laravel-pardakht و یک گوشی اندروید (۸ به بالا)"
+      "en": "Laravel 10 to 13 with PHP 8.1 or later, Laravel Go 0.5 or later, or Laravel Rust 0.6 or later, with laravel-pardakht and an Android phone (8 or later)",
+      "fa": "لاراول ۱۰ تا ۱۳ با PHP 8.1 به بالا، لاراول گو ۰٫۵ به بالا یا لاراول راست ۰٫۶ به بالا، همراه laravel-pardakht و یک گوشی اندروید (۸ به بالا)"
     },
     "keywords": {
       "en": "card to card payment iran bank sms deposit android gateway pardakht",
@@ -1216,11 +1276,11 @@
         ],
         [
           "What was tested",
-          "The PHP tests pass on SQLite, PostgreSQL, and MySQL, and so do the app’s tests, on messages written after the usual forms of Iranian banks."
+          "The tests use messages written after the usual forms of Iranian banks. No real bank SMS has been tried yet."
         ],
         [
-          "PHP only, for now",
-          "There is no Go or Rust version yet. It is a gateway named card-to-card for laravel-pardakht."
+          "Go, Rust, and PHP",
+          "The same gateway, payment page, and app in the three languages. It is a gateway named card-to-card for laravel-pardakht."
         ],
         [
           "The key stays on the phone",
@@ -1234,11 +1294,11 @@
         ],
         [
           "چه چیزی تست شده",
-          "تست‌های PHP روی SQLite و PostgreSQL و MySQL و تست‌های برنامه سبزند، با پیامک‌هایی که از روی شکل معمول پیامک بانک‌های ایران نوشته شده‌اند."
+          "تست‌ها با پیامک‌هایی کار می‌کنند که از روی شکل معمول پیامک بانک‌های ایران نوشته شده‌اند. هنوز هیچ پیامک واقعی بانک امتحان نشده است."
         ],
         [
-          "فعلاً فقط PHP",
-          "هنوز نسخهٔ Go و Rust ندارد. یک درگاه به نام card-to-card برای laravel-pardakht است."
+          "Go، Rust و PHP",
+          "همان درگاه، صفحهٔ پرداخت و برنامه در هر سه زبان. یک درگاه به نام card-to-card برای laravel-pardakht است."
         ],
         [
           "کلید روی گوشی می‌ماند",
