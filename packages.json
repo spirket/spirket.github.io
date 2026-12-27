@@ -451,7 +451,7 @@
       "en": [
         [
           "Providers",
-          "One way to send through Kavenegar, sms.ir, Melipayamak, and 13 more. Change the provider in .env, not in the code."
+          "One way to send through Kavenegar, sms.ir, Melipayamak, and 13 more. Nine of them can also call and read a login code."
         ],
         [
           "Failover",
@@ -459,7 +459,7 @@
         ],
         [
           "Templates",
-          "One name of your own for a template at every provider, for login codes and orders."
+          "One name of your own for a template at every provider, from your settings or from your database."
         ],
         [
           "Development",
@@ -469,7 +469,7 @@
       "fa": [
         [
           "سرویس‌ها",
-          "یک روش ارسال برای کاوه‌نگار، sms.ir، ملی‌پیامک و ۱۳ سرویس دیگر. سرویس را در ‎.env‎ عوض می‌کنید، نه در کد."
+          "یک روش ارسال برای کاوه‌نگار، sms.ir، ملی‌پیامک و ۱۳ سرویس دیگر. نُه سرویس تماس صوتی برای کد ورود هم دارند."
         ],
         [
           "جایگزین خودکار",
@@ -477,7 +477,7 @@
         ],
         [
           "پترن",
-          "یک اسم دلخواه برای پترن در همه‌ی سرویس‌ها، برای کد ورود و سفارش."
+          "یک اسم دلخواه برای پترن در همه‌ی سرویس‌ها، از تنظیمات یا از پایگاه داده‌ی خودتان."
         ],
         [
           "زمان توسعه",
@@ -559,10 +559,10 @@
         "fa": "نام‌ها و نشان‌ها متعلق به صاحبانشان است. پکیج با API عمومی این سرویس‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است. تست‌ها با سرورهای ساختگی انجام شده‌اند، نه حساب واقعی."
       },
       "more": {
-        "en": "What each provider needs",
-        "fa": "هر سرویس چه چیزی لازم دارد"
+        "en": "What each provider can do",
+        "fa": "امکانات هر سرویس"
       },
-      "page": "providers/",
+      "page": "features/",
       "items": [
         [
           "kavenegar",

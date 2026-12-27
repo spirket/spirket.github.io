@@ -135,9 +135,24 @@
    "سرویس‌ها"
   ],
   [
+   "features",
+   "What each provider can do",
+   "امکانات هر سرویس"
+  ],
+  [
    "templates",
    "Templates and login codes",
    "پترن و کد ورود"
+  ],
+  [
+   "database",
+   "Templates in your database",
+   "پترن در پایگاه داده"
+  ],
+  [
+   "calls",
+   "Voice calls",
+   "تماس صوتی"
   ],
   [
    "failover",
