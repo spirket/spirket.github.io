@@ -107,6 +107,14 @@
         [
           "Holidays",
           "Iran’s official holidays from 1403 to 1406, and working-day calculations."
+        ],
+        [
+          "Languages",
+          "Month names and phrases in eight languages, such as Persian, English, Dari, and Kurdish."
+        ],
+        [
+          "Your admin panel",
+          "Your application can give the time zone, the language, the weekend, and the holidays. A change in the panel needs no restart."
         ]
       ],
       "fa": [
@@ -125,6 +133,14 @@
         [
           "تعطیلات",
           "تعطیلات رسمی ایران از ۱۴۰۳ تا ۱۴۰۶ و محاسبهٔ روزهای کاری."
+        ],
+        [
+          "زبان",
+          "نام ماه‌ها و عبارت‌ها به هشت زبان، مثل فارسی، انگلیسی، دری و کردی."
+        ],
+        [
+          "پنل مدیریت",
+          "برنامهٔ شما می‌تواند منطقهٔ زمانی، زبان، آخر هفته و تعطیلات را بدهد. تغییر در پنل به راه‌اندازی دوباره نیاز ندارد."
         ]
       ]
     },
@@ -290,6 +306,14 @@
         [
           "Links",
           "A link stays the same when its title changes, and a link typed with an Arabic keyboard finds its page."
+        ],
+        [
+          "Several shops",
+          "Slugs can be unique within one shop, so two shops can have a product with the same slug."
+        ],
+        [
+          "Your admin panel",
+          "Your application can give the style, the separator, the length, and your own words. A change in the panel needs no restart."
         ]
       ],
       "fa": [
@@ -308,6 +332,14 @@
         [
           "لینک",
           "با تغییر عنوان، لینک عوض نمی‌شود و لینکی که با کیبورد عربی تایپ شده باشد صفحه‌اش را پیدا می‌کند."
+        ],
+        [
+          "چند فروشگاه",
+          "اسلاگ می‌تواند فقط در یک فروشگاه یکتا باشد، پس دو فروشگاه می‌توانند محصولی با اسلاگ یکسان داشته باشند."
+        ],
+        [
+          "پنل مدیریت",
+          "برنامه‌ی شما می‌تواند سبک، جداکننده، طول و کلمه‌های خودتان را بدهد. تغییر در پنل به راه‌اندازی دوباره نیاز ندارد."
         ]
       ]
     },
