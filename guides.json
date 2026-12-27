@@ -166,27 +166,29 @@
   {
    "title": { "en": "Get started", "fa": "شروع" },
    "pages": [
-    ["install", "Install", "نصب"],
-    ["app", "The app", "برنامه‌ی گوشی"],
-    ["connect", "Connect the phone", "اتصال گوشی"]
+    ["install", "Installation", "نصب"],
+    ["app", "The Android app", "برنامه‌ی اندروید"],
+    ["connect", "Connecting an Android phone", "اتصال گوشی اندروید"],
+    ["iphone", "Connecting an iPhone", "اتصال آیفون"]
    ]
   },
   {
-   "title": { "en": "Payments", "fa": "پرداخت" },
+   "title": { "en": "Payments", "fa": "پرداخت‌ها" },
    "pages": [
-    ["pay", "Take a payment", "گرفتن پرداخت"],
-    ["decide", "Confirm in your application", "تأیید در برنامه‌ی شما"],
-    ["match", "How a deposit is matched", "تشخیص واریز"],
-    ["panel", "Your admin panel", "پنل مدیریت شما"]
+    ["pay", "Taking a payment", "دریافت پرداخت"],
+    ["decide", "Confirming in your application", "تایید در برنامه‌ی خودتان"],
+    ["match", "How a deposit is matched", "روش تشخیص واریز"],
+    ["panel", "Admin panel", "پنل مدیریت"]
    ]
   },
   {
-   "title": { "en": "Use it", "fa": "استفاده" },
+   "title": { "en": "Reference", "fa": "مرجع" },
    "pages": [
-    ["daily", "Every day in the app", "کار هر روز با برنامه"],
-    ["settings", "Settings", "تنظیمات"],
-    ["safety", "Safety", "امنیت"],
-    ["notes", "Good to know", "خوب است بدانید"]
+    ["daily", "Daily use of the app", "کار روزانه با برنامه"],
+    ["settings", "Configuration", "تنظیمات"],
+    ["safety", "Security", "امنیت"],
+    ["upgrade", "Upgrading", "به‌روزرسانی"],
+    ["notes", "Roadmap and contributing", "برنامه‌های آینده و مشارکت"]
    ]
   }
  ]

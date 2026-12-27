@@ -1183,8 +1183,8 @@
     },
     "sitemap": "https://spirket.github.io/laravel-card-to-card/sitemap.xml",
     "summary": {
-      "en": "Card to card payments for Laravel, confirmed automatically from the bank’s deposit SMS on the shop’s own Android phone. Your application can also make the final decision.",
-      "fa": "پرداخت کارت به کارت برای لاراول با تایید خودکار، بر اساس پیامک واریز بانک روی گوشی اندروید فروشنده. تصمیم نهایی را می‌توانید به پنل خودتان بسپارید."
+      "en": "Card to card payments for Laravel, confirmed automatically from the bank’s deposit SMS on the shop’s own Android phone or iPhone. Your application can also make the final decision.",
+      "fa": "پرداخت کارت به کارت برای لاراول با تایید خودکار، بر اساس پیامک واریز بانک روی گوشی اندروید یا آیفون فروشنده. تصمیم نهایی را می‌توانید به پنل خودتان بسپارید."
     },
     "install": {
       "PHP": {
@@ -1355,21 +1355,21 @@
     },
     "license": "MIT",
     "requires": {
-      "en": "Laravel 10 to 13 with PHP 8.1 or later, Laravel Go 0.5 or later, or Laravel Rust 0.6 or later, with laravel-pardakht and an Android phone (8 or later)",
-      "fa": "لاراول ۱۰ تا ۱۳ با PHP 8.1 به بالا، لاراول گو ۰٫۵ به بالا یا لاراول راست ۰٫۶ به بالا، همراه laravel-pardakht و یک گوشی اندروید (۸ به بالا)"
+      "en": "Laravel 10 to 13 with PHP 8.1 or later, Laravel Go 0.5 or later, or Laravel Rust 0.6 or later, with laravel-pardakht and an Android phone (8 or later) or an iPhone",
+      "fa": "لاراول ۱۰ تا ۱۳ با PHP 8.1 به بالا، لاراول گو ۰٫۵ به بالا یا لاراول راست ۰٫۶ به بالا، همراه laravel-pardakht و یک گوشی اندروید (۸ به بالا) یا آیفون"
     },
     "keywords": {
-      "en": "card to card payment iran bank sms deposit android gateway pardakht",
-      "fa": "کارت به کارت پرداخت پیامک واریز بانک اندروید درگاه"
+      "en": "card to card payment iran bank sms deposit android iphone gateway pardakht",
+      "fa": "کارت به کارت پرداخت پیامک واریز بانک اندروید آیفون درگاه"
     },
     "seo": {
       "en": {
         "title": "laravel-card-to-card: card to card payments for Laravel | Spirket",
-        "description": "Card to card payments for Laravel that confirm themselves from the bank’s deposit SMS on the shop’s own Android phone. A gateway for laravel-pardakht. With a JSON API, and confirmation in your own panel. MIT licensed."
+        "description": "Card to card payments for Laravel, confirmed automatically from the bank’s deposit SMS on the shop’s own Android phone or iPhone. A gateway for laravel-pardakht. With a JSON API, and confirmation in your own panel. MIT licensed."
       },
       "fa": {
         "title": "laravel-card-to-card: پرداخت کارت به کارت در لاراول | اسپرکت",
-        "description": "پرداخت کارت به کارت برای لاراول که بر اساس پیامک واریز بانک روی گوشی اندروید فروشنده، خودکار تایید می‌شود. یک درگاه برای laravel-pardakht. با API و تایید در پنل خودتان. با مجوز MIT."
+        "description": "پرداخت کارت به کارت برای لاراول که بر اساس پیامک واریز بانک روی گوشی اندروید یا آیفون فروشنده، خودکار تایید می‌شود. یک درگاه برای laravel-pardakht. با API و تایید در پنل خودتان. با مجوز MIT."
       }
     },
     "reliability": {
