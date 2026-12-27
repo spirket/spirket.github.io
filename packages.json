@@ -544,6 +544,107 @@
     },
     "heading": {
       "fa": "ارسال پیامک در لاراول"
+    },
+    "supports": {
+      "title": {
+        "en": "16 providers, one way to send",
+        "fa": "۱۶ سرویس، یک روش ارسال"
+      },
+      "text": {
+        "en": "Write the provider’s name in .env. The code stays the same.",
+        "fa": "اسم سرویس را در ‎.env‎ بنویسید. کد همان می‌ماند."
+      },
+      "note": {
+        "en": "The names belong to their owners. The package works with their public APIs and isn’t made with them. It was tested against fake servers, not real accounts.",
+        "fa": "نام‌ها متعلق به صاحبانشان است. پکیج با API عمومی این سرویس‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است. تست‌ها با سرورهای ساختگی انجام شده‌اند، نه حساب واقعی."
+      },
+      "more": {
+        "en": "What each provider needs",
+        "fa": "هر سرویس چه چیزی لازم دارد"
+      },
+      "page": "providers/",
+      "items": [
+        [
+          "kavenegar",
+          "Kavenegar",
+          "کاوه‌نگار"
+        ],
+        [
+          "smsir",
+          "sms.ir",
+          "sms.ir"
+        ],
+        [
+          "melipayamak",
+          "Melipayamak",
+          "ملی‌پیامک"
+        ],
+        [
+          "farapayamak",
+          "Farapayamak",
+          "فراپیامک"
+        ],
+        [
+          "farazsms",
+          "FarazSMS",
+          "فراز اس‌ام‌اس"
+        ],
+        [
+          "payamresan",
+          "Payam Resan",
+          "پیام‌رسان"
+        ],
+        [
+          "niksms",
+          "NikSMS",
+          "نیک اس‌ام‌اس"
+        ],
+        [
+          "ghasedak",
+          "Ghasedak",
+          "قاصدک"
+        ],
+        [
+          "magfa",
+          "Magfa",
+          "مگفا"
+        ],
+        [
+          "ippanel",
+          "IPPanel",
+          "آی‌پی‌پنل"
+        ],
+        [
+          "asanak",
+          "Asanak",
+          "آسانک"
+        ],
+        [
+          "amoot",
+          "Amoot",
+          "آموت"
+        ],
+        [
+          "msgway",
+          "MsgWay",
+          "راه پیام"
+        ],
+        [
+          "najva",
+          "Najva",
+          "نجوا"
+        ],
+        [
+          "mediana",
+          "Mediana",
+          "مدیانا"
+        ],
+        [
+          "raygansms",
+          "Raygan SMS",
+          "رایگان اس‌ام‌اس"
+        ]
+      ]
     }
   }
 ]

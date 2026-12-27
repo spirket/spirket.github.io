@@ -180,6 +180,25 @@ const panel = (pkg, lang, own) => {
     </article>`;
 };
 
+// The services that a package works with, such as SMS providers: a name each, and a logo when the entry has one.
+const supports = (pkg, lang) => {
+  const { title, text, note, more, page, items } = pkg.supports;
+  return `
+    <section class="shell pb-20">
+      <div class="grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
+        <h2 class="poster text-[clamp(40px,5vw,68px)] text-pine">${escape(title[lang])}</h2>
+        <p class="max-w-[30em] text-lg leading-relaxed text-foam">${escape(text[lang])} <a class="${link}" href="${escape(pkg.docs[lang])}${escape(page)}">${escape(more[lang])}</a></p>
+      </div>
+      <ul class="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">${each(items, ([id, en, fa, logo]) => `
+        <li class="flex min-h-20 items-center gap-3 rounded-lg bg-deep px-4 py-3 ring-1 ring-foam/15">${logo ? `
+          <img class="h-9 w-9 shrink-0 rounded-md bg-white object-contain p-1" src="/assets/images/supports/${escape(logo)}" width="36" height="36" alt="" loading="lazy">` : ''}
+          <span class="min-w-0"><strong class="block text-lg leading-snug text-white">${escape(lang === 'fa' ? fa : en)}</strong><code class="block font-mono text-sm text-foam/80 rtl:text-right" dir="ltr">${escape(id)}</code></span>
+        </li>`)}
+      </ul>
+      <p class="mt-6 max-w-[52em] text-sm leading-relaxed text-foam/80">${escape(note[lang])}</p>
+    </section>`;
+};
+
 const card = (pkg, lang) => {
   const used = Object.keys(pkg.install);
   const words = [pkg.name, pkg.summary.en, pkg.summary.fa, pkg.keywords?.en, pkg.keywords?.fa, ...used].filter(Boolean).join(' ').toLowerCase();
@@ -364,7 +383,7 @@ const one = (pkg, lang, pkgs) => {
   ].filter(Boolean);
   const others = ordered(pkgs).filter((other) => other !== pkg).slice(0, 3);
   return `
-  <main id="main">${panel(pkg, lang, true)}
+  <main id="main">${panel(pkg, lang, true)}${pkg.supports ? supports(pkg, lang) : ''}
     <section class="shell pb-20">
       <dl class="grid gap-x-12 gap-y-8 border-y border-foam/20 py-8 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-between">${each(facts, ([term, text, dir, href, date]) => `
         <div><dt class="text-foam">${escape(term)}</dt><dd class="mt-1 text-xl font-bold">${href ? `<a class="underline decoration-1 underline-offset-[6px] transition-colors duration-150 hover:text-lamp" href="${escape(href)}"><bdi dir="ltr">${escape(text)}</bdi></a>${date ? ` <time class="ms-2 font-mono text-base font-normal text-foam" datetime="${date}" dir="ltr">${date}</time>` : ''}` : dir ? `<bdi dir="${dir}">${escape(text)}</bdi>` : escape(text)}</dd></div>`)}
