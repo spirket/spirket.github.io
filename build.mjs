@@ -368,6 +368,8 @@ const home = (lang, pkgs) => {
   const rest = pkgs.some((pkg) => !pkg.featured);
   // What all packages share is shown with one of them.
   const sample = pkgs.find((pkg) => pkg.featured && guides[pkg.name]);
+  const served = pkgs.filter((pkg) => pkg.supports).flatMap((pkg, at) => pkg.supports.items.filter(([, , , logo]) => logo).map((item, i) => [i * 2 + at, item])).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+  const servedAll = pkgs.reduce((sum, pkg) => sum + (pkg.supports?.items.length ?? 0), 0);
   const tile = 'rounded-3xl bg-deep/80 p-6 ring-1 ring-foam/12 sm:p-9';
   const tileTitle = 'text-[26px] leading-tight font-bold text-pine';
   const tileText = 'mt-3 max-w-[30em] leading-relaxed text-foam';
@@ -421,16 +423,26 @@ const home = (lang, pkgs) => {
           <div class="${tile} lg:col-span-5">
             <h3 class="${tileTitle}">${escape(t.ways.items[2][0])}</h3>
             <p class="${tileText}">${escape(t.ways.items[2][1])}</p>
-            <ul class="mt-7 grid grid-cols-2 gap-2">${each(pkgs.filter((pkg) => pkg.featured), (pkg) => `
-              <li><a class="flex min-h-12 items-center gap-2.5 rounded-xl bg-night ps-3.5 pe-4 text-[15px] font-semibold text-white ring-1 ring-foam/15 transition-colors duration-150 hover:text-lamp hover:ring-lamp/50" href="${packagePath(pkg, lang)}"><span class="text-lamp">${glyph(pkg, 'h-5 w-5')}</span>${escape(pkg.short?.[lang] ?? pkg.name)}</a></li>`)}
+            <ul class="mt-7 flex flex-wrap gap-2" aria-hidden="true">${each(served.slice(0, 13), ([, , , logo]) => `
+              <li><img class="h-11 w-11 rounded-xl bg-[#fff] object-contain p-1.5 max-sm:h-9.5 max-sm:w-9.5" src="/assets/images/supports/${escape(logo)}" width="44" height="44" alt="" loading="lazy"></li>`)}
+              <li class="flex h-11 items-center rounded-xl bg-night px-3.5 text-sm font-semibold text-foam ring-1 ring-foam/15 max-sm:h-9.5">${escape(t.ways.iran.more.replace('{n}', number(servedAll - 13, lang)))}</li>
+            </ul>
+            <ul class="mt-6 grid gap-x-6 border-t border-foam/12 sm:grid-cols-2">${each(pkgs.filter((pkg) => pkg.supports), (pkg, i) => `
+              <li><a class="flex min-h-14 items-baseline gap-2.5 py-3 font-medium transition-colors duration-150 hover:text-lamp" href="${packagePath(pkg, lang)}"><strong class="text-2xl font-bold text-lamp">${number(pkg.supports.items.length, lang)}</strong><span class="text-[15px]">${escape(t.ways.iran.counts[i])}</span></a></li>`)}
             </ul>
           </div>
-          <div class="${tile} flex flex-col justify-between gap-6 sm:flex-row lg:col-span-7">
-            <div>
+          <div class="${tile} grid gap-x-10 gap-y-7 sm:grid-cols-[1fr_auto] lg:col-span-7">
+            <div class="sm:col-span-2">
               <h3 class="${tileTitle}">${escape(t.ways.items[3][0])}</h3>
               <p class="${tileText}">${escape(t.ways.items[3][1])}</p>
             </div>
-            <p class="font-[Big_Shoulders_Stencil] text-[clamp(72px,8vw,112px)] leading-[.8] font-black text-lamp sm:self-end" lang="en" dir="ltr" aria-hidden="true">MIT</p>
+            <div class="self-end">
+              <dl class="border-t border-foam/12">${each(t.ways.free[0], (name, i) => `
+                <div class="flex min-h-12 items-center justify-between gap-6 border-b border-foam/12 text-[15px]"><dt class="text-foam">${escape(name)}</dt><dd class="font-semibold text-white">${escape(t.ways.free[1][i])}</dd></div>`)}
+              </dl>
+              <a class="${link} mt-4 text-[15px]" href="${escape(site.github)}">${escape(t.ways.source)}</a>
+            </div>
+            <p class="self-end font-[Big_Shoulders_Stencil] text-[clamp(72px,8vw,112px)] leading-[.8] font-black text-lamp max-sm:hidden" lang="en" dir="ltr" aria-hidden="true">MIT</p>
           </div>
         </div>
       </div>

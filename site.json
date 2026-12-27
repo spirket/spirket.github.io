@@ -165,7 +165,27 @@
             "Free",
             "The MIT License lets you use a package in any project, open or closed."
           ]
-        ]
+        ],
+        "iran": {
+          "counts": [
+            "SMS services",
+            "gateways and credit services"
+          ],
+          "more": "and {n} more"
+        },
+        "free": [
+          [
+            "Commercial projects",
+            "Changing the code",
+            "Price"
+          ],
+          [
+            "Allowed",
+            "Allowed",
+            "0"
+          ]
+        ],
+        "source": "The source on GitHub"
       },
       "receipt": {
         "title": "A payment, when the customer comes back",
@@ -362,7 +382,27 @@
             "رایگان",
             "مجوز MIT اجازه می‌دهد پکیج را در هر پروژه‌ای به کار ببرید، متن‌باز یا بسته."
           ]
-        ]
+        ],
+        "iran": {
+          "counts": [
+            "سرویس پیامک",
+            "درگاه و سرویس اعتباری"
+          ],
+          "more": "و {n} سرویس دیگر"
+        },
+        "free": [
+          [
+            "پروژهٔ تجاری",
+            "تغییر دادن کد",
+            "قیمت"
+          ],
+          [
+            "آزاد",
+            "آزاد",
+            "۰ تومان"
+          ]
+        ],
+        "source": "کد در گیت‌هاب"
       },
       "receipt": {
         "title": "یک پرداخت، وقتی مشتری برمی‌گردد",
