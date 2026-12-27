@@ -141,3 +141,9 @@ details.report[open] summary svg { rotate: 180deg; }
 .receipt [data-state="unknown"] { color: #a3271b; }
 
 /* Night everywhere, in neutral black. .ink and .dark only mark the darkest panels. */
+
+/* The picker: the chosen package comes in with a short rise, so the change is seen. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-picker] [data-shown]:not([hidden]) { animation: arrive .32s ease-out; }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } }

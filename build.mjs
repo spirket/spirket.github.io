@@ -350,7 +350,8 @@ const footer = (lang, pkgs, own) => {
 
 const home = (lang, pkgs) => {
   const t = site.text[lang];
-  const rest = pkgs.length > 1;
+  // The picker shows the featured packages. The grid comes only when there are more than those.
+  const rest = pkgs.some((pkg) => !pkg.featured);
   return `
   <div class="relative isolate overflow-hidden">
     <div class="shell relative z-10 pt-[clamp(48px,7vw,96px)]">
@@ -371,16 +372,20 @@ const home = (lang, pkgs) => {
   </div>
   <main id="main">
     <div class="scroll-mt-18" id="packages" data-picker>
-      <div class="shell pt-4" hidden data-pick>
-        <div class="-mx-5 flex gap-2 overflow-x-auto px-5 py-2 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="${escape(t.pick)}">${each(pkgs.filter((pkg) => pkg.featured), (pkg, i) => `
-          <button type="button" class="inline-flex min-h-13 shrink-0 items-center gap-3 rounded-lg px-5 text-lg font-bold text-foam ring-1 ring-foam/20 transition-colors duration-150 hover:text-white aria-pressed:bg-pine aria-pressed:text-night aria-pressed:ring-pine" aria-pressed="${i === 0}" data-show="${escape(pkg.name)}">${glyph(pkg)}<span lang="en" dir="ltr">${escape(pkg.name)}</span></button>`)}
+      <div class="shell pt-6" hidden data-pick>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
+          <h2 class="text-lg font-bold text-pine">${escape(t.pick)}</h2>
+          <a class="${link} text-[15px]" href="${prefix[lang]}/packages/">${escape(t.catalog.seeAll)} (${number(pkgs.length, lang)})</a>
+        </div>
+        <div class="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4" role="group" aria-label="${escape(t.pick)}">${each(pkgs.filter((pkg) => pkg.featured), (pkg, i) => `
+          <button type="button" class="pick flex min-h-16 min-w-0 flex-col items-start justify-center gap-1 rounded-xl bg-deep px-4 py-3 text-start text-foam ring-1 ring-foam/15 transition-colors duration-150 hover:text-white aria-pressed:bg-pine aria-pressed:text-night aria-pressed:ring-pine sm:flex-row sm:items-center sm:justify-start sm:gap-3" aria-pressed="${i === 0}" data-show="${escape(pkg.name)}">${glyph(pkg)}<span class="min-w-0"><strong class="block text-[17px] leading-snug max-sm:text-[15px]">${escape(pkg.short?.[lang] ?? pkg.name)}</strong><span class="block truncate font-mono text-[13px] opacity-80 max-sm:text-[11.5px]" lang="en" dir="ltr">${escape(pkg.name)}</span></span></button>`)}
         </div>
       </div>${each(pkgs.filter((pkg) => pkg.featured), (pkg) => panel(pkg, lang, false))}
     <section class="bg-deep py-20 lg:py-24">
       <div class="shell">
         <h2 class="poster max-w-[12em] text-[clamp(40px,5vw,68px)] text-pine">${escape(t.ways.title)}</h2>
-        <dl class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">${each(t.ways.items, ([term, text], i) => `
-          <div class="rounded-2xl bg-night p-7 ring-1 ring-foam/15"><svg class="h-9 w-9 text-lamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${wayIcons[i] ?? ''}</svg><dt class="mt-5 text-2xl font-bold text-pine">${escape(term)}</dt><dd class="mt-3 leading-relaxed text-foam">${escape(text)}</dd></div>`)}
+        <dl class="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">${each(t.ways.items, ([term, text], i) => `
+          <div class="rounded-2xl bg-night p-7 ring-1 ring-foam/15 max-sm:p-4"><svg class="h-9 w-9 text-lamp max-sm:h-7 max-sm:w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${wayIcons[i] ?? ''}</svg><dt class="mt-5 text-2xl font-bold text-pine max-sm:mt-3 max-sm:text-lg">${escape(term)}</dt><dd class="mt-3 leading-relaxed text-foam max-sm:mt-2 max-sm:text-[14.5px]">${escape(text)}</dd></div>`)}
         </dl>
       </div>
     </section>${rest ? `
@@ -397,7 +402,7 @@ const home = (lang, pkgs) => {
         <div class="swing absolute inset-y-0 start-[20%] w-[60%]"></div>
         <div class="dust absolute inset-0"><i style="left:18%;top:62%;--time:9s;--wait:0s;--side:60px"></i><i style="left:31%;top:48%;--time:12s;--wait:2s;--side:-40px"></i><i style="left:44%;top:70%;--time:10s;--wait:4.5s;--side:30px"></i><i style="left:57%;top:55%;--time:13s;--wait:1s;--side:-70px"></i><i style="left:66%;top:66%;--time:9.5s;--wait:6s;--side:50px"></i><i style="left:78%;top:50%;--time:11s;--wait:3s;--side:-30px"></i><i style="left:86%;top:72%;--time:12.5s;--wait:7.5s;--side:40px"></i><i style="left:25%;top:78%;--time:10.5s;--wait:8s;--side:80px"></i><i style="left:50%;top:44%;--time:14s;--wait:5.5s;--side:-20px"></i><i style="left:71%;top:80%;--time:9s;--wait:9.5s;--side:-60px"></i></div>
       </div>
-      <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,var(--color-night),rgb(0_14_18/.82)_30%,transparent_58%,transparent_80%,var(--color-night))] max-md:bg-[linear-gradient(to_bottom,var(--color-night)_12%,rgb(0_14_18/.88)_46%,transparent_72%,transparent_84%,var(--color-night))]"></div>
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,var(--color-night),rgb(10_11_13/.82)_30%,transparent_58%,transparent_80%,var(--color-night))] max-md:bg-[linear-gradient(to_bottom,var(--color-night)_12%,rgb(10_11_13/.88)_46%,transparent_72%,transparent_84%,var(--color-night))]"></div>
       <div class="shell pt-10 text-center">
         <h2 class="poster text-[clamp(52px,8vw,120px)] text-pine">${escape(t.nameTitle)}</h2>
         <p class="mx-auto mt-6 max-w-[30em] text-balance text-xl leading-relaxed text-white">${escape(t.nameText)}</p>
