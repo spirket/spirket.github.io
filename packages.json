@@ -1256,6 +1256,7 @@
     },
     "glyph": "cards",
     "featured": true,
-    "picture": "transfer"
+    "picture": "transfer",
+    "app": "app/"
   }
 ]

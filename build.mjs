@@ -224,7 +224,8 @@ const panel = (pkg, lang, own) => {
           <p class="mt-8 flex flex-wrap items-center gap-3 max-lg:order-3">${pkg.docs ? `
             <a class="${primary} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.guide ?? 'install/')}">${escape(t.docs)}</a>` : ''}${own ? '' : `
             <a class="${ghost} max-sm:flex-1" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
-            <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo)}">${escape(t.source)}</a>
+            <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo)}">${escape(t.source)}</a>${pkg.app && pkg.docs ? `
+            <a class="${ghost} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.app)}">${escape(t.app)}</a>` : ''}
           </p>
         </div>${pkg.picture ? `
         <div class="stage rounded-3xl px-5 py-7 ring-1 ring-foam/12 max-lg:order-4 max-lg:mt-10 sm:px-7 sm:py-8">${pictures[pkg.picture](t, pkg)}${pkg.picture === 'calendar' ? `
