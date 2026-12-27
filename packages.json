@@ -850,8 +850,8 @@
         "fa": "یازده درگاه پرداخت و دو سرویس خرید اقساطی."
       },
       "note": {
-        "en": "The names belong to their owners. The package works with their public APIs and isn’t made with them. It was tested on answers written from their documentation, not with real accounts.",
-        "fa": "اسم‌ها متعلق به صاحبانشان است. پکیج با API عمومی آن‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است. با پاسخ‌هایی تست شده که از روی مستنداتشان نوشته شده‌اند، نه با حساب واقعی."
+        "en": "The names and logos belong to their owners. The package works with their public APIs and isn’t made with them. It was tested on answers written from their documentation, not with real accounts.",
+        "fa": "نام‌ها و نشان‌ها متعلق به صاحبانشان است. پکیج با API عمومی آن‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است. با پاسخ‌هایی تست شده که از روی مستنداتشان نوشته شده‌اند، نه با حساب واقعی."
       },
       "more": {
         "en": "What each gateway needs and can do",
@@ -862,67 +862,80 @@
         [
           "saman",
           "Saman",
-          "سامان"
+          "سامان",
+          "saman.webp"
         ],
         [
           "zarinpal",
           "Zarinpal",
-          "زرین‌پال"
+          "زرین‌پال",
+          "zarinpal.webp"
         ],
         [
           "zibal",
           "Zibal",
-          "زیبال"
+          "زیبال",
+          "zibal.webp"
         ],
         [
           "jibit",
           "Jibit",
-          "جیبیت"
+          "جیبیت",
+          "jibit.webp"
         ],
         [
           "vandar",
           "Vandar",
-          "وندار"
+          "وندار",
+          "vandar.webp"
         ],
         [
           "payping",
           "PayPing",
-          "پی‌پینگ"
+          "پی‌پینگ",
+          "payping.webp"
         ],
         [
           "nextpay",
           "NextPay",
-          "نکست‌پی"
+          "نکست‌پی",
+          "nextpay.webp"
         ],
         [
           "aqayepardakht",
           "Aqaye Pardakht",
-          "آقای پرداخت"
+          "آقای پرداخت",
+          "aqayepardakht.webp"
         ],
         [
           "novinopay",
           "NovinoPay",
-          "نوینو"
+          "نوینو",
+          "novinopay.webp"
         ],
         [
           "sepal",
           "Sepal",
-          "سپال"
+          "سپال",
+          "sepal.webp"
         ],
         [
           "paystar",
           "PayStar",
-          "پی‌استار"
+          "پی‌استار",
+          "paystar.webp"
         ],
         [
           "digipay",
           "Digipay",
-          "دیجی‌پی"
+          "دیجی‌پی",
+          "digipay.webp"
         ],
         [
           "torobpay",
           "TorobPay",
-          "ترب‌پی"
+          "ترب‌پی",
+          "torobpay.webp"
         ]
       ]
     }
