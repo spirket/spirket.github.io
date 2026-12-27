@@ -1097,6 +1097,11 @@
   {
     "name": "laravel-card-to-card",
     "repo": "https://github.com/spirket/laravel-card-to-card",
+    "docs": {
+      "en": "https://spirket.github.io/laravel-card-to-card/",
+      "fa": "https://spirket.github.io/laravel-card-to-card/fa/"
+    },
+    "sitemap": "https://spirket.github.io/laravel-card-to-card/sitemap.xml",
     "summary": {
       "en": "Card to card payments for Laravel that confirm themselves from the bank’s deposit SMS on the shop’s own Android phone. A first version for trying out.",
       "fa": "پرداخت کارت به کارت برای لاراول که خودش تأیید می‌شود: از روی پیامک واریز بانک روی گوشی اندروید خود فروشنده. نسخهٔ اول، برای امتحان."

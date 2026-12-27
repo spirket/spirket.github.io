@@ -311,5 +311,57 @@
    "Before you go live",
    "قبل از استفاده‌ی واقعی"
   ]
+ ],
+ "laravel-card-to-card": [
+  [
+   "install",
+   "Install",
+   "نصب"
+  ],
+  [
+   "app",
+   "The app",
+   "برنامه‌ی گوشی"
+  ],
+  [
+   "connect",
+   "Connect the phone",
+   "اتصال گوشی"
+  ],
+  [
+   "panel",
+   "Your admin panel",
+   "پنل مدیریت شما"
+  ],
+  [
+   "pay",
+   "Take a payment",
+   "گرفتن پرداخت"
+  ],
+  [
+   "match",
+   "How a deposit is matched",
+   "تشخیص واریز"
+  ],
+  [
+   "daily",
+   "Every day in the app",
+   "کار هر روز با برنامه"
+  ],
+  [
+   "settings",
+   "Settings",
+   "تنظیمات"
+  ],
+  [
+   "safety",
+   "Safety",
+   "امنیت"
+  ],
+  [
+   "notes",
+   "Good to know",
+   "خوب است بدانید"
+  ]
  ]
 }
