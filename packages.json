@@ -1214,8 +1214,8 @@
           "The money goes straight to the shop’s account. Only the amount, time, and sender of a deposit SMS leave the phone."
         ],
         [
-          "One phone, several shops",
-          "One phone can serve several shops, also when they share a card. A manager connects it by scanning a QR code."
+          "Run from your admin panel",
+          "A manager adds cards and connects phones on a page of your admin panel, with a QR code and no card in .env. One phone can serve several shops."
         ],
         [
           "It learns a new SMS",
@@ -1240,8 +1240,8 @@
           "پول مستقیم به حساب فروشنده می‌رود. فقط مبلغ، زمان و فرستندهٔ پیامک واریز از گوشی بیرون می‌رود."
         ],
         [
-          "یک گوشی، چند فروشگاه",
-          "یک گوشی می‌تواند برای چند فروشگاه کار کند، حتی اگر کارتشان یکی باشد. مدیر آن را با اسکن یک کد QR وصل می‌کند."
+          "از پنل مدیریت خودتان",
+          "مدیر در صفحه‌ای از پنل مدیریت شما کارت اضافه می‌کند و گوشی را با یک کد QR وصل می‌کند، بدون نوشتن کارت در ‎.env. یک گوشی می‌تواند برای چند فروشگاه کار کند."
         ],
         [
           "پیامک تازه را یاد می‌گیرد",
