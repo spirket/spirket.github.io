@@ -153,8 +153,8 @@ const pictures = {
   },
 };
 
-const code = (lines) =>
-  each(lines, ([source, result]) => `<span class="block">${escape(source).replace(/[\u0600-\u06ff][\u0600-\u06ff\u200c -]*[\u0600-\u06ff]/g, '<bdi class="persian">$&</bdi>')}${result ? ` <span class="whitespace-nowrap text-lamp"><span class="text-foam/70">//</span> <bdi${/[\u0600-\u06ff]/.test(result) ? ' class="persian"' : ''}>${escape(result)}</bdi></span>` : ''}</span>`);
+const code = (lines, under = 'max-sm:block max-sm:ps-4') =>
+  each(lines, ([source, result]) => `<span class="block">${escape(source).replace(/[\u0600-\u06ff][\u0600-\u06ff\u200c -]*[\u0600-\u06ff]/g, '<bdi class="persian">$&</bdi>')}${result ? ` <span class="whitespace-nowrap text-lamp ${under}"><span class="text-foam/70">//</span> <bdi${/[\u0600-\u06ff]/.test(result) ? ' class="persian"' : ''}>${escape(result)}</bdi></span>` : ''}</span>`);
 
 const install = (pkg, t) => {
   const entries = Object.entries(pkg.install);
@@ -167,10 +167,11 @@ const install = (pkg, t) => {
             <div role="tabpanel" id="${id(language, 'panel')}" aria-labelledby="${id(language, 'tab')}"${i ? ' hidden' : ''}>
               <div class="flex items-center gap-3 border-b border-foam/20 ps-5 sm:ps-7">
                 <code class="min-w-0 flex-1 py-4 font-mono text-[15px] max-sm:text-sm wrap-anywhere rtl:text-right" dir="ltr">${command.split(' ').map((word) => `<span class="inline-block max-w-full">${escape(word)}</span>`).join(' ')}</code>
+                <a class="${plain} shrink-0 text-[15px] text-foam underline decoration-1 underline-offset-[6px] max-sm:hidden" href="${escape(registry[1])}" dir="ltr">${escape(registry[0])}</a>
                 <button type="button" class="min-h-14 shrink-0 px-5 font-semibold text-foam -outline-offset-4! transition-colors duration-150 hover:text-lamp sm:px-7" data-copy="${escape(command)}" data-done="${escape(t.copied)}" aria-label="${escape(`${t.copy}: ${command}`)}" aria-live="polite">${escape(t.copy)}</button>
               </div>
               <pre class="runs overflow-x-auto px-5 py-6 font-mono text-[15px] leading-8 max-sm:text-[13px] max-sm:leading-7 sm:px-7" dir="ltr" tabindex="0" aria-label="${escape(language)}"><code>${code(lines)}</code></pre>
-              <p class="px-5 pb-4 sm:px-7"><a class="${link} text-foam" href="${escape(registry[1])}" dir="ltr">${escape(registry[0])}</a></p>
+              <p class="px-5 pb-4 sm:hidden"><a class="${link} text-foam" href="${escape(registry[1])}" dir="ltr">${escape(registry[0])}</a></p>
             </div>`)}
           </div>`;
 };
@@ -203,7 +204,7 @@ const panel = (pkg, lang, own) => {
             <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo)}">${escape(t.source)}</a>
           </p>
         </div>${pkg.picture ? `
-        <div class="stage rounded-3xl px-5 py-7 ring-1 ring-foam/12 max-lg:order-3 max-lg:mt-10 sm:px-7 sm:py-8">${pictures[pkg.picture](t, pkg)}${pkg.picture === 'calendar' ? `
+        <div class="stage rounded-3xl px-5 py-7 ring-1 ring-foam/12 max-lg:order-3 max-lg:mt-10 sm:px-7 sm:py-8 lg:self-center">${pictures[pkg.picture](t, pkg)}${pkg.picture === 'calendar' ? `
           <dl class="mx-auto mt-7 grid max-w-[340px] grid-cols-2 gap-6 border-t border-foam/15 pt-6" aria-live="polite">
             <div><dt class="text-sm text-foam">${escape(t.calendar.page)}</dt><dd class="mt-1 text-lg font-bold"><bdi data-page lang="fa"></bdi></dd></div>
             <div><dt class="text-sm text-foam">${escape(t.calendar.database)}</dt><dd class="mt-1 font-mono text-lg font-bold tabular-nums rtl:text-right" data-database dir="ltr"></dd></div>
@@ -226,10 +227,10 @@ const supports = (pkg, lang) => {
         <p class="max-w-[30em] text-lg leading-relaxed text-foam">${escape(text[lang])} <a class="${link}" href="${escape(pkg.docs[lang])}${escape(page)}">${escape(more[lang])}</a></p>
       </div>
       <ul class="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">${each(items, ([id, en, fa, logo]) => `
-        <li class="flex min-h-20 min-w-0 items-center gap-3 rounded-lg bg-deep px-4 py-3 ring-1 ring-foam/15 max-sm:gap-2.5 max-sm:px-3">${logo ? `
-          <img class="h-11 w-11 shrink-0 rounded-lg bg-[#fff] object-contain p-1.5 ring-1 ring-foam/15 max-sm:h-9 max-sm:w-9 max-sm:p-1" src="/assets/images/supports/${escape(logo)}" width="44" height="44" alt="" loading="lazy">` : `
-          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-night text-lg font-bold text-foam ring-1 ring-foam/20 max-sm:h-9 max-sm:w-9" aria-hidden="true">${escape((lang === 'fa' ? fa : en)[0])}</span>`}
-          <span class="min-w-0"><strong class="block text-lg leading-snug text-white wrap-anywhere max-sm:text-base">${escape(lang === 'fa' ? fa : en)}</strong><code class="block truncate font-mono text-sm text-foam/80 rtl:text-right max-sm:text-xs" dir="ltr">${escape(id)}</code></span>
+        <li class="flex min-h-20 min-w-0 items-center gap-3 rounded-lg bg-deep px-4 py-3 ring-1 ring-foam/15 max-sm:min-h-16 max-sm:gap-2 max-sm:px-2.5">${logo ? `
+          <img class="h-11 w-11 shrink-0 rounded-lg bg-[#fff] object-contain p-1.5 ring-1 ring-foam/15 max-sm:h-8 max-sm:w-8 max-sm:p-1" src="/assets/images/supports/${escape(logo)}" width="44" height="44" alt="" loading="lazy">` : `
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-night text-lg font-bold text-foam ring-1 ring-foam/20 max-sm:h-8 max-sm:w-8 max-sm:text-base" aria-hidden="true">${escape((lang === 'fa' ? fa : en)[0])}</span>`}
+          <span class="min-w-0"><strong class="block truncate text-lg leading-snug text-white max-sm:text-sm">${escape(lang === 'fa' ? fa : en)}</strong><code class="block truncate font-mono text-sm text-foam/80 rtl:text-right max-sm:text-xs" dir="ltr">${escape(id)}</code></span>
         </li>`)}
       </ul>
       <p class="mt-6 max-w-[52em] text-[15px] leading-relaxed text-foam">${escape(note[lang])}</p>
@@ -246,8 +247,9 @@ const card = (pkg, lang) => {
             <span class="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-glow text-lamp">${glyph(pkg)}</span>
             <h3><a class="poster block text-[clamp(22px,1.75vw,28px)] text-pine wrap-anywhere outline-none after:absolute after:inset-0 after:rounded-xl rtl:text-right" href="${packagePath(pkg, lang)}" lang="en" dir="ltr">${escape(pkg.name)}</a></h3>${pkg.heading?.[lang] ? `
             <p class="mt-2 font-semibold text-lamp">${escape(pkg.heading[lang])}</p>` : ''}
-            <p class="mt-3 flex-1 leading-relaxed text-foam">${escape(pkg.summary[lang])}</p>
-            <p class="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <p class="mt-3 max-w-[34em] flex-1 leading-relaxed text-foam">${escape(pkg.summary[lang])}</p>${pkg.features ? `
+            <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px] text-[#b9bdc5]">${each(pkg.features[lang], ([term]) => `<li class="flex items-center gap-2"><svg class="h-4 w-4 shrink-0 text-lamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${escape(term)}</li>`)}</ul>` : ''}
+            <p class="mt-6 flex items-center justify-between gap-x-4">
               <span class="flex flex-wrap gap-2" dir="ltr">${each(used, (language) => `<span class="${chip}">${escape(language)}</span>`)}</span>${pkg.docs ? `
               <a class="${link} relative z-10" href="${escape(pkg.docs[lang])}${escape(pkg.guide ?? 'install/')}" aria-label="${escape(`${t.guideShort}: ${pkg.name}`)}">${escape(t.guideShort)}</a>` : ''}
             </p>
@@ -255,7 +257,7 @@ const card = (pkg, lang) => {
         </li>`;
 };
 const cards = (pkgs, lang) => `
-      <ul class="grid gap-5 sm:grid-cols-2 ${pkgs.length === 3 ? 'lg:grid-cols-3' : 'xl:grid-cols-4'}" data-cards>${each(ordered(pkgs), (pkg) => card(pkg, lang))}
+      <ul class="grid gap-5 sm:grid-cols-2 ${pkgs.length === 3 ? 'lg:grid-cols-3' : pkgs.length <= 4 ? 'lg:grid-cols-2' : 'xl:grid-cols-4'}" data-cards>${each(ordered(pkgs), (pkg) => card(pkg, lang))}
       </ul>`;
 
 // The catalog: search by name or keyword, and filter by language.
@@ -327,7 +329,7 @@ const footer = (lang, pkgs, own) => {
       <h2 class="poster text-[clamp(48px,7.4vw,112px)] text-pine">${escape(t.helpTitle)}</h2>
       <div>
         <p class="max-w-[32em] text-xl leading-relaxed">${escape(t.helpText)}</p>
-        ${own ? `<p class="mt-7"><a class="${primary}" href="${escape(own.repo)}/issues"><span>${escape(t.issues)} <bdi>${escape(own.name)}</bdi></span></a></p>` : `<details class="report relative mt-7 w-fit max-w-full">
+        ${own ? `<p class="mt-7"><a class="${primary} max-sm:px-4 max-sm:text-base" href="${escape(own.repo)}/issues"><span>${escape(t.issues)} <bdi class="whitespace-nowrap">${escape(own.name)}</bdi></span></a></p>` : `<details class="report relative mt-7 w-fit max-w-full">
           <summary class="${primary} cursor-pointer list-none gap-3 [&::-webkit-details-marker]:hidden"><span>${escape(t.report.choose)}</span><svg class="h-4 w-4 transition-transform duration-150" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
           <ul class="absolute inset-s-0 top-full z-20 mt-2 max-h-72 w-max min-w-full max-w-[min(22rem,calc(100vw-2.5rem))] overflow-y-auto rounded-md bg-night p-2 ring-1 ring-foam/30">${each(list, (pkg) => `
             <li><a class="flex min-h-11 items-center rounded px-3 text-foam transition-colors duration-150 hover:bg-sea hover:text-white" href="${escape(pkg.repo)}/issues" lang="en" dir="ltr">${escape(pkg.name)}</a></li>`)}
@@ -374,7 +376,7 @@ const home = (lang, pkgs) => {
     <div class="shell relative z-10 pt-[clamp(48px,7vw,96px)]">
       <h1 class="poster max-w-[9em] text-[clamp(60px,10.4vw,158px)] text-pine rtl:max-w-[6.2em] rtl:text-[clamp(56px,10vw,150px)]">${escape(t.title)}</h1>
       <p class="mt-7 max-w-[24em] text-balance text-xl leading-relaxed text-white">${escape(t.intro)}</p>
-      <p class="mt-8 flex flex-wrap items-center gap-3"><a class="${primary}" href="#packages">${escape(t.see)}</a><a class="${ghost} bg-night/50 backdrop-blur-sm" href="${escape(site.github)}">${escape(t.source)}</a></p>
+      <p class="mt-8 flex flex-wrap items-center gap-3"><a class="${primary} max-sm:flex-1" href="#packages">${escape(t.see)}</a><a class="${ghost} bg-night/50 backdrop-blur-sm max-sm:flex-1" href="${escape(site.github)}">${escape(t.source)}</a></p>
     </div>
     <div class="relative -z-10 -mt-[max(120px,29vw)] max-md:mt-2 max-md:-ms-[62%] max-md:w-[165%]">
       <div class="mirror">
@@ -395,40 +397,40 @@ const home = (lang, pkgs) => {
           <a class="${link} text-[15px]" href="${prefix[lang]}/packages/">${escape(t.catalog.seeAll)} (${number(pkgs.length, lang)})</a>
         </div>
         <div class="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4" role="group" aria-label="${escape(t.pick)}">${each(pkgs.filter((pkg) => pkg.featured), (pkg, i) => `
-          <button type="button" class="pick flex min-h-16 min-w-0 flex-col items-start justify-center gap-1 rounded-xl bg-deep px-4 py-3 text-start text-foam ring-1 ring-foam/15 transition-colors duration-150 hover:text-white aria-pressed:bg-glow aria-pressed:text-pine aria-pressed:ring-2 aria-pressed:ring-lamp sm:flex-row sm:items-center sm:justify-start sm:gap-3" aria-pressed="${i === 0}" data-show="${escape(pkg.name)}">${glyph(pkg)}<span class="min-w-0"><strong class="block text-[17px] leading-snug max-sm:text-[15px]">${escape(pkg.short?.[lang] ?? pkg.name)}</strong><span class="block truncate font-mono text-[13px] opacity-80 max-sm:text-[11.5px]" lang="en" dir="ltr">${escape(pkg.name)}</span></span></button>`)}
+          <button type="button" class="pick flex min-h-16 min-w-0 flex-col items-start justify-center gap-1 rounded-xl bg-deep px-4 py-3 text-start text-foam ring-1 ring-foam/15 transition-colors duration-150 hover:text-white hover:ring-foam/40 aria-pressed:bg-glow aria-pressed:text-lamp aria-pressed:ring-2 aria-pressed:ring-lamp sm:flex-row sm:items-center sm:justify-start sm:gap-3" aria-pressed="${i === 0}" data-show="${escape(pkg.name)}">${glyph(pkg)}<span class="min-w-0"><strong class="block text-[17px] leading-snug text-white max-sm:text-[15px]">${escape(pkg.short?.[lang] ?? pkg.name)}</strong><span class="block truncate font-mono text-[13px] opacity-80 max-sm:text-[11.5px]" lang="en" dir="ltr">${escape(pkg.name)}</span></span></button>`)}
         </div>
       </div>${each(pkgs.filter((pkg) => pkg.featured), (pkg) => panel(pkg, lang, false))}
     <section class="ways py-20 lg:py-28">
       <div class="shell">
         <h2 class="poster max-w-[12em] text-[clamp(40px,5vw,68px)] text-pine">${escape(t.ways.title)}</h2>
         <div class="mt-10 grid gap-4 lg:grid-cols-12">
-          <div class="${tile} lg:col-span-7">
+          <div class="${tile} flex flex-col lg:col-span-7">
             <h3 class="${tileTitle}">${escape(t.ways.items[0][0])}</h3>
             <p class="${tileText}">${escape(t.ways.items[0][1])}</p>
-            <ul class="mt-7 grid gap-2" dir="ltr">${each(Object.entries(sample.install), ([language, { code: lines }]) => `
-              <li class="flex min-h-12 items-center gap-4 overflow-hidden rounded-xl bg-night px-4 ring-1 ring-foam/12 max-sm:gap-2.5 max-sm:px-3"><span class="w-10 shrink-0 text-sm font-bold text-foam max-sm:w-8 max-sm:text-xs">${escape(language)}</span><code class="min-w-0 overflow-x-auto py-3 font-mono text-[14.5px] whitespace-nowrap text-white max-sm:text-[12px]">${code([lines[1]])}</code></li>`)}
+            <ul class="mt-7 grid flex-1 content-end gap-2" dir="ltr">${each(Object.entries(sample.install), ([language, { code: lines }]) => `
+              <li class="flex min-h-12 items-center gap-4 overflow-hidden rounded-xl bg-night px-4 ring-1 ring-foam/12 max-sm:gap-2.5 max-sm:px-3"><span class="w-10 shrink-0 text-sm font-bold text-foam max-sm:w-8 max-sm:text-xs">${escape(language)}</span><code class="min-w-0 overflow-x-auto py-3 font-mono text-[14.5px] whitespace-nowrap text-white max-sm:text-[11.5px]">${code([lines[1]], '')}</code></li>`)}
             </ul>
           </div>
           <div class="${tile} lg:col-span-5">
             <h3 class="${tileTitle}">${escape(t.ways.items[1][0])}</h3>
             <p class="${tileText}">${escape(t.ways.items[1][1])}</p>
             <ul class="mt-7 border-t border-foam/12">${each(guides[sample.name].slice(0, 4), ([page, en, fa]) => `
-              <li class="grid min-h-12 grid-cols-2 items-center gap-4 border-b border-foam/12 text-[15px]"><a class="${plain} min-h-12" href="${escape(sample.docs.fa)}${escape(page)}/" lang="fa" dir="rtl" hreflang="fa">${escape(fa)}</a><a class="${plain} min-h-12 text-foam" href="${escape(sample.docs.en)}${escape(page)}/" lang="en" dir="ltr" hreflang="en">${escape(en)}</a></li>`)}
+              <li class="flex min-h-12 items-center justify-between gap-4 border-b border-foam/12 text-[15px]">${each(lang === 'fa' ? ['fa', 'en'] : ['en', 'fa'], (other, i) => `<a class="${plain} min-h-12${i ? ' text-foam' : ''}" href="${escape(sample.docs[other])}${escape(page)}/" lang="${other}" dir="${other === 'fa' ? 'rtl' : 'ltr'}" hreflang="${other}">${escape(other === 'fa' ? fa : en)}</a>`)}</li>`)}
             </ul>
           </div>
           <div class="${tile} lg:col-span-5">
             <h3 class="${tileTitle}">${escape(t.ways.items[2][0])}</h3>
             <p class="${tileText}">${escape(t.ways.items[2][1])}</p>
-            <ul class="mt-7 flex flex-wrap gap-2">${each(pkgs.filter((pkg) => pkg.featured), (pkg) => `
-              <li><a class="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-night ps-3.5 pe-4 text-[15px] font-semibold text-white ring-1 ring-foam/15 transition-colors duration-150 hover:text-lamp hover:ring-lamp/50" href="${packagePath(pkg, lang)}"><span class="text-lamp">${glyph(pkg, 'h-5 w-5')}</span>${escape(pkg.short?.[lang] ?? pkg.name)}</a></li>`)}
+            <ul class="mt-7 grid grid-cols-2 gap-2">${each(pkgs.filter((pkg) => pkg.featured), (pkg) => `
+              <li><a class="flex min-h-12 items-center gap-2.5 rounded-xl bg-night ps-3.5 pe-4 text-[15px] font-semibold text-white ring-1 ring-foam/15 transition-colors duration-150 hover:text-lamp hover:ring-lamp/50" href="${packagePath(pkg, lang)}"><span class="text-lamp">${glyph(pkg, 'h-5 w-5')}</span>${escape(pkg.short?.[lang] ?? pkg.name)}</a></li>`)}
             </ul>
           </div>
-          <div class="${tile} flex flex-col justify-between gap-6 sm:flex-row sm:items-center lg:col-span-7">
+          <div class="${tile} flex flex-col justify-between gap-6 sm:flex-row lg:col-span-7">
             <div>
               <h3 class="${tileTitle}">${escape(t.ways.items[3][0])}</h3>
               <p class="${tileText}">${escape(t.ways.items[3][1])}</p>
             </div>
-            <p class="font-[Big_Shoulders_Stencil] text-[clamp(72px,8vw,112px)] leading-[.8] font-black text-lamp" lang="en" dir="ltr" aria-hidden="true">MIT</p>
+            <p class="font-[Big_Shoulders_Stencil] text-[clamp(72px,8vw,112px)] leading-[.8] font-black text-lamp sm:self-end" lang="en" dir="ltr" aria-hidden="true">MIT</p>
           </div>
         </div>
       </div>
@@ -446,7 +448,7 @@ const home = (lang, pkgs) => {
         <div class="swing absolute inset-y-0 start-[20%] w-[60%]"></div>
         <div class="dust absolute inset-0"><i style="left:18%;top:62%;--time:9s;--wait:0s;--side:60px"></i><i style="left:31%;top:48%;--time:12s;--wait:2s;--side:-40px"></i><i style="left:44%;top:70%;--time:10s;--wait:4.5s;--side:30px"></i><i style="left:57%;top:55%;--time:13s;--wait:1s;--side:-70px"></i><i style="left:66%;top:66%;--time:9.5s;--wait:6s;--side:50px"></i><i style="left:78%;top:50%;--time:11s;--wait:3s;--side:-30px"></i><i style="left:86%;top:72%;--time:12.5s;--wait:7.5s;--side:40px"></i><i style="left:25%;top:78%;--time:10.5s;--wait:8s;--side:80px"></i><i style="left:50%;top:44%;--time:14s;--wait:5.5s;--side:-20px"></i><i style="left:71%;top:80%;--time:9s;--wait:9.5s;--side:-60px"></i></div>
       </div>
-      <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,var(--color-night)_7%,rgb(10_11_13/.82)_32%,transparent_60%,transparent_80%,var(--color-night))] max-md:bg-[linear-gradient(to_bottom,var(--color-night)_40%,rgb(10_11_13/.75)_56%,transparent_76%,transparent_88%,var(--color-night))]"></div>
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,var(--color-night)_14%,rgb(10_11_13/.9)_36%,transparent_62%,transparent_70%,var(--color-night))] max-md:bg-[linear-gradient(to_bottom,var(--color-night)_40%,rgb(10_11_13/.75)_56%,transparent_76%,transparent_88%,var(--color-night))]"></div>
       <div class="shell pt-24 text-center max-md:pt-16">
         <h2 class="poster text-[clamp(52px,8vw,120px)] text-pine">${escape(t.nameTitle)}</h2>
         <p class="mx-auto mt-6 max-w-[30em] text-balance text-xl leading-relaxed text-white">${escape(t.nameText)}</p>
@@ -494,7 +496,7 @@ const one = (pkg, lang, pkgs) => {
     <section class="shell pb-24">
       <h2 class="poster text-[clamp(40px,5vw,68px)] text-pine">${escape(t.package.reliability)}</h2>
       <dl class="mt-10 grid gap-3 md:grid-cols-2">${each(pkg.reliability[lang], ([term, text]) => `
-        <div class="${facet} sm:p-8"><dt class="flex items-start gap-3 text-[22px] leading-snug font-bold text-pine"><svg class="mt-1 h-6 w-6 shrink-0 text-lamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.500"/></svg>${escape(term)}</dt><dd class="mt-3 max-w-[34em] leading-relaxed text-[#b9bdc5]">${escape(text)}</dd></div>`)}
+        <div class="${facet} sm:p-8"><dt class="flex items-start gap-3 text-[22px] leading-snug font-bold text-pine"><svg class="mt-1 h-6 w-6 shrink-0 text-lamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${escape(term)}</dt><dd class="mt-3 max-w-[34em] leading-relaxed text-[#b9bdc5]">${escape(text)}</dd></div>`)}
       </dl>
     </section>` : ''}${others.length ? `
     <section class="shell pb-32">
