@@ -205,6 +205,10 @@
       "en": "Jalali dates for Laravel",
       "fa": "تاریخ شمسی در لاراول"
     },
+    "menu": {
+      "en": "Persian calendar in models, forms, and queries",
+      "fa": "تاریخ شمسی در مدل، فرم و کوئری"
+    },
     "short": {
       "en": "Jalali dates",
       "fa": "تاریخ شمسی"
@@ -404,6 +408,10 @@
     "heading": {
       "en": "Persian slugs for Laravel",
       "fa": "ساخت اسلاگ فارسی در لاراول"
+    },
+    "menu": {
+      "en": "Readable links from Persian text",
+      "fa": "لینک خوانا از متن فارسی"
     },
     "short": {
       "en": "Persian slugs",
@@ -720,6 +728,10 @@
           "raygansms.webp"
         ]
       ]
+    },
+    "menu": {
+      "en": "SMS through Iranian providers, with failover",
+      "fa": "سرویس‌های ایرانی، با جایگزین خودکار"
     },
     "short": {
       "en": "Text messages",
@@ -1153,6 +1165,10 @@
         ]
       ]
     },
+    "menu": {
+      "en": "Iranian gateways and buy now, pay later",
+      "fa": "درگاه‌های ایرانی و خرید اقساطی"
+    },
     "short": {
       "en": "Payments",
       "fa": "پرداخت"
@@ -1397,6 +1413,10 @@
     "heading": {
       "en": "Card to card payments for Laravel",
       "fa": "کارت به کارت در لاراول"
+    },
+    "menu": {
+      "en": "Confirmed from the bank’s deposit SMS",
+      "fa": "تأیید خودکار از روی پیامک واریز"
     },
     "short": {
       "en": "Card to card",

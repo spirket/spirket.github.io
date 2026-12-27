@@ -21,6 +21,7 @@ Add an entry to `packages.json` and push to `main`. The site publishes itself, a
 - `sitemap` is optional: the address of the sitemap of the package's own docs. It is listed in `robots.txt`.
 - `keywords` are extra words that the catalog search finds, in each language.
 - `seo` is the page's title and description for search engines, in each language. Without it, the name and the summary are used.
+- `menu` is the short line under the package in the Packages menu, in each language. Keep it under about 45 characters. Without it, the summary is used and cut to one line.
 - `license`, `requires`, `features` and `reliability` fill the package's page.
 - `"featured": true` also shows the package's panel on the home page.
 - `picture` is optional. `"calendar"` shows the tear-off Jalali calendar. The pictures are in `build.mjs`.

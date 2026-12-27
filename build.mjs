@@ -30,7 +30,8 @@ const glyphs = {
   receipt: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
   cards: '<rect x="2.5" y="4" width="13" height="9" rx="1.5"/><rect x="8.5" y="11" width="13" height="9" rx="1.5"/><path d="M19 5.5v3m0 0-1.5-1.5M19 8.5 20.5 7M5 18.5v-3m0 0 1.5 1.5M5 15.5 3.5 17"/>',
 };
-const glyph = (pkg, size = 'h-6 w-6') => `<svg class="${size} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[pkg.glyph ?? pkg.picture] ?? '<path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/>'}</svg>`;
+const drawing = (pkg) => glyphs[pkg.glyph ?? pkg.picture] ?? '<path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/>';
+const glyph = (pkg, size = 'h-6 w-6') => `<svg class="${size} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawing(pkg)}</svg>`;
 const ordered = (pkgs) => [...pkgs].sort((a, b) => !!b.featured - !!a.featured);
 const packagePath = (pkg, lang) => `${prefix[lang]}/packages/${pkg.name}/`;
 
@@ -403,11 +404,11 @@ const home = (lang, pkgs) => {
   return `
   <div class="relative isolate overflow-hidden">
     <div class="shell relative z-10 pt-[clamp(48px,7vw,96px)]">
-      <h1 class="poster max-w-[9em] text-[clamp(60px,10.4vw,158px)] text-pine rtl:max-w-[6.2em] rtl:text-[clamp(56px,10vw,150px)]">${escape(t.title)}</h1>
+      <h1 class="poster max-w-[9.3em] text-[clamp(56px,6.4vw,98px)] text-wrap text-pine max-sm:text-[9.4vw] rtl:max-w-none rtl:text-[clamp(54px,6.2vw,94px)] max-sm:rtl:text-[9.6vw]">${escape(t.title)}</h1>
       <p class="mt-7 max-w-[24em] text-balance text-xl leading-relaxed text-white">${escape(t.intro)}</p>
       <p class="mt-8 flex flex-wrap items-center gap-3"><a class="${primary} whitespace-nowrap max-sm:flex-1 max-sm:px-3 max-sm:text-base" href="#packages">${escape(t.see)}</a><a class="${ghost} bg-night/85 whitespace-nowrap backdrop-blur-sm max-sm:flex-1 max-sm:px-3" href="${escape(site.github)}">${escape(t.source)}</a></p>
     </div>
-    <div class="relative -z-10 -mt-[max(120px,29vw)] max-md:mt-2 max-md:-ms-[62%] max-md:w-[165%]">
+    <div class="hull relative -z-10 -mt-[max(96px,22vw)] max-md:mt-2 max-md:-ms-[62%] max-md:w-[165%]">
       <div class="mirror">
         <div class="ship relative">
           <img class="h-auto w-full" src="/assets/images/hull.webp" width="2400" height="1350" alt="${escape(t.hull)}" fetchpriority="high">
@@ -415,12 +416,11 @@ const home = (lang, pkgs) => {
           <div class="sparks absolute inset-0" aria-hidden="true"><i style="left:52%;--time:6.5s;--wait:0s;--side:30px"></i><i style="left:58%;--time:5s;--wait:1.2s;--side:-24px"></i><i style="left:63%;--time:7.5s;--wait:2.6s;--side:46px"></i><i style="left:67%;--time:5.5s;--wait:0.6s;--side:-36px"></i><i style="left:71%;--time:6.8s;--wait:3.4s;--side:22px"></i><i style="left:56%;--time:8s;--wait:4.1s;--side:58px"></i><i style="left:61%;--time:5.8s;--wait:4.9s;--side:-12px"></i><i style="left:74%;--time:7.2s;--wait:1.9s;--side:34px"></i><i style="left:65%;--time:6.2s;--wait:5.6s;--side:-44px"></i></div>
         </div>
       </div>
-      <div class="hull absolute inset-0"></div>
     </div>
   </div>
   <main id="main">
     <div class="scroll-mt-18" id="packages" data-picker>
-      <div class="shell pt-6" hidden data-pick>
+      <div class="shell pt-6 pb-6" hidden data-pick>
         <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
           <h2 class="text-lg font-bold text-pine">${escape(t.pick)}</h2>
           <a class="${link} text-[15px]" href="${prefix[lang]}/packages/">${escape(t.catalog.seeAll)} (${number(pkgs.length, lang)})</a>
@@ -487,7 +487,6 @@ const home = (lang, pkgs) => {
         <div class="swing absolute inset-y-0 start-[20%] w-[60%]"></div>
         <div class="dust absolute inset-0"><i style="left:18%;top:62%;--time:9s;--wait:0s;--side:60px"></i><i style="left:31%;top:48%;--time:12s;--wait:2s;--side:-40px"></i><i style="left:44%;top:70%;--time:10s;--wait:4.5s;--side:30px"></i><i style="left:57%;top:55%;--time:13s;--wait:1s;--side:-70px"></i><i style="left:66%;top:66%;--time:9.5s;--wait:6s;--side:50px"></i><i style="left:78%;top:50%;--time:11s;--wait:3s;--side:-30px"></i><i style="left:86%;top:72%;--time:12.5s;--wait:7.5s;--side:40px"></i><i style="left:25%;top:78%;--time:10.5s;--wait:8s;--side:80px"></i><i style="left:50%;top:44%;--time:14s;--wait:5.5s;--side:-20px"></i><i style="left:71%;top:80%;--time:9s;--wait:9.5s;--side:-60px"></i></div>
       </div>
-      <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,var(--color-night)_14%,rgb(10_11_13/.9)_36%,transparent_62%,transparent_70%,var(--color-night))] max-md:bg-[linear-gradient(to_bottom,var(--color-night)_40%,rgb(10_11_13/.75)_56%,transparent_76%,transparent_88%,var(--color-night))]"></div>
       <div class="shell pt-24 text-center max-md:pt-16">
         <h2 class="poster text-[clamp(52px,8vw,120px)] text-pine">${escape(t.nameTitle)}</h2>
         <p class="mx-auto mt-6 max-w-[30em] text-balance text-xl leading-relaxed text-white">${escape(t.nameText)}</p>
@@ -670,7 +669,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     seeAll: site.text[lang].catalog.seeAll,
     count: count(packages.length, site.text[lang], lang),
     all: `${origin}${prefix[lang]}/packages/`,
-    items: ordered(packages).slice(0, 8).map((pkg) => ({ name: pkg.name, summary: pkg.summary[lang], languages: Object.keys(pkg.install), href: `${origin}${packagePath(pkg, lang)}` })),
+    items: ordered(packages).slice(0, 8).map((pkg) => ({ name: pkg.name, title: pkg.short?.[lang], summary: pkg.menu?.[lang] ?? pkg.summary[lang], glyph: drawing(pkg), href: `${origin}${packagePath(pkg, lang)}` })),
   }]));
   writeFileSync(new URL('assets/packages-menu.js', dist), readFileSync(new URL('src/packages-menu.js', root), 'utf8').replace('__DATA__', () => JSON.stringify(menu)));
   // Files in public/ are served from the root as they are, such as the file that proves the site to Google.
