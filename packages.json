@@ -674,8 +674,8 @@
     },
     "sitemap": "https://spirket.github.io/laravel-pardakht/sitemap.xml",
     "summary": {
-      "en": "Payments through 13 Iranian gateways and buy now, pay later services for Laravel, with one kind of payment and one set of errors.",
-      "fa": "پرداخت از طریق ۱۳ درگاه و سرویس خرید اقساطی ایرانی برای لاراول، با یک نوع پرداخت و یک مجموعه خطا."
+      "en": "Payments through 32 Iranian gateways and buy now, pay later services for Laravel, with one kind of payment and one set of errors.",
+      "fa": "پرداخت از طریق ۳۲ درگاه و سرویس خرید اقساطی ایرانی برای لاراول، با یک نوع پرداخت و یک مجموعه خطا."
     },
     "install": {
       "PHP": {
@@ -842,16 +842,16 @@
     },
     "supports": {
       "title": {
-        "en": "13 gateways, one kind of payment",
-        "fa": "۱۳ درگاه، یک نوع پرداخت"
+        "en": "32 gateways, one kind of payment",
+        "fa": "۳۲ درگاه، یک نوع پرداخت"
       },
       "text": {
-        "en": "Eleven payment gateways, and two services for buy now, pay later.",
-        "fa": "یازده درگاه پرداخت و دو سرویس خرید اقساطی."
+        "en": "24 payment gateways, and 8 services for buy now, pay later.",
+        "fa": "۲۴ درگاه پرداخت و ۸ سرویس خرید اقساطی."
       },
       "note": {
-        "en": "The names and logos belong to their owners. The package works with their public APIs and isn’t made with them. It was tested on answers written from their documentation, not with real accounts.",
-        "fa": "نام‌ها و نشان‌ها متعلق به صاحبانشان است. پکیج با API عمومی آن‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است. با پاسخ‌هایی تست شده که از روی مستنداتشان نوشته شده‌اند، نه با حساب واقعی."
+        "en": "The names and logos belong to their owners. The package works with their public APIs and isn’t made with them. It was tested on answers written from the documentation of 13 of them and, for the other 19, from the code of other open packages. It was not tested with real accounts.",
+        "fa": "نام‌ها و نشان‌ها متعلق به صاحبانشان است. پکیج با API عمومی آن‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است. با پاسخ‌هایی تست شده که برای ۱۳ درگاه از روی مستندات خودشان و برای ۱۹ درگاه دیگر از روی کد پکیج‌های متن‌باز دیگر نوشته شده‌اند. با حساب واقعی تست نشده است."
       },
       "more": {
         "en": "What each gateway needs and can do",
@@ -926,6 +926,71 @@
           "paystar.webp"
         ],
         [
+          "mellat",
+          "Mellat",
+          "به‌پرداخت ملت"
+        ],
+        [
+          "parsian",
+          "Parsian",
+          "پارسیان"
+        ],
+        [
+          "sadad",
+          "Sadad",
+          "سداد ملی"
+        ],
+        [
+          "pasargad",
+          "Pasargad",
+          "پاسارگاد"
+        ],
+        [
+          "irankish",
+          "IranKish",
+          "ایران‌کیش"
+        ],
+        [
+          "asanpardakht",
+          "AsanPardakht",
+          "آسان‌پرداخت"
+        ],
+        [
+          "sepehr",
+          "Sepehr",
+          "سپهر"
+        ],
+        [
+          "bitpay",
+          "BitPay",
+          "بیت‌پی"
+        ],
+        [
+          "shepa",
+          "Shepa",
+          "شپا"
+        ],
+        [
+          "parspal",
+          "ParsPal",
+          "پارس‌پال"
+        ],
+        [
+          "irandargah",
+          "IranDargah",
+          "ایران درگاه"
+        ],
+        [
+          "payfa",
+          "Payfa",
+          "پی‌فا"
+        ],
+        [
+          "sepordeh",
+          "Sepordeh",
+          "سپرده"
+        ],
+        [
           "digipay",
           "Digipay",
           "دیجی‌پی",
@@ -936,6 +1001,36 @@
           "TorobPay",
           "ترب‌پی",
           "torobpay.webp"
+        ],
+        [
+          "snapppay",
+          "SnappPay",
+          "اسنپ‌پی"
+        ],
+        [
+          "azki",
+          "Azki Vam",
+          "ازکی‌وام"
+        ],
+        [
+          "tara",
+          "Tara",
+          "تارا"
+        ],
+        [
+          "bajet",
+          "Bajet",
+          "باجت"
+        ],
+        [
+          "vibe",
+          "Vibe",
+          "وایب"
+        ],
+        [
+          "etebarino",
+          "Etebarino",
+          "اعتبارینو"
         ]
       ]
     }

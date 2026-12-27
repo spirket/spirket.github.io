@@ -11,15 +11,15 @@
 @font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
 
 @theme {
-  --color-night: #000e12;
-  --color-deep: #05232a;
-  --color-sea: #0b4c55;
-  --color-foam: #a9c6c8;
+  --color-night: #0a0b0d;
+  --color-deep: #15171b;
+  --color-sea: #2c3037;
+  --color-foam: #a4a9b2;
   --color-pine: #f6e3c5;
   --color-lamp: #ff9d45;
   --color-paper: #fffaf0;
   --color-print: #cf2f1b;
-  --color-glow: #0f5e68;
+  --color-glow: #2b2118;
   --font-display: "Big Shoulders", Lalezar, Impact, sans-serif;
   --font-body: "Schibsted Grotesk", Vazirmatn, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", Vazirmatn, ui-monospace, monospace;
@@ -125,7 +125,7 @@
 .typing [data-slug-persian], .typing [data-slug-finglish] { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
 /* The phone of the text-message picture: its message is there only when a provider sent it */
-.phone { box-shadow: 0 0 0 1px rgb(169 198 200 / 0.35), 0 30px 40px rgb(0 0 0 / 0.45); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+.phone { box-shadow: 0 0 0 1px rgb(164 169 178 / 0.3), 0 30px 40px rgb(0 0 0 / 0.45); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
 .phone .bubble { transition: opacity 0.25s, translate 0.25s; }
 .phone[data-state="none"] .bubble { opacity: 0; translate: 0 10px; }
 .phone[data-state="maybe"] .bubble { opacity: 0.3; }
@@ -140,17 +140,4 @@ details.report[open] summary svg { rotate: 180deg; }
 .receipt [data-state="canceled"] { color: #8a4a12; }
 .receipt [data-state="unknown"] { color: #a3271b; }
 
-/* Day: the pages below the first picture are light. The names of the colors stay, and their values change,
-   so "night" is the page and "pine" is the ink. Code keeps the dark colors inside .ink. */
-.day {
-  --color-night: #ffffff; --color-deep: #f4f6f5; --color-sea: #e9eeed; --color-foam: #4f666a; --color-pine: #062a31;
-  --color-white: #1b3a40; --color-lamp: #d4560c; --color-glow: #fff1e0;
-  background: var(--color-night); color: var(--color-white); color-scheme: light;
-}
-.ink, .day .dark {
-  --color-night: #000e12; --color-deep: #05232a; --color-sea: #0b4c55; --color-foam: #a9c6c8; --color-pine: #f6e3c5;
-  --color-white: #ffffff; --color-lamp: #ff9d45; --color-glow: #0f5e68; color-scheme: dark;
-}
-.day :is(.calendar, .phone, .receipt, .slugfield) { --color-night: #000e12; }
-.day .calendar { filter: drop-shadow(0 30px 40px rgb(6 42 49 / 0.25)); }
-.day :is(.phone, .receipt) { box-shadow: 0 0 0 1px rgb(6 42 49 / 0.12), 0 30px 40px -10px rgb(6 42 49 / 0.25); }
+/* Night everywhere, in neutral black. .ink and .dark only mark the darkest panels. */

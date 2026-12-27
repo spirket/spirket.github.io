@@ -97,7 +97,7 @@ const pictures = {
     return `
         <div class="mx-auto w-full max-w-[380px]" data-failover="${escape(JSON.stringify(t.message.states))}">
           <p class="font-bold text-pine">${escape(t.message.title)}</p>
-          <div class="phone mx-auto mt-4 w-[270px] rounded-t-[2.6rem] border-[7px] border-b-0 border-[#14323a] bg-paper px-4 pt-3 text-night" data-failover-phone data-state="arrived" data-none="${escape(t.message.phone.none)}" data-maybe="${escape(t.message.phone.maybe)}">
+          <div class="phone mx-auto mt-4 w-[270px] rounded-t-[2.6rem] border-[7px] border-b-0 border-[#2c3037] bg-paper px-4 pt-3 text-night" data-failover-phone data-state="arrived" data-none="${escape(t.message.phone.none)}" data-maybe="${escape(t.message.phone.maybe)}">
             <div class="flex items-center justify-between px-2 text-xs font-bold" dir="ltr" aria-hidden="true"><span>9:41</span><i class="h-5 w-20 rounded-full bg-night"></i><span>5G</span></div>
             <div class="mt-4 border-b border-night/10 pb-3 text-center">
               <svg class="mx-auto h-10 w-10 rounded-full bg-night/10 p-2.5 text-night/60" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-7 7a7 7 0 0 1 14 0H3Z"/></svg>
@@ -369,7 +369,7 @@ const home = (lang, pkgs) => {
       <div class="hull absolute inset-0"></div>
     </div>
   </div>
-  <main id="main" class="day">
+  <main id="main">
     <div class="scroll-mt-18" id="packages" data-picker>
       <div class="shell pt-4" hidden data-pick>
         <div class="-mx-5 flex gap-2 overflow-x-auto px-5 py-2 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="${escape(t.pick)}">${each(pkgs.filter((pkg) => pkg.featured), (pkg, i) => `
@@ -409,7 +409,7 @@ const home = (lang, pkgs) => {
 const all = (lang, pkgs) => {
   const t = site.text[lang];
   return `
-  <main id="main" class="day">
+  <main id="main">
     <div class="shell pt-[clamp(48px,7vw,96px)] pb-12">
       <h1 class="poster text-[clamp(60px,10.4vw,158px)] text-pine">${escape(t.catalog.title)}</h1>
       <p class="mt-6 max-w-[30em] text-xl leading-relaxed text-white">${escape(t.catalog.intro)}</p>
@@ -427,7 +427,7 @@ const one = (pkg, lang, pkgs) => {
   ].filter(Boolean);
   const others = ordered(pkgs).filter((other) => other !== pkg).slice(0, 3);
   return `
-  <main id="main" class="day">${panel(pkg, lang, true)}${pkg.docs && guides[pkg.name] ? `
+  <main id="main">${panel(pkg, lang, true)}${pkg.docs && guides[pkg.name] ? `
     <section class="shell pb-20">
       <div class="grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
         <h2 class="poster text-[clamp(40px,5vw,68px)] text-pine">${escape(t.package.guide)}</h2>
@@ -506,7 +506,7 @@ const head = ({ lang, title, description, url, alternates, data, preload = '', i
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
   <meta name="author" content="${escape(site.text[lang].authorName)}">
-  <meta name="theme-color" content="#000e12">${index ? `
+  <meta name="theme-color" content="#0a0b0d">${index ? `
   <link rel="canonical" href="${url}">${alternates}` : `
   <meta name="robots" content="noindex">`}
   <meta property="og:type" content="website">
@@ -599,6 +599,6 @@ ${[...languages.map((l) => [l, l]), ['x-default', 'en']].map(([code, l]) => `   
 </urlset>
 `);
   write('robots.txt', `User-agent: *\nAllow: /\n\n${[`${origin}/sitemap.xml`, ...packages.map((pkg) => pkg.sitemap).filter(Boolean)].map((url) => `Sitemap: ${url}`).join('\n')}\n`);
-  write('site.webmanifest', JSON.stringify({ name: site.text.en.brand, short_name: site.text.en.brand, start_url: '/', display: 'browser', background_color: '#000e12', theme_color: '#000e12', icons: [{ src: '/assets/images/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 2));
+  write('site.webmanifest', JSON.stringify({ name: site.text.en.brand, short_name: site.text.en.brand, start_url: '/', display: 'browser', background_color: '#0a0b0d', theme_color: '#0a0b0d', icons: [{ src: '/assets/images/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 2));
   console.log(`Built ${pages.length * languages.length} pages for ${packages.length} package(s) into dist/`);
 }
