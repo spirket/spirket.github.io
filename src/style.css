@@ -132,3 +132,9 @@
 .phone[data-state="maybe"] .note { top: 4.75rem; }
 @media (prefers-reduced-motion: reduce) { .phone .bubble { transition: none; } }
 details.report[open] summary svg { rotate: 180deg; }
+
+/* The receipt of the payment picture: a torn lower edge, and a color for each status */
+.receipt { box-shadow: 0 30px 40px rgb(0 0 0 / 0.45); }
+.receipt [data-state="paid"], .receipt [data-state="refunded"] { color: #17643c; }
+.receipt [data-state="canceled"] { color: #8a4a12; }
+.receipt [data-state="unknown"] { color: #a3271b; }

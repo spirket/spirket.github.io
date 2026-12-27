@@ -96,6 +96,17 @@
       });
     });
 
+    root.querySelectorAll('[data-receipt]').forEach((picture) => {
+      const states = JSON.parse(picture.dataset.receipt);
+      const status = picture.querySelector('[data-receipt-status]');
+      let at = 0;
+      picture.querySelector('[data-receipt-next]').addEventListener('click', () => {
+        at = (at + 1) % states.length;
+        [status.textContent, picture.querySelector('[data-receipt-then]').textContent] = states[at];
+        status.dataset.state = states[at][0];
+      });
+    });
+
     root.querySelectorAll('[data-slugs]').forEach((picture) => {
       const titles = JSON.parse(picture.dataset.slugs);
       const part = (name) => picture.querySelector(`[data-slug-${name}]`);

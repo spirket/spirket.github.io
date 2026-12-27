@@ -209,5 +209,92 @@
    "Good to know",
    "خوب است بدانید"
   ]
+ ],
+ "laravel-pardakht": [
+  [
+   "install",
+   "Install",
+   "نصب"
+  ],
+  [
+   "pay",
+   "Take a payment",
+   "گرفتن پرداخت"
+  ],
+  [
+   "gateways",
+   "Gateways",
+   "درگاه‌ها"
+  ],
+  [
+   "several",
+   "Several gateways at once",
+   "چند درگاه هم‌زمان"
+  ],
+  [
+   "checkout",
+   "Checkout page",
+   "صفحه‌ی انتخاب درگاه"
+  ],
+  [
+   "bnpl",
+   "Buy now, pay later",
+   "خرید اقساطی"
+  ],
+  [
+   "refunds",
+   "Refunds and other actions",
+   "برگشت پول و کارهای دیگر"
+  ],
+  [
+   "statuses",
+   "Statuses",
+   "وضعیت‌ها"
+  ],
+  [
+   "errors",
+   "Errors",
+   "خطاها"
+  ],
+  [
+   "lost",
+   "Lost answers",
+   "پاسخ گم‌شده"
+  ],
+  [
+   "logs",
+   "Logs",
+   "لاگ"
+  ],
+  [
+   "events",
+   "Events",
+   "رویدادها"
+  ],
+  [
+   "stored",
+   "Stored payments",
+   "ذخیره‌ی پرداخت‌ها"
+  ],
+  [
+   "tests",
+   "Development and tests",
+   "توسعه و تست"
+  ],
+  [
+   "custom",
+   "Your own gateway",
+   "درگاه دلخواه"
+  ],
+  [
+   "settings",
+   "Settings",
+   "تنظیمات"
+  ],
+  [
+   "live",
+   "Before you go live",
+   "قبل از استفاده‌ی واقعی"
+  ]
  ]
 }

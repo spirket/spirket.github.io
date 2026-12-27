@@ -152,6 +152,32 @@
             "The MIT License lets you use a package in any project, open or closed."
           ]
         ]
+      },
+      "receipt": {
+        "title": "A payment, when the customer comes back",
+        "amount": "250,000 tomans",
+        "gateway": "zarinpal",
+        "status": "Status",
+        "then": "What you do",
+        "next": "Another answer",
+        "states": [
+          [
+            "paid",
+            "Deliver the order"
+          ],
+          [
+            "canceled",
+            "Offer another try"
+          ],
+          [
+            "unknown",
+            "Say neither yes nor no, and verify again"
+          ],
+          [
+            "refunded",
+            "The money went back"
+          ]
+        ]
       }
     },
     "fa": {
@@ -301,6 +327,32 @@
           [
             "رایگان",
             "مجوز MIT اجازه می‌دهد پکیج را در هر پروژه‌ای به کار ببرید، متن‌باز یا بسته."
+          ]
+        ]
+      },
+      "receipt": {
+        "title": "یک پرداخت، وقتی مشتری برمی‌گردد",
+        "amount": "۲۵۰٬۰۰۰ تومان",
+        "gateway": "zarinpal",
+        "status": "وضعیت",
+        "then": "کاری که می‌کنید",
+        "next": "یک جواب دیگر",
+        "states": [
+          [
+            "paid",
+            "سفارش را تحویل دهید"
+          ],
+          [
+            "canceled",
+            "پیشنهاد تلاش دوباره بدهید"
+          ],
+          [
+            "unknown",
+            "نه بگویید شد و نه بگویید نشد، و دوباره تأیید کنید"
+          ],
+          [
+            "refunded",
+            "پول به مشتری برگشت"
           ]
         ]
       }

@@ -662,5 +662,269 @@
         ]
       ]
     }
+  },
+  {
+    "name": "laravel-pardakht",
+    "featured": true,
+    "picture": "receipt",
+    "repo": "https://github.com/spirket/laravel-pardakht",
+    "docs": {
+      "en": "https://spirket.github.io/laravel-pardakht/",
+      "fa": "https://spirket.github.io/laravel-pardakht/fa/"
+    },
+    "sitemap": "https://spirket.github.io/laravel-pardakht/sitemap.xml",
+    "summary": {
+      "en": "Payments through 13 Iranian gateways and buy now, pay later services for Laravel, with one kind of payment and one set of errors.",
+      "fa": "پرداخت از طریق ۱۳ درگاه و سرویس خرید اقساطی ایرانی برای لاراول، با یک نوع پرداخت و یک مجموعه خطا."
+    },
+    "install": {
+      "PHP": {
+        "command": "composer require spirket/laravel-pardakht",
+        "registry": [
+          "Packagist",
+          "https://packagist.org/packages/spirket/laravel-pardakht"
+        ],
+        "code": [
+          [
+            "$payment = Pardakht::start(new Order(id: $id, amount: Money::toman(250_000), callbackUrl: $back));",
+            ""
+          ],
+          [
+            "return Pardakht::redirect($payment);",
+            ""
+          ],
+          [
+            "$payment = Pardakht::verify($payment, $request);",
+            ""
+          ]
+        ]
+      },
+      "Go": {
+        "command": "go get github.com/spirket/laravel-pardakht",
+        "registry": [
+          "pkg.go.dev",
+          "https://pkg.go.dev/github.com/spirket/laravel-pardakht"
+        ],
+        "code": [
+          [
+            "payment, err := pardakht.Start(r, pardakht.Order{ID: id, Amount: pardakht.Toman(250_000), CallbackURL: back})",
+            ""
+          ],
+          [
+            "return pardakht.Redirect(payment)",
+            ""
+          ],
+          [
+            "payment, err = pardakht.Verify(r, payment, pardakht.Callback(r))",
+            ""
+          ]
+        ]
+      },
+      "Rust": {
+        "command": "cargo add laravel-pardakht",
+        "registry": [
+          "crates.io",
+          "https://crates.io/crates/laravel-pardakht"
+        ],
+        "code": [
+          [
+            "let payment = start(Order { id, amount: Money::toman(250_000), callback_url, ..Default::default() }).await?;",
+            ""
+          ],
+          [
+            "Ok(redirect(&payment))",
+            ""
+          ],
+          [
+            "let payment = verify(&payment, callback).await?;",
+            ""
+          ]
+        ]
+      }
+    },
+    "features": {
+      "en": [
+        [
+          "Gateways",
+          "Saman, Zarinpal, Zibal, Jibit, Vandar, PayPing, and five more take the same order and return the same payment."
+        ],
+        [
+          "Pay later",
+          "Digipay and TorobPay are gateways like the others, and only ask for more about the order."
+        ],
+        [
+          "Errors",
+          "About 250 codes of the gateways become 30 codes and 9 statuses, with the bank’s own code beside them."
+        ],
+        [
+          "Lost answers",
+          "When a verify has no answer, the payment is unknown and not failed, and a job verifies again."
+        ]
+      ],
+      "fa": [
+        [
+          "درگاه‌ها",
+          "سامان، زرین‌پال، زیبال، جیبیت، وندار، پی‌پینگ و پنج درگاه دیگر یک نوع سفارش می‌گیرند و یک نوع پرداخت برمی‌گردانند."
+        ],
+        [
+          "خرید اقساطی",
+          "دیجی‌پی و ترب‌پی هم درگاه‌هایی مثل بقیه‌اند و فقط اطلاعات بیشتری از سفارش می‌خواهند."
+        ],
+        [
+          "خطاها",
+          "حدود ۲۵۰ کد درگاه‌ها به ۳۰ کد و ۹ وضعیت تبدیل می‌شوند، و کد خود بانک هم کنارشان هست."
+        ],
+        [
+          "پاسخ گم‌شده",
+          "وقتی تأیید پاسخی ندارد، پرداخت unknown است نه failed، و یک job دوباره تأیید می‌کند."
+        ]
+      ]
+    },
+    "license": "MIT",
+    "requires": {
+      "en": "Laravel 10 to 13 for PHP, Laravel Go, and Laravel Rust",
+      "fa": "لاراول ۱۰ تا ۱۳ برای PHP، لاراول گو و لاراول راست"
+    },
+    "keywords": {
+      "en": "payment gateway pardakht zarinpal saman zibal jibit vandar payping nextpay paystar sepal digipay torobpay bnpl buy now pay later refund",
+      "fa": "درگاه پرداخت زرین‌پال سامان زیبال جیبیت وندار پی‌پینگ دیجی‌پی ترب‌پی خرید اقساطی برگشت پول"
+    },
+    "seo": {
+      "en": {
+        "title": "laravel-pardakht: Iranian payment gateways for Laravel | Spirket",
+        "description": "Payments through Saman, Zarinpal, Zibal, Jibit, and 7 more Iranian gateways, and buy now, pay later with Digipay and TorobPay, for Laravel in PHP, Go, and Rust. MIT licensed."
+      },
+      "fa": {
+        "title": "laravel-pardakht: پکیج درگاه پرداخت لاراول | اسپرکت",
+        "description": "پرداخت از طریق سامان، زرین‌پال، زیبال، جیبیت و ۷ درگاه ایرانی دیگر، و خرید اقساطی با دیجی‌پی و ترب‌پی، برای لاراول در PHP، Go و Rust. با مجوز MIT."
+      }
+    },
+    "reliability": {
+      "en": [
+        [
+          "Honest about the tests",
+          "The tests run on answers written from each gateway’s documentation. No real merchant account was used, so try your gateway with a small payment before you go live."
+        ],
+        [
+          "Careful with money",
+          "A second callback, a callback of another payment, a wrong amount, and a lost answer each have their own rule and tests."
+        ],
+        [
+          "Keys stay out of logs",
+          "Keys, tokens, and whole card numbers never go to a log, an error, or the store."
+        ],
+        [
+          "The same in three languages",
+          "Go, Rust, and PHP are tested on the same requests and answers."
+        ]
+      ],
+      "fa": [
+        [
+          "روراست دربارهٔ تست‌ها",
+          "تست‌ها با پاسخ‌هایی اجرا می‌شوند که از روی مستندات هر درگاه نوشته شده‌اند. با حساب واقعی تست نشده است، پس قبل از استفاده‌ی واقعی درگاه خودتان را با یک پرداخت کوچک امتحان کنید."
+        ],
+        [
+          "مراقب پول",
+          "برای callback تکراری، callback یک پرداخت دیگر، مبلغ اشتباه و پاسخ گم‌شده قاعده و تست جدا هست."
+        ],
+        [
+          "کلید در لاگ نمی‌آید",
+          "کلید، توکن و شماره‌ی کامل کارت هیچ‌وقت در لاگ، خطا یا جدول‌ها نوشته نمی‌شوند."
+        ],
+        [
+          "یکسان در هر سه زبان",
+          "Go، Rust و PHP با درخواست‌ها و پاسخ‌های یکسان تست می‌شوند."
+        ]
+      ]
+    },
+    "heading": {
+      "fa": "درگاه پرداخت در لاراول"
+    },
+    "supports": {
+      "title": {
+        "en": "13 gateways, one kind of payment",
+        "fa": "۱۳ درگاه، یک نوع پرداخت"
+      },
+      "text": {
+        "en": "Eleven payment gateways, and two services for buy now, pay later.",
+        "fa": "یازده درگاه پرداخت و دو سرویس خرید اقساطی."
+      },
+      "note": {
+        "en": "The names belong to their owners. The package works with their public APIs and isn’t made with them. It was tested on answers written from their documentation, not with real accounts.",
+        "fa": "اسم‌ها متعلق به صاحبانشان است. پکیج با API عمومی آن‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است. با پاسخ‌هایی تست شده که از روی مستنداتشان نوشته شده‌اند، نه با حساب واقعی."
+      },
+      "more": {
+        "en": "What each gateway needs and can do",
+        "fa": "هر درگاه چه لازم دارد و چه می‌کند"
+      },
+      "page": "gateways/",
+      "items": [
+        [
+          "saman",
+          "Saman",
+          "سامان"
+        ],
+        [
+          "zarinpal",
+          "Zarinpal",
+          "زرین‌پال"
+        ],
+        [
+          "zibal",
+          "Zibal",
+          "زیبال"
+        ],
+        [
+          "jibit",
+          "Jibit",
+          "جیبیت"
+        ],
+        [
+          "vandar",
+          "Vandar",
+          "وندار"
+        ],
+        [
+          "payping",
+          "PayPing",
+          "پی‌پینگ"
+        ],
+        [
+          "nextpay",
+          "NextPay",
+          "نکست‌پی"
+        ],
+        [
+          "aqayepardakht",
+          "Aqaye Pardakht",
+          "آقای پرداخت"
+        ],
+        [
+          "novinopay",
+          "NovinoPay",
+          "نوینو"
+        ],
+        [
+          "sepal",
+          "Sepal",
+          "سپال"
+        ],
+        [
+          "paystar",
+          "PayStar",
+          "پی‌استار"
+        ],
+        [
+          "digipay",
+          "Digipay",
+          "دیجی‌پی"
+        ],
+        [
+          "torobpay",
+          "TorobPay",
+          "ترب‌پی"
+        ]
+      ]
+    }
   }
 ]

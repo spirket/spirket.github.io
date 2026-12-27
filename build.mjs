@@ -27,6 +27,7 @@ const glyphs = {
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   slug: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',
   message: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  receipt: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
 };
 const glyph = (pkg, size = 'h-6 w-6') => `<svg class="${size} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[pkg.picture] ?? '<path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/>'}</svg>`;
 const ordered = (pkgs) => [...pkgs].sort((a, b) => !!b.featured - !!a.featured || a.name.localeCompare(b.name));
@@ -72,6 +73,21 @@ const pictures = {
             <button type="button" class="${link} disabled:invisible" data-today disabled>${escape(t.calendar.today)}</button>
           </div>
         </div>`,
+  receipt: (t) => {
+    const [status, then] = t.receipt.states[0];
+    return `
+        <div class="mx-auto w-full max-w-[340px]" data-receipt="${escape(JSON.stringify(t.receipt.states))}">
+          <p class="font-bold text-pine">${escape(t.receipt.title)}</p>
+          <div class="receipt mt-4 rounded-t-lg bg-paper px-6 pt-6 pb-9 text-night">
+            <p class="flex items-baseline justify-between gap-4 border-b border-dashed border-night/25 pb-4"><span class="font-mono text-sm text-night/70" dir="ltr">${escape(t.receipt.gateway)}</span><strong class="persian text-2xl font-black">${escape(t.receipt.amount)}</strong></p>
+            <dl class="mt-4 grid gap-4" aria-live="polite">
+              <div><dt class="text-sm text-night/70">${escape(t.receipt.status)}</dt><dd class="mt-1 font-mono text-xl font-bold rtl:text-right" dir="ltr" data-receipt-status data-state="${escape(status)}">${escape(status)}</dd></div>
+              <div><dt class="text-sm text-night/70">${escape(t.receipt.then)}</dt><dd class="mt-1 min-h-14 text-lg leading-snug font-bold" data-receipt-then>${escape(then)}</dd></div>
+            </dl>
+          </div>
+          <p class="mt-7 text-center"><button type="button" class="inline-flex min-h-12 items-center rounded-md bg-pine px-6 text-lg font-bold text-night transition-colors duration-150 hover:bg-white" data-receipt-next>${escape(t.receipt.next)}</button></p>
+        </div>`;
+  },
   message: (t) => {
     const row = (name, part, value) => `
             <li class="flex min-h-12 items-center gap-3 rounded-full bg-night px-5 py-2 text-[15px] ring-1 ring-foam/25"><span class="shrink-0 font-mono text-foam/70" dir="ltr">${name}</span><span class="font-bold text-lamp" ${part}>${escape(value)}</span></li>`;
