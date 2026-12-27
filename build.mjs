@@ -28,8 +28,9 @@ const glyphs = {
   slug: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',
   message: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   receipt: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  cards: '<rect x="2.5" y="4" width="13" height="9" rx="1.5"/><rect x="8.5" y="11" width="13" height="9" rx="1.5"/><path d="M19 5.5v3m0 0-1.5-1.5M19 8.5 20.5 7M5 18.5v-3m0 0 1.5 1.5M5 15.5 3.5 17"/>',
 };
-const glyph = (pkg, size = 'h-6 w-6') => `<svg class="${size} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[pkg.picture] ?? '<path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/>'}</svg>`;
+const glyph = (pkg, size = 'h-6 w-6') => `<svg class="${size} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${glyphs[pkg.glyph ?? pkg.picture] ?? '<path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/>'}</svg>`;
 const ordered = (pkgs) => [...pkgs].sort((a, b) => !!b.featured - !!a.featured);
 const packagePath = (pkg, lang) => `${prefix[lang]}/packages/${pkg.name}/`;
 
@@ -260,7 +261,7 @@ const card = (pkg, lang) => {
         </li>`;
 };
 const cards = (pkgs, lang) => `
-      <ul class="grid gap-5 sm:grid-cols-2 ${pkgs.length === 3 ? 'lg:grid-cols-3' : pkgs.length <= 4 ? 'lg:grid-cols-2' : 'xl:grid-cols-4'}" data-cards>${each(ordered(pkgs), (pkg) => card(pkg, lang))}
+      <ul class="grid gap-5 sm:grid-cols-2 ${pkgs.length === 3 || pkgs.length > 4 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}" data-cards>${each(ordered(pkgs), (pkg) => card(pkg, lang))}
       </ul>`;
 
 // The catalog: search by name or keyword, and filter by language.

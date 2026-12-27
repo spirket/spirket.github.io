@@ -1093,5 +1093,146 @@
       "en": "Payments",
       "fa": "پرداخت"
     }
+  },
+  {
+    "name": "laravel-card-to-card",
+    "repo": "https://github.com/spirket/laravel-card-to-card",
+    "summary": {
+      "en": "Card to card payments for Laravel that confirm themselves from the bank’s deposit SMS on the shop’s own Android phone. A first version for trying out.",
+      "fa": "پرداخت کارت به کارت برای لاراول که خودش تأیید می‌شود: از روی پیامک واریز بانک روی گوشی اندروید خود فروشنده. نسخهٔ اول، برای امتحان."
+    },
+    "install": {
+      "PHP": {
+        "command": "composer require spirket/laravel-card-to-card",
+        "registry": [
+          "Packagist",
+          "https://packagist.org/packages/spirket/laravel-card-to-card"
+        ],
+        "code": [
+          [
+            "$payment = Pardakht::start(new PaymentOrder("
+          ],
+          [
+            "    id: (string) Str::ulid(),"
+          ],
+          [
+            "    amount: Money::toman(250_000),"
+          ],
+          [
+            "    callbackUrl: route('payments.callback', $order),"
+          ],
+          [
+            "    gateway: 'card-to-card',"
+          ],
+          [
+            "));"
+          ]
+        ]
+      }
+    },
+    "features": {
+      "en": [
+        [
+          "A unique amount",
+          "Each payment gets 1 to 999 tomans more than its order, never less. No other payment of the card gets the same amount for 15 minutes."
+        ],
+        [
+          "The SMS’s own time",
+          "The time of the SMS decides, not the time it reached the site, so a phone that was offline loses nothing."
+        ],
+        [
+          "A person decides the rest",
+          "A deposit that fits no payment waits in the app, where the shop picks its order."
+        ],
+        [
+          "No server in between",
+          "The money goes straight to the shop’s account. Only the amount, time, and sender of a deposit SMS leave the phone."
+        ]
+      ],
+      "fa": [
+        [
+          "مبلغ یکتا",
+          "به مبلغ هر سفارش ۱ تا ۹۹۹ تومان اضافه می‌شود و هیچ‌وقت کمتر نیست. هر مبلغ تا ۱۵ دقیقه روی همان کارت به پرداخت دیگری داده نمی‌شود."
+        ],
+        [
+          "زمان خود پیامک",
+          "زمان پیامک ملاک است، نه زمان رسیدن آن به سایت. پس اگر گوشی مدتی اینترنت نداشته باشد، پرداخت گم نمی‌شود."
+        ],
+        [
+          "بقیه با فروشنده",
+          "واریزی که به هیچ پرداختی نمی‌خورد در برنامه می‌ماند تا فروشنده سفارشش را انتخاب کند."
+        ],
+        [
+          "بدون سرور واسط",
+          "پول مستقیم به حساب فروشنده می‌رود. فقط مبلغ، زمان و فرستندهٔ پیامک واریز از گوشی بیرون می‌رود."
+        ]
+      ]
+    },
+    "license": "MIT",
+    "requires": {
+      "en": "PHP 8.1 or later, Laravel 10 to 13, laravel-pardakht, and an Android phone (8 or later)",
+      "fa": "PHP 8.1 به بالا، لاراول ۱۰ تا ۱۳، laravel-pardakht و یک گوشی اندروید (۸ به بالا)"
+    },
+    "keywords": {
+      "en": "card to card payment iran bank sms deposit android gateway pardakht",
+      "fa": "کارت به کارت پرداخت پیامک واریز بانک اندروید درگاه"
+    },
+    "seo": {
+      "en": {
+        "title": "laravel-card-to-card: card to card payments for Laravel | Spirket",
+        "description": "Card to card payments for Laravel that confirm themselves from the bank’s deposit SMS on the shop’s own Android phone. A gateway for laravel-pardakht. A first version for trying out. MIT licensed."
+      },
+      "fa": {
+        "title": "laravel-card-to-card: پرداخت کارت به کارت در لاراول | اسپرکت",
+        "description": "پرداخت کارت به کارت برای لاراول که از روی پیامک واریز بانک روی گوشی اندروید فروشنده خودش تأیید می‌شود. یک درگاه برای laravel-pardakht. نسخهٔ اول، برای امتحان. با مجوز MIT."
+      }
+    },
+    "reliability": {
+      "en": [
+        [
+          "A first version for trying out",
+          "It hasn’t been used yet with a real bank SMS on a real phone. Try it with small payments to your own card first."
+        ],
+        [
+          "What was tested",
+          "The PHP tests pass on SQLite, PostgreSQL, and MySQL, and so do the app’s tests, on messages written after the usual forms of Iranian banks."
+        ],
+        [
+          "PHP only, for now",
+          "There is no Go or Rust version yet. It is a gateway named card-to-card for laravel-pardakht."
+        ],
+        [
+          "The key stays on the phone",
+          "The key that signs a phone’s requests never leaves the phone. The site has only its public half."
+        ]
+      ],
+      "fa": [
+        [
+          "نسخهٔ اول، برای امتحان",
+          "هنوز با پیامک واقعی بانک روی گوشی واقعی آزمایش نشده است. اول با چند واریز کم به کارت خودتان امتحانش کنید."
+        ],
+        [
+          "چه چیزی تست شده",
+          "تست‌های PHP روی SQLite و PostgreSQL و MySQL و تست‌های برنامه سبزند، با پیامک‌هایی که از روی شکل معمول پیامک بانک‌های ایران نوشته شده‌اند."
+        ],
+        [
+          "فعلاً فقط PHP",
+          "هنوز نسخهٔ Go و Rust ندارد. یک درگاه به نام card-to-card برای laravel-pardakht است."
+        ],
+        [
+          "کلید روی گوشی می‌ماند",
+          "کلیدی که درخواست‌های گوشی را امضا می‌کند هیچ‌وقت از گوشی بیرون نمی‌رود. سایت فقط نیمهٔ عمومی آن را دارد."
+        ]
+      ]
+    },
+    "heading": {
+      "en": "Card to card payments for Laravel",
+      "fa": "کارت به کارت در لاراول"
+    },
+    "short": {
+      "en": "Card to card",
+      "fa": "کارت به کارت"
+    },
+    "glyph": "cards"
   }
 ]
