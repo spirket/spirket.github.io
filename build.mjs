@@ -197,15 +197,15 @@ const panel = (pkg, lang, own) => {
             <span class="mt-3 block text-lamp ltr:text-[clamp(20px,2.1vw,28px)] ltr:leading-snug ltr:font-bold rtl:font-[Lalezar] rtl:text-[clamp(28px,3.4vw,44px)] rtl:leading-[1.4]">${escape(pkg.heading[lang])}</span>` : ''}
           </${h}>
           <p class="mt-5 max-w-[34em] text-xl leading-relaxed text-white max-lg:order-2">${escape(pkg.summary[lang])}</p>
-          <div class="mt-8 max-lg:order-4 max-lg:mt-10">${install(pkg, t)}
+          <div class="mt-8 max-lg:order-5 max-lg:mt-10">${install(pkg, t)}
           </div>
-          <p class="mt-8 flex flex-wrap items-center gap-3 max-lg:order-5">${pkg.docs ? `
+          <p class="mt-8 flex flex-wrap items-center gap-3 max-lg:order-3">${pkg.docs ? `
             <a class="${primary} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.guide ?? 'install/')}">${escape(t.docs)}</a>` : ''}${own ? '' : `
             <a class="${ghost} max-sm:flex-1" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
             <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo)}">${escape(t.source)}</a>
           </p>
         </div>${pkg.picture ? `
-        <div class="stage rounded-3xl px-5 py-7 ring-1 ring-foam/12 max-lg:order-3 max-lg:mt-10 sm:px-7 sm:py-8">${pictures[pkg.picture](t, pkg)}${pkg.picture === 'calendar' ? `
+        <div class="stage rounded-3xl px-5 py-7 ring-1 ring-foam/12 max-lg:order-4 max-lg:mt-10 sm:px-7 sm:py-8">${pictures[pkg.picture](t, pkg)}${pkg.picture === 'calendar' ? `
           <dl class="mx-auto mt-7 grid max-w-[340px] grid-cols-2 gap-6 border-t border-foam/15 pt-6" aria-live="polite">
             <div><dt class="text-sm text-foam">${escape(t.calendar.page)}</dt><dd class="mt-1 text-lg font-bold"><bdi data-page lang="fa"></bdi></dd></div>
             <div><dt class="text-sm text-foam">${escape(t.calendar.database)}</dt><dd class="mt-1 font-mono text-lg font-bold tabular-nums rtl:text-right" data-database dir="ltr"></dd></div>
