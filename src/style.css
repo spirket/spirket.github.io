@@ -136,7 +136,7 @@
 .phone[data-state="none"] .bubble { opacity: 0; translate: 0 10px; }
 .phone[data-state="maybe"] .bubble { opacity: 0.3; }
 .phone[data-state="arrived"] .note { display: none; }
-.phone[data-state="maybe"] .note { top: 4.25rem; }
+.phone[data-state="maybe"] .note { top: 4.5rem; }
 @media (prefers-reduced-motion: reduce) { .phone .bubble { transition: none; } }
 details.report[open] summary svg { rotate: 180deg; }
 /* What each provider answered: a color and a dot, and the words say it too. */
