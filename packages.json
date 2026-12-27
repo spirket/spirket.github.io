@@ -1119,8 +1119,8 @@
     },
     "sitemap": "https://spirket.github.io/laravel-card-to-card/sitemap.xml",
     "summary": {
-      "en": "Card to card payments for Laravel that confirm themselves from the bank’s deposit SMS on the shop’s own Android phone. A first version for trying out.",
-      "fa": "پرداخت کارت به کارت برای لاراول که خودش تأیید می‌شود: از روی پیامک واریز بانک روی گوشی اندروید خود فروشنده. نسخهٔ اول، برای امتحان."
+      "en": "Card to card payments for Laravel that confirm themselves from the bank’s deposit SMS on the shop’s own Android phone. Your application can also decide itself.",
+      "fa": "پرداخت کارت به کارت برای لاراول که خودش تأیید می‌شود: از روی پیامک واریز بانک روی گوشی اندروید خود فروشنده. تصمیم آخر می‌تواند با پنل خودتان باشد."
     },
     "install": {
       "PHP": {
@@ -1223,11 +1223,11 @@
         ],
         [
           "A person decides the rest",
-          "A deposit that fits no payment waits in the app, where the shop picks its order. The shop can also confirm each one itself."
+          "A deposit that fits no payment waits for the shop to pick its order, in the app or in your own panel."
         ],
         [
           "No server in between",
-          "The money goes straight to the shop’s account. Only the amount, time, and sender of a deposit SMS leave the phone."
+          "The money goes straight to the shop’s account. Only what a deposit SMS says of the deposit goes to your site."
         ],
         [
           "Run from your admin panel",
@@ -1236,6 +1236,18 @@
         [
           "It learns a new SMS",
           "A bank whose SMS the app can’t read is taught to it by a tap on the amount."
+        ],
+        [
+          "Your application decides",
+          "The phone can only report, and your panel confirms or rejects with its own access control. Who decided, when, and why is stored."
+        ],
+        [
+          "Only an API",
+          "One address gives your page the cards, the exact amount, the time left, and the status. The package adds no table, route, or page by itself, and sample pages come with one command."
+        ],
+        [
+          "Settings from your database",
+          "The package asks your application for its settings each time, so an admin’s change works at once."
         ]
       ],
       "fa": [
@@ -1249,11 +1261,11 @@
         ],
         [
           "بقیه با فروشنده",
-          "واریزی که به هیچ پرداختی نمی‌خورد در برنامه می‌ماند تا فروشنده سفارشش را انتخاب کند."
+          "واریزی که به هیچ پرداختی نمی‌خورد منتظر می‌ماند تا فروشنده سفارشش را انتخاب کند، در برنامه‌ی گوشی یا پنل خودتان."
         ],
         [
           "بدون سرور واسط",
-          "پول مستقیم به حساب فروشنده می‌رود. فقط مبلغ، زمان و فرستندهٔ پیامک واریز از گوشی بیرون می‌رود."
+          "پول مستقیم به حساب فروشنده می‌رود. فقط اطلاعات همان واریز از پیامک به سایت شما می‌رود."
         ],
         [
           "از پنل مدیریت خودتان",
@@ -1262,6 +1274,18 @@
         [
           "پیامک تازه را یاد می‌گیرد",
           "اگر برنامه پیامک بانکی را نخواند، فروشنده روی مبلغ آن می‌زند و برنامه پیامک‌های بعدی را یاد می‌گیرد."
+        ],
+        [
+          "تصمیم با برنامه‌ی شما",
+          "گوشی می‌تواند فقط خبر بدهد و پنل شما با دسترسی‌های خودش تأیید یا رد کند. اینکه چه کسی، کی و چرا تصمیم گرفته ثبت می‌شود."
+        ],
+        [
+          "فقط API",
+          "یک آدرس کارت‌ها، مبلغ دقیق، زمان باقی‌مانده و وضعیت را به صفحه‌ی شما می‌دهد. پکیج خودبه‌خود جدول، مسیر یا صفحه‌ای نمی‌سازد و صفحه‌های نمونه با یک دستور می‌آیند."
+        ],
+        [
+          "تنظیمات از پایگاه داده‌ی شما",
+          "پکیج هر بار تنظیمات را از برنامه‌ی شما می‌پرسد، پس تغییر مدیر سایت همان لحظه کار می‌کند."
         ]
       ]
     },
@@ -1277,26 +1301,26 @@
     "seo": {
       "en": {
         "title": "laravel-card-to-card: card to card payments for Laravel | Spirket",
-        "description": "Card to card payments for Laravel that confirm themselves from the bank’s deposit SMS on the shop’s own Android phone. A gateway for laravel-pardakht. A first version for trying out. MIT licensed."
+        "description": "Card to card payments for Laravel that confirm themselves from the bank’s deposit SMS on the shop’s own Android phone. A gateway for laravel-pardakht. With a JSON API, and confirmation in your own panel. MIT licensed."
       },
       "fa": {
         "title": "laravel-card-to-card: پرداخت کارت به کارت در لاراول | اسپرکت",
-        "description": "پرداخت کارت به کارت برای لاراول که از روی پیامک واریز بانک روی گوشی اندروید فروشنده خودش تأیید می‌شود. یک درگاه برای laravel-pardakht. نسخهٔ اول، برای امتحان. با مجوز MIT."
+        "description": "پرداخت کارت به کارت برای لاراول که از روی پیامک واریز بانک روی گوشی اندروید فروشنده خودش تأیید می‌شود. یک درگاه برای laravel-pardakht. با API و تأیید در پنل خودتان. با مجوز MIT."
       }
     },
     "reliability": {
       "en": [
         [
-          "A first version for trying out",
-          "It hasn’t been used yet with a real bank SMS on a real phone. Try it with small payments to your own card first."
+          "Forged messages",
+          "A deposit whose balance doesn’t follow from the SMS before it waits for a person, because an SMS can be forged."
         ],
         [
-          "What was tested",
-          "The tests use messages written after the usual forms of Iranian banks. No real bank SMS has been tried yet."
+          "Nothing is guessed",
+          "Your application gets the exact amount and time, and who paid when the SMS says it. What the SMS doesn’t say is null."
         ],
         [
           "Go, Rust, and PHP",
-          "The same gateway, payment page, and app in the three languages. It is a gateway named card-to-card for laravel-pardakht."
+          "The same gateway, API, and app in the three languages. It is a gateway named card-to-card for laravel-pardakht."
         ],
         [
           "The key stays on the phone",
@@ -1305,16 +1329,16 @@
       ],
       "fa": [
         [
-          "نسخهٔ اول، برای امتحان",
-          "هنوز با پیامک واقعی بانک روی گوشی واقعی آزمایش نشده است. اول با چند واریز کم به کارت خودتان امتحانش کنید."
+          "پیامک جعلی",
+          "واریزی که موجودی‌اش با پیامک قبلی نمی‌خواند منتظر تأیید یک نفر می‌ماند، چون پیامک را می‌شود جعل کرد."
         ],
         [
-          "چه چیزی تست شده",
-          "تست‌ها با پیامک‌هایی کار می‌کنند که از روی شکل معمول پیامک بانک‌های ایران نوشته شده‌اند. هنوز هیچ پیامک واقعی بانک امتحان نشده است."
+          "بدون حدس",
+          "مبلغ و زمان دقیق به برنامه‌ی شما می‌رسد، و اگر پیامک بگوید، اسم یا چهار رقم آخر کارت واریزکننده. هر چه پیامک نگوید null است."
         ],
         [
           "Go، Rust و PHP",
-          "همان درگاه، صفحهٔ پرداخت و برنامه در هر سه زبان. یک درگاه به نام card-to-card برای laravel-pardakht است."
+          "همان درگاه، API و برنامه در هر سه زبان. یک درگاه به نام card-to-card برای laravel-pardakht است."
         ],
         [
           "کلید روی گوشی می‌ماند",
