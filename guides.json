@@ -1,382 +1,195 @@
 {
  "laravel-jalali": [
-  [
-   "install",
-   "Install",
-   "نصب"
-  ],
-  [
-   "models",
-   "Models",
-   "مدل‌ها"
-  ],
-  [
-   "validation",
-   "Validation",
-   "اعتبارسنجی"
-  ],
-  [
-   "queries",
-   "Queries",
-   "کوئری‌ها"
-  ],
-  [
-   "views",
-   "Views",
-   "نماها"
-  ],
-  [
-   "dates",
-   "Dates",
-   "تاریخ‌ها"
-  ],
-  [
-   "formatting",
-   "Formatting",
-   "قالب‌بندی"
-  ],
-  [
-   "holidays",
-   "Holidays",
-   "تعطیلات رسمی"
-  ],
-  [
-   "convert",
-   "Convert dates",
-   "تبدیل تاریخ"
-  ],
-  [
-   "calendar",
-   "The calendar",
-   "تقویم"
-  ],
-  [
-   "methods",
-   "Every method",
-   "همه‌ی متدها"
-  ],
-  [
-   "testing",
-   "Tests",
-   "تست"
-  ],
-  [
-   "reliability",
-   "Reliability",
-   "اطمینان‌پذیری"
-  ],
-  [
-   "migrate",
-   "Move from morilog/jalali or Verta",
-   "مهاجرت از morilog/jalali یا Verta"
-  ],
-  [
-   "ai",
-   "AI agents",
-   "هوش مصنوعی"
-  ],
-  [
-   "questions",
-   "Common questions",
-   "پرسش‌های رایج"
-  ]
+  {
+   "title": { "en": "Get started", "fa": "شروع" },
+   "pages": [
+    ["rust", "Laravel Rust", "لاراول راست"],
+    ["go", "Laravel Go", "لاراول گو"],
+    ["php", "Laravel PHP", "لاراول PHP"],
+    ["install", "Installation", "نصب"]
+   ]
+  },
+  {
+   "title": { "en": "In your application", "fa": "در برنامه‌ی شما" },
+   "pages": [
+    ["models", "Models", "مدل‌ها"],
+    ["validation", "Validation", "اعتبارسنجی"],
+    ["queries", "Queries", "کوئری‌ها"],
+    ["views", "Views", "نمایش در صفحه"]
+   ]
+  },
+  {
+   "title": { "en": "Dates", "fa": "تاریخ" },
+   "pages": [
+    ["dates", "Dates", "تاریخ‌ها"],
+    ["formatting", "Formatting", "قالب‌بندی"],
+    ["holidays", "Holidays", "تعطیلات رسمی"],
+    ["convert", "Convert dates", "تبدیل تاریخ"],
+    ["calendar", "The calendar", "تقویم"]
+   ]
+  },
+  {
+   "title": { "en": "Reference", "fa": "مرجع" },
+   "pages": [
+    ["methods", "Every method", "همه‌ی متدها"],
+    ["testing", "Testing", "تست"],
+    ["reliability", "Reliability", "اطمینان‌پذیری"],
+    ["upgrade", "Upgrading", "به‌روزرسانی"],
+    ["migrate", "Migrating from morilog/jalali or Verta", "مهاجرت از morilog/jalali یا Verta"],
+    ["ai", "AI agents", "هوش مصنوعی"],
+    ["questions", "Common questions", "پرسش‌های رایج"]
+   ]
+  }
  ],
  "laravel-sluggable-fa": [
-  [
-   "install",
-   "Install",
-   "نصب"
-  ],
-  [
-   "models",
-   "Models",
-   "مدل‌ها"
-  ],
-  [
-   "find",
-   "Find a model",
-   "پیدا کردن مدل"
-  ],
-  [
-   "text",
-   "Text without a model",
-   "متن بدون مدل"
-  ],
-  [
-   "settings",
-   "Settings",
-   "تنظیمات"
-  ],
-  [
-   "finglish",
-   "Finglish",
-   "فینگلیش"
-  ],
-  [
-   "limits",
-   "Good to know",
-   "خوب است بدانید"
-  ]
+  {
+   "title": { "en": "Get started", "fa": "شروع" },
+   "pages": [
+    ["install", "Installation", "نصب"],
+    ["models", "Models", "مدل‌ها"]
+   ]
+  },
+  {
+   "title": { "en": "Usage", "fa": "استفاده" },
+   "pages": [
+    ["find", "Finding a model", "پیدا کردن مدل"],
+    ["text", "Slugs without a model", "اسلاگ بدون مدل"]
+   ]
+  },
+  {
+   "title": { "en": "Configuration", "fa": "تنظیمات" },
+   "pages": [
+    ["settings", "Configuration", "تنظیمات"],
+    ["finglish", "Finglish", "فینگلیش"]
+   ]
+  },
+  {
+   "title": { "en": "Reference", "fa": "مرجع" },
+   "pages": [
+    ["limits", "Limitations", "محدودیت‌ها"],
+    ["upgrade", "Upgrading", "به‌روزرسانی"]
+   ]
+  }
  ],
  "laravel-payamak": [
-  [
-   "install",
-   "Install",
-   "نصب"
-  ],
-  [
-   "send",
-   "Send a message",
-   "ارسال پیام"
-  ],
-  [
-   "providers",
-   "Providers",
-   "سرویس‌ها"
-  ],
-  [
-   "features",
-   "What each provider can do",
-   "امکانات هر سرویس"
-  ],
-  [
-   "templates",
-   "Templates and login codes",
-   "پترن و کد ورود"
-  ],
-  [
-   "database",
-   "Templates in your database",
-   "پترن در پایگاه داده"
-  ],
-  [
-   "accounts",
-   "Accounts in your database",
-   "حساب‌ها در پایگاه داده"
-  ],
-  [
-   "calls",
-   "Voice calls",
-   "تماس صوتی"
-  ],
-  [
-   "reports",
-   "Reports, credit, and sending later",
-   "گزارش، اعتبار و ارسال زمان‌دار"
-  ],
-  [
-   "failover",
-   "Failover",
-   "جایگزین خودکار"
-  ],
-  [
-   "errors",
-   "Errors",
-   "خطاها"
-  ],
-  [
-   "notifications",
-   "Notifications and queues",
-   "نوتیفیکیشن و صف"
-  ],
-  [
-   "fake",
-   "The fake provider",
-   "سرویس fake"
-  ],
-  [
-   "tests",
-   "Tests",
-   "تست"
-  ],
-  [
-   "custom",
-   "Your own provider",
-   "سرویس دلخواه خودتان"
-  ],
-  [
-   "events",
-   "Events",
-   "رویدادها"
-  ],
-  [
-   "stored",
-   "Stored messages",
-   "ذخیره‌ی پیام‌ها"
-  ],
-  [
-   "settings",
-   "Settings",
-   "تنظیمات"
-  ],
-  [
-   "live",
-   "Before you go live",
-   "قبل از استفاده‌ی واقعی"
-  ],
-  [
-   "notes",
-   "Good to know",
-   "خوب است بدانید"
-  ]
+  {
+   "title": { "en": "Get started", "fa": "شروع" },
+   "pages": [
+    ["install", "Installation", "نصب"],
+    ["send", "Sending messages", "ارسال پیامک"],
+    ["providers", "Providers", "سرویس‌ها"],
+    ["features", "Provider features", "امکانات سرویس‌ها"]
+   ]
+  },
+  {
+   "title": { "en": "Messages", "fa": "پیام‌ها" },
+   "pages": [
+    ["templates", "Templates and login codes", "پترن و کد ورود"],
+    ["database", "Templates in your database", "پترن‌ها در دیتابیس"],
+    ["accounts", "Accounts in your database", "حساب‌ها در دیتابیس"],
+    ["calls", "Voice calls", "تماس صوتی"],
+    ["reports", "Reports, credit, and scheduling", "گزارش، اعتبار و زمان‌بندی"],
+    ["failover", "Failover", "جایگزین خودکار"],
+    ["errors", "Error handling", "مدیریت خطاها"],
+    ["notifications", "Notifications and queues", "نوتیفیکیشن و صف"]
+   ]
+  },
+  {
+   "title": { "en": "Develop and test", "fa": "توسعه و تست" },
+   "pages": [
+    ["fake", "The fake provider", "سرویس fake"],
+    ["tests", "Testing", "تست"],
+    ["custom", "Custom providers", "سرویس دلخواه"]
+   ]
+  },
+  {
+   "title": { "en": "Reference", "fa": "مرجع" },
+   "pages": [
+    ["events", "Events", "ایونت‌ها"],
+    ["stored", "Stored messages", "ذخیره‌ی پیام‌ها"],
+    ["settings", "Configuration", "تنظیمات"],
+    ["live", "Going to production", "آماده‌سازی برای محیط واقعی"],
+    ["upgrade", "Upgrading", "به‌روزرسانی"],
+    ["notes", "Security notes", "نکته‌های امنیتی"]
+   ]
+  }
  ],
  "laravel-pardakht": [
-  [
-   "install",
-   "Install",
-   "نصب"
-  ],
-  [
-   "pay",
-   "Take a payment",
-   "گرفتن پرداخت"
-  ],
-  [
-   "gateways",
-   "Gateways",
-   "درگاه‌ها"
-  ],
-  [
-   "several",
-   "Several gateways at once",
-   "چند درگاه هم‌زمان"
-  ],
-  [
-   "checkout",
-   "Checkout page",
-   "صفحه‌ی انتخاب درگاه"
-  ],
-  [
-   "payer",
-   "Who must pay",
-   "چه کسی باید پرداخت کند"
-  ],
-  [
-   "bnpl",
-   "Buy now, pay later",
-   "خرید اقساطی"
-  ],
-  [
-   "refunds",
-   "Refunds and other actions",
-   "برگشت پول و کارهای دیگر"
-  ],
-  [
-   "inquiries",
-   "Inquiries",
-   "استعلام"
-  ],
-  [
-   "payouts",
-   "Payouts",
-   "واریز به شبا"
-  ],
-  [
-   "statuses",
-   "Statuses",
-   "وضعیت‌ها"
-  ],
-  [
-   "errors",
-   "Errors",
-   "خطاها"
-  ],
-  [
-   "lost",
-   "Lost answers",
-   "پاسخ گم‌شده"
-  ],
-  [
-   "logs",
-   "Logs",
-   "لاگ"
-  ],
-  [
-   "events",
-   "Events",
-   "رویدادها"
-  ],
-  [
-   "stored",
-   "Stored payments",
-   "ذخیره‌ی پرداخت‌ها"
-  ],
-  [
-   "tests",
-   "Development and tests",
-   "توسعه و تست"
-  ],
-  [
-   "custom",
-   "Your own gateway",
-   "درگاه دلخواه"
-  ],
-  [
-   "settings",
-   "Settings",
-   "تنظیمات"
-  ],
-  [
-   "live",
-   "Before you go live",
-   "قبل از استفاده‌ی واقعی"
-  ]
+  {
+   "title": { "en": "Get started", "fa": "شروع" },
+   "pages": [
+    ["install", "Installation", "نصب"],
+    ["pay", "Taking a payment", "دریافت پرداخت"],
+    ["gateways", "Gateways", "درگاه‌ها"]
+   ]
+  },
+  {
+   "title": { "en": "Payments", "fa": "پرداخت‌ها" },
+   "pages": [
+    ["several", "Multiple gateways", "چند درگاه هم‌زمان"],
+    ["checkout", "Checkout page", "صفحه‌ی انتخاب درگاه"],
+    ["payer", "Checking the payer", "بررسی پرداخت‌کننده"],
+    ["bnpl", "Buy now, pay later", "خرید اقساطی"],
+    ["refunds", "Refunds and other actions", "استرداد و عملیات دیگر"]
+   ]
+  },
+  {
+   "title": { "en": "Other services", "fa": "سرویس‌های دیگر" },
+   "pages": [
+    ["inquiries", "Inquiries", "استعلام"],
+    ["payouts", "Payouts", "واریز به شبا"]
+   ]
+  },
+  {
+   "title": { "en": "When it goes wrong", "fa": "وقتی مشکلی پیش می‌آید" },
+   "pages": [
+    ["statuses", "Payment statuses", "وضعیت‌های پرداخت"],
+    ["errors", "Error handling", "مدیریت خطاها"],
+    ["lost", "Lost answers", "پاسخ نرسیده"],
+    ["logs", "Logging", "لاگ"]
+   ]
+  },
+  {
+   "title": { "en": "Reference", "fa": "مرجع" },
+   "pages": [
+    ["events", "Events", "ایونت‌ها"],
+    ["stored", "Stored payments", "ذخیره‌ی پرداخت‌ها"],
+    ["tests", "Testing", "تست"],
+    ["custom", "Custom gateways", "درگاه دلخواه"],
+    ["settings", "Configuration", "تنظیمات"],
+    ["live", "Going to production", "آماده‌سازی برای محیط واقعی"],
+    ["upgrade", "Upgrading", "به‌روزرسانی"]
+   ]
+  }
  ],
  "laravel-card-to-card": [
-  [
-   "install",
-   "Install",
-   "نصب"
-  ],
-  [
-   "app",
-   "The app",
-   "برنامه‌ی گوشی"
-  ],
-  [
-   "connect",
-   "Connect the phone",
-   "اتصال گوشی"
-  ],
-  [
-   "panel",
-   "Add cards and phones in your admin panel",
-   "کارت و گوشی در پنل مدیریت"
-  ],
-  [
-   "pay",
-   "Take a payment",
-   "گرفتن پرداخت"
-  ],
-  [
-   "decide",
-   "Confirm in your application",
-   "تأیید در برنامه‌ی شما"
-  ],
-  [
-   "match",
-   "How a deposit is matched",
-   "تشخیص واریز"
-  ],
-  [
-   "daily",
-   "Every day in the app",
-   "کار هر روز با برنامه"
-  ],
-  [
-   "settings",
-   "Settings",
-   "تنظیمات"
-  ],
-  [
-   "safety",
-   "Safety",
-   "امنیت"
-  ],
-  [
-   "notes",
-   "Good to know",
-   "خوب است بدانید"
-  ]
+  {
+   "title": { "en": "Get started", "fa": "شروع" },
+   "pages": [
+    ["install", "Installation", "نصب"],
+    ["app", "The Android app", "برنامه‌ی اندروید"],
+    ["connect", "Connecting an Android phone", "اتصال گوشی اندروید"],
+    ["iphone", "Connecting an iPhone", "اتصال آیفون"]
+   ]
+  },
+  {
+   "title": { "en": "Payments", "fa": "پرداخت‌ها" },
+   "pages": [
+    ["pay", "Taking a payment", "دریافت پرداخت"],
+    ["decide", "Confirming in your application", "تایید در برنامه‌ی خودتان"],
+    ["match", "How a deposit is matched", "روش تشخیص واریز"],
+    ["panel", "Admin panel", "پنل مدیریت"]
+   ]
+  },
+  {
+   "title": { "en": "Reference", "fa": "مرجع" },
+   "pages": [
+    ["daily", "Daily use of the app", "کار روزانه با برنامه"],
+    ["settings", "Configuration", "تنظیمات"],
+    ["safety", "Security", "امنیت"],
+    ["upgrade", "Upgrading", "به‌روزرسانی"],
+    ["notes", "Roadmap and contributing", "برنامه‌های آینده و مشارکت"]
+   ]
+  }
  ]
 }
