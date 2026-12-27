@@ -17,22 +17,22 @@
     button svg { inline-size: .75em; block-size: .75em; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .15s; }
     button[aria-expanded="true"] svg { transform: rotate(180deg); }
     :focus-visible { outline: 2px solid var(--sp-accent, #ff9d45); outline-offset: 3px; border-radius: 4px; }
-    .panel { position: absolute; inset-block-start: calc(100% + .5rem); z-index: 50; inline-size: min(27rem, 100vw - 1.5rem); max-block-size: min(34rem, 100dvh - 6rem); display: flex; flex-direction: column; border: 1px solid var(--sp-line, #0b4c55); border-radius: .75rem; background: var(--sp-panel, #05232a); color: var(--sp-ink, #f6e3c5); box-shadow: 0 1.5rem 3rem -1rem #000c; overflow: hidden; text-align: start; font-size: 1rem; font-weight: 400; line-height: 1.5; animation: open .14s ease-out; }
+    .panel { position: absolute; inset-block-start: calc(100% + .5rem); z-index: 50; inline-size: min(27rem, 100vw - 1.5rem); max-block-size: min(34rem, 100dvh - 6rem); display: flex; flex-direction: column; border: 1px solid var(--sp-line, #2c3037); border-radius: .75rem; background: var(--sp-panel, #15171b); color: var(--sp-ink, #f6e3c5); box-shadow: 0 1.5rem 3rem -1rem #000c; overflow: hidden; text-align: start; font-size: 1rem; font-weight: 400; line-height: 1.5; animation: open .14s ease-out; }
     .panel[hidden] { display: none; }
     @keyframes open { from { opacity: 0; transform: translateY(-.35rem); } }
     ul { flex: 1; min-block-size: 0; margin: 0; padding: .5rem; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
     li a { display: grid; gap: .2rem; padding: .7rem .85rem; border-radius: .5rem; color: inherit; text-decoration: none; }
-    li a:hover, li a:focus-visible { background: var(--sp-hover, #0b4c55); }
+    li a:hover, li a:focus-visible { background: var(--sp-hover, #2c3037); }
     li a:focus-visible { outline-offset: -2px; }
     .name { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-weight: 650; direction: ltr; justify-content: flex-start; }
     :host([dir="rtl"]) .name { justify-content: flex-end; }
     .name b { font: 600 .9375rem/1.4 "JetBrains Mono", ui-monospace, monospace; }
-    .name i { padding: .05rem .4rem; border: 1px solid var(--sp-line, #0b4c55); border-radius: .3rem; color: var(--sp-quiet, #a9c6c8); font: 600 .6875rem/1.5 system-ui, sans-serif; font-style: normal; }
+    .name i { padding: .05rem .4rem; border: 1px solid var(--sp-line, #2c3037); border-radius: .3rem; color: var(--sp-quiet, #a4a9b2); font: 600 .6875rem/1.5 system-ui, sans-serif; font-style: normal; }
     [aria-current] .name b { color: var(--sp-accent, #ff9d45); }
-    .about { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--sp-quiet, #a9c6c8); font-size: .875rem; line-height: 1.55; }
-    .all { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-block-size: 3.25rem; padding-inline: 1.35rem; border-block-start: 1px solid var(--sp-line, #0b4c55); color: inherit; font-weight: 650; text-decoration: none; }
-    .all:hover, .all:focus-visible { background: var(--sp-accent, #ff9d45); color: var(--sp-on-accent, #000e12); }
-    .all:focus-visible { outline-offset: -3px; outline-color: var(--sp-on-accent, #000e12); }
+    .about { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--sp-quiet, #a4a9b2); font-size: .875rem; line-height: 1.55; }
+    .all { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-block-size: 3.25rem; padding-inline: 1.35rem; border-block-start: 1px solid var(--sp-line, #2c3037); color: inherit; font-weight: 650; text-decoration: none; }
+    .all:hover, .all:focus-visible { background: var(--sp-accent, #ff9d45); color: var(--sp-on-accent, #0a0b0d); }
+    .all:focus-visible { outline-offset: -3px; outline-color: var(--sp-on-accent, #0a0b0d); }
     .all span { font-weight: 400; opacity: .8; }
     @media (prefers-reduced-motion: reduce) { .panel { animation: none; } button, button svg { transition: none; } }
   `;
