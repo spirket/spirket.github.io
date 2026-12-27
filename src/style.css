@@ -129,6 +129,8 @@
 .ways { background: radial-gradient(55% 45% at 50% 48%, rgb(255 157 69 / 0.06), transparent); }
 /* A line of code that runs on fades at the edge, which says that it scrolls. */
 .runs { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
+/* On a phone the line wraps, so that none of it is hidden. */
+@media (max-width: 639px) { .runs { white-space: pre-wrap; overflow-wrap: anywhere; mask-image: none; } }
 
 /* The phone of the text-message picture: its message is there only when a provider sent it */
 .phone { box-shadow: 0 0 0 1px rgb(164 169 178 / 0.3), 0 24px 36px -8px rgb(0 0 0 / 0.6); }

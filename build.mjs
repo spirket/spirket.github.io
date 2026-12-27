@@ -325,8 +325,8 @@ const footer = (lang, pkgs, own) => {
   const item = `${plain} text-foam hover:text-white`;
   return `
   <footer class="bg-[linear-gradient(to_bottom,var(--color-night),var(--color-deep)_70%)]" id="contribute">
-    <div class="shell grid gap-x-20 gap-y-8 pt-28 pb-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
-      <h2 class="poster text-[clamp(48px,7.4vw,112px)] text-pine">${escape(t.helpTitle)}</h2>
+    <div class="shell grid gap-x-20 gap-y-8 pt-24 pb-20 max-sm:pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+      <h2 class="poster text-[clamp(40px,5vw,68px)] text-pine">${escape(t.helpTitle)}</h2>
       <div>
         <p class="max-w-[32em] text-xl leading-relaxed">${escape(t.helpText)}</p>
         ${own ? `<p class="mt-7"><a class="${primary} max-sm:px-4 max-sm:text-base" href="${escape(own.repo)}/issues"><span>${escape(t.issues)} <bdi class="whitespace-nowrap">${escape(own.name)}</bdi></span></a></p>` : `<details class="report relative mt-7 w-fit max-w-full">
