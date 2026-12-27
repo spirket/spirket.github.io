@@ -234,7 +234,7 @@ const panel = (pkg, lang, own) => {
           </dl>` : ''}
         </div>` : ''}
       </div>${pkg.features ? `
-      <dl class="shell grid gap-3 pb-20 sm:grid-cols-2 lg:grid-cols-4 lg:pb-24">${each(pkg.features[lang], ([term, text]) => `
+      <dl class="shell grid gap-3 pb-20 sm:grid-cols-2 ${pkg.features[lang].length > 4 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} lg:pb-24">${each(pkg.features[lang], ([term, text]) => `
         <div class="${facet}"><dt class="poster text-[28px] text-pine">${escape(term)}</dt><dd class="mt-3 leading-relaxed text-[#b9bdc5]">${escape(text).replace(/(^|\s)(-\d+)/g, '$1<bdi dir="ltr">$2</bdi>')}</dd></div>`)}
       </dl>` : ''}
     </article>`;

@@ -1142,11 +1142,19 @@
         ],
         [
           "A person decides the rest",
-          "A deposit that fits no payment waits in the app, where the shop picks its order."
+          "A deposit that fits no payment waits in the app, where the shop picks its order. The shop can also confirm each one itself."
         ],
         [
           "No server in between",
           "The money goes straight to the shop’s account. Only the amount, time, and sender of a deposit SMS leave the phone."
+        ],
+        [
+          "One phone, several shops",
+          "One phone can serve several shops, also when they share a card. A manager connects it by scanning a QR code."
+        ],
+        [
+          "It learns a new SMS",
+          "A bank whose SMS the app can’t read is taught to it by a tap on the amount."
         ]
       ],
       "fa": [
@@ -1165,6 +1173,14 @@
         [
           "بدون سرور واسط",
           "پول مستقیم به حساب فروشنده می‌رود. فقط مبلغ، زمان و فرستندهٔ پیامک واریز از گوشی بیرون می‌رود."
+        ],
+        [
+          "یک گوشی، چند فروشگاه",
+          "یک گوشی می‌تواند برای چند فروشگاه کار کند، حتی اگر کارتشان یکی باشد. مدیر آن را با اسکن یک کد QR وصل می‌کند."
+        ],
+        [
+          "پیامک تازه را یاد می‌گیرد",
+          "اگر برنامه پیامک بانکی را نخواند، فروشنده روی مبلغ آن می‌زند و برنامه پیامک‌های بعدی را یاد می‌گیرد."
         ]
       ]
     },
@@ -1203,7 +1219,7 @@
         ],
         [
           "The key stays on the phone",
-          "The key that signs a phone’s requests never leaves the phone. The site has only its public half."
+          "The key that signs a phone’s requests never leaves the phone. The app opens with a pattern, or with the phone’s fingerprint or face."
         ]
       ],
       "fa": [
@@ -1221,7 +1237,7 @@
         ],
         [
           "کلید روی گوشی می‌ماند",
-          "کلیدی که درخواست‌های گوشی را امضا می‌کند هیچ‌وقت از گوشی بیرون نمی‌رود. سایت فقط نیمهٔ عمومی آن را دارد."
+          "کلیدی که درخواست‌های گوشی را امضا می‌کند هیچ‌وقت از گوشی بیرون نمی‌رود. برنامه با الگو، یا اثر انگشت و چهرهٔ گوشی، باز می‌شود."
         ]
       ]
     },
