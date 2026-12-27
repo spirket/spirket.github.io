@@ -186,6 +186,7 @@
       ]
     },
     "heading": {
+      "en": "Jalali dates for Laravel",
       "fa": "تاریخ شمسی در لاراول"
     },
     "short": {
@@ -369,6 +370,7 @@
     },
     "slugs": "https://spirket.github.io/laravel-sluggable-fa/slug.js",
     "heading": {
+      "en": "Persian slugs for Laravel",
       "fa": "ساخت اسلاگ فارسی در لاراول"
     },
     "short": {
@@ -551,6 +553,7 @@
       ]
     },
     "heading": {
+      "en": "Text messages for Laravel",
       "fa": "ارسال پیامک در لاراول"
     },
     "supports": {
@@ -698,7 +701,15 @@
         ],
         "code": [
           [
-            "$payment = Pardakht::start(new Order(id: $id, amount: Money::toman(250_000), callbackUrl: $back));",
+            "$payment = Pardakht::start(new Order(",
+            ""
+          ],
+          [
+            "    id: $id, amount: Money::toman(250_000), callbackUrl: $back,",
+            ""
+          ],
+          [
+            "));",
             ""
           ],
           [
@@ -719,7 +730,15 @@
         ],
         "code": [
           [
-            "payment, err := pardakht.Start(r, pardakht.Order{ID: id, Amount: pardakht.Toman(250_000), CallbackURL: back})",
+            "payment, err := pardakht.Start(r, pardakht.Order{",
+            ""
+          ],
+          [
+            "    ID: id, Amount: pardakht.Toman(250_000), CallbackURL: back,",
+            ""
+          ],
+          [
+            "})",
             ""
           ],
           [
@@ -740,7 +759,15 @@
         ],
         "code": [
           [
-            "let payment = start(Order { id, amount: Money::toman(250_000), callback_url, ..Default::default() }).await?;",
+            "let payment = start(Order {",
+            ""
+          ],
+          [
+            "    id, amount: Money::toman(250_000), callback_url, ..Default::default()",
+            ""
+          ],
+          [
+            "}).await?;",
             ""
           ],
           [
@@ -850,6 +877,7 @@
       ]
     },
     "heading": {
+      "en": "Payment gateways for Laravel",
       "fa": "درگاه پرداخت در لاراول"
     },
     "supports": {
@@ -940,17 +968,20 @@
         [
           "mellat",
           "Mellat",
-          "به‌پرداخت ملت"
+          "به‌پرداخت ملت",
+          "mellat.webp"
         ],
         [
           "parsian",
           "Parsian",
-          "پارسیان"
+          "پارسیان",
+          "parsian.webp"
         ],
         [
           "sadad",
           "Sadad",
-          "سداد ملی"
+          "سداد ملی",
+          "sadad.webp"
         ],
         [
           "pasargad",
@@ -960,7 +991,8 @@
         [
           "irankish",
           "IranKish",
-          "ایران‌کیش"
+          "ایران‌کیش",
+          "irankish.webp"
         ],
         [
           "asanpardakht",
@@ -970,27 +1002,32 @@
         [
           "sepehr",
           "Sepehr",
-          "سپهر"
+          "سپهر",
+          "sepehr.webp"
         ],
         [
           "bitpay",
           "BitPay",
-          "بیت‌پی"
+          "بیت‌پی",
+          "bitpay.webp"
         ],
         [
           "shepa",
           "Shepa",
-          "شپا"
+          "شپا",
+          "shepa.webp"
         ],
         [
           "parspal",
           "ParsPal",
-          "پارس‌پال"
+          "پارس‌پال",
+          "parspal.webp"
         ],
         [
           "irandargah",
           "IranDargah",
-          "ایران درگاه"
+          "ایران درگاه",
+          "irandargah.webp"
         ],
         [
           "payfa",
@@ -1000,7 +1037,8 @@
         [
           "sepordeh",
           "Sepordeh",
-          "سپرده"
+          "سپرده",
+          "sepordeh.webp"
         ],
         [
           "digipay",
@@ -1017,27 +1055,32 @@
         [
           "snapppay",
           "SnappPay",
-          "اسنپ‌پی"
+          "اسنپ‌پی",
+          "snapppay.webp"
         ],
         [
           "azki",
           "Azki Vam",
-          "ازکی‌وام"
+          "ازکی‌وام",
+          "azki.webp"
         ],
         [
           "tara",
           "Tara",
-          "تارا"
+          "تارا",
+          "tara.webp"
         ],
         [
           "bajet",
           "Bajet",
-          "باجت"
+          "باجت",
+          "bajet.webp"
         ],
         [
           "vibe",
           "Vibe",
-          "وایب"
+          "وایب",
+          "vibe.webp"
         ],
         [
           "etebarino",

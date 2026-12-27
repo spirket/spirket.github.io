@@ -89,6 +89,8 @@
       part('next').addEventListener('click', () => {
         at = (at + 1) % states.length;
         ['first', 'second', 'result'].forEach((name, index) => (part(name).textContent = states[at][index]));
+        part('first').dataset.kind = states[at][4];
+        part('second').dataset.kind = states[at][5];
         // The phone shows the message only when a provider sent it.
         const kind = states[at][3];
         part('phone').dataset.state = kind;
@@ -98,12 +100,12 @@
 
     root.querySelectorAll('[data-receipt]').forEach((picture) => {
       const states = JSON.parse(picture.dataset.receipt);
-      const status = picture.querySelector('[data-receipt-status]');
+      const part = (name) => picture.querySelector(`[data-receipt-${name}]`);
       let at = 0;
-      picture.querySelector('[data-receipt-next]').addEventListener('click', () => {
+      part('next').addEventListener('click', () => {
         at = (at + 1) % states.length;
-        [status.textContent, picture.querySelector('[data-receipt-then]').textContent] = states[at];
-        status.dataset.state = states[at][0];
+        [part('status').textContent, part('then').textContent, part('label').textContent] = states[at];
+        part('badge').dataset.state = states[at][0];
       });
     });
 

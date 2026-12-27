@@ -93,38 +93,52 @@
             "No credit",
             "Sent",
             "Sent by smsir",
-            "arrived"
+            "arrived",
+            "fail",
+            "sent"
           ],
           [
             "Sent",
             "Not asked",
             "Sent by kavenegar",
-            "arrived"
+            "arrived",
+            "sent",
+            "skip"
           ],
           [
             "It is down",
             "Sent",
             "Sent by smsir",
-            "arrived"
+            "arrived",
+            "fail",
+            "sent"
           ],
           [
             "Wrong number",
             "Not asked",
             "Stopped: no provider should send it",
-            "none"
+            "none",
+            "fail",
+            "skip"
           ],
           [
             "No answer",
             "Not asked",
             "Stopped: it may have been sent",
-            "maybe"
+            "maybe",
+            "unknown",
+            "skip"
           ]
         ],
         "phone": {
           "none": "No message arrived",
           "maybe": "It may have arrived",
           "sender": "From your line"
-        }
+        },
+        "names": [
+          "Kavenegar",
+          "sms.ir"
+        ]
       },
       "report": {
         "choose": "Report it for a package",
@@ -163,21 +177,27 @@
         "states": [
           [
             "paid",
-            "Deliver the order"
+            "Deliver the order",
+            "Paid"
           ],
           [
             "canceled",
-            "Offer another try"
+            "Offer another try",
+            "Canceled"
           ],
           [
             "unknown",
-            "Say neither yes nor no, and verify again"
+            "Say neither yes nor no, and verify again",
+            "Not certain"
           ],
           [
             "refunded",
-            "The money went back"
+            "The money went back",
+            "Refunded"
           ]
-        ]
+        ],
+        "gatewayName": "Zarinpal",
+        "amountLabel": "Amount"
       }
     },
     "fa": {
@@ -270,38 +290,52 @@
             "اعتبار ندارد",
             "ارسال شد",
             "ارسال با smsir",
-            "arrived"
+            "arrived",
+            "fail",
+            "sent"
           ],
           [
             "ارسال شد",
             "از آن خواسته نشد",
             "ارسال با kavenegar",
-            "arrived"
+            "arrived",
+            "sent",
+            "skip"
           ],
           [
             "قطع است",
             "ارسال شد",
             "ارسال با smsir",
-            "arrived"
+            "arrived",
+            "fail",
+            "sent"
           ],
           [
             "شماره اشتباه است",
             "از آن خواسته نشد",
             "متوقف شد: هیچ سرویسی نباید آن را بفرستد",
-            "none"
+            "none",
+            "fail",
+            "skip"
           ],
           [
             "پاسخی نمی‌آید",
             "از آن خواسته نشد",
             "متوقف شد: شاید ارسال شده باشد",
-            "maybe"
+            "maybe",
+            "unknown",
+            "skip"
           ]
         ],
         "phone": {
           "none": "پیامی نرسید",
           "maybe": "شاید رسیده باشد",
           "sender": "از خط شما"
-        }
+        },
+        "names": [
+          "کاوه‌نگار",
+          "sms.ir"
+        ]
       },
       "report": {
         "choose": "گزارش برای یک پکیج",
@@ -340,21 +374,27 @@
         "states": [
           [
             "paid",
-            "سفارش را تحویل دهید"
+            "سفارش را تحویل دهید",
+            "پرداخت شد"
           ],
           [
             "canceled",
-            "پیشنهاد تلاش دوباره بدهید"
+            "پیشنهاد تلاش دوباره بدهید",
+            "لغو شد"
           ],
           [
             "unknown",
-            "نه بگویید شد و نه بگویید نشد، و دوباره تأیید کنید"
+            "نه بگویید شد و نه بگویید نشد، و دوباره تأیید کنید",
+            "نامشخص"
           ],
           [
             "refunded",
-            "پول به مشتری برگشت"
+            "پول به مشتری برگشت",
+            "برگشت داده شد"
           ]
-        ]
+        ],
+        "gatewayName": "زرین‌پال",
+        "amountLabel": "مبلغ"
       }
     }
   },
