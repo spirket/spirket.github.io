@@ -220,7 +220,41 @@
         "gatewayName": "Zarinpal",
         "amountLabel": "Amount"
       },
-      "fold": "Show all {n}"
+      "fold": "Show all {n}",
+      "transfer": {
+        "title": "Each order gets an amount of its own",
+        "time": "9:59",
+        "left": "left",
+        "exact": "Card to card exactly this amount",
+        "unit": "rials",
+        "equals": "equals {t} tomans",
+        "order": "An order of 96,000 tomans, plus {n}",
+        "warn": "Don’t round the last digits. They tell which payment is yours.",
+        "to": "To this card",
+        "holder": "Sara Ahmadi, Bank Melli",
+        "card": "6037 9912 3456 7893",
+        "next": "Another order",
+        "states": [
+          [
+            "96",
+            "3,830",
+            "96,383",
+            "383"
+          ],
+          [
+            "96",
+            "1,270",
+            "96,127",
+            "127"
+          ],
+          [
+            "96",
+            "9,050",
+            "96,905",
+            "905"
+          ]
+        ]
+      }
     },
     "fa": {
       "brand": "اسپرکت",
@@ -439,7 +473,41 @@
         "gatewayName": "زرین‌پال",
         "amountLabel": "مبلغ"
       },
-      "fold": "نمایش هر {n} مورد"
+      "fold": "نمایش هر {n} مورد",
+      "transfer": {
+        "title": "هر سفارش مبلغ خودش را می‌گیرد",
+        "time": "۹:۵۹",
+        "left": "مانده",
+        "exact": "دقیقاً این مبلغ را کارت به کارت کنید",
+        "unit": "ریال",
+        "equals": "برابر با {t} تومان",
+        "order": "سفارش ۹۶,۰۰۰ تومانی، به‌اضافهٔ {n}",
+        "warn": "رقم‌های آخر را گرد نکنید؛ پرداخت شما را نشان می‌دهند.",
+        "to": "به این کارت",
+        "holder": "سارا احمدی، بانک ملی",
+        "card": "۶۰۳۷ ۹۹۱۲ ۳۴۵۶ ۷۸۹۳",
+        "next": "یک سفارش دیگر",
+        "states": [
+          [
+            "۹۶",
+            "۳,۸۳۰",
+            "۹۶,۳۸۳",
+            "۳۸۳"
+          ],
+          [
+            "۹۶",
+            "۱,۲۷۰",
+            "۹۶,۱۲۷",
+            "۱۲۷"
+          ],
+          [
+            "۹۶",
+            "۹,۰۵۰",
+            "۹۶,۹۰۵",
+            "۹۰۵"
+          ]
+        ]
+      }
     }
   },
   "author": {

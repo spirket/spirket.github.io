@@ -102,6 +102,28 @@ const pictures = {
           <p class="mt-7 text-center"><button type="button" class="${again}" data-receipt-next>${cycle}${escape(t.receipt.next)}</button></p>
         </div>`;
   },
+  transfer: (t) => {
+    const [head, tail, tomans, plus] = t.transfer.states[0];
+    return `
+        <div class="mx-auto w-full max-w-[340px]" data-transfer="${escape(JSON.stringify(t.transfer.states))}" data-equals="${escape(t.transfer.equals)}" data-order="${escape(t.transfer.order)}">
+          <p class="flex items-baseline justify-between gap-4"><span class="text-balance font-bold text-pine">${escape(t.transfer.title)}</span><span class="shrink-0 text-sm text-foam"><strong class="persian me-1.5 text-xl font-black text-pine">${escape(t.transfer.time)}</strong>${escape(t.transfer.left)}</span></p>
+          <div class="mt-3 h-1 overflow-hidden rounded-full bg-foam/20" aria-hidden="true"><i class="block h-full w-[96%] rounded-full bg-pine"></i></div>
+          <div class="slip mt-4">
+            <div class="receipt bg-paper px-6 pt-5 pb-9 text-night" aria-live="polite">
+              <p class="text-sm font-medium">${escape(t.transfer.exact)}</p>
+              <p class="persian mt-1 flex items-baseline gap-2.5 text-[40px] leading-tight font-black"><span dir="ltr"><span data-transfer-head>${escape(head)}</span><span class="text-[#b4530a] underline decoration-[3px] underline-offset-[7px]" data-transfer-tail>${escape(tail)}</span></span><span class="text-base font-bold">${escape(t.transfer.unit)}</span></p>
+              <p class="mt-1.5 text-sm text-night/65" data-transfer-equals>${escape(t.transfer.equals.replace('{t}', tomans))}</p>
+              <p class="mt-1 text-sm text-night/65" data-transfer-order>${escape(t.transfer.order.replace('{n}', plus))}</p>
+              <p class="mt-3 text-sm leading-relaxed font-bold text-[#b4530a]">${escape(t.transfer.warn)}</p>
+              <div class="mt-5 flex items-center justify-between gap-3 border-t border-dashed border-night/25 pt-5">
+                <p class="min-w-0"><span class="block text-sm text-night/65">${escape(t.transfer.holder)}</span><strong class="persian mt-0.5 block text-lg font-black whitespace-nowrap" dir="ltr">${escape(t.transfer.card)}</strong></p>
+                <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-night text-paper" aria-hidden="true"><svg class="h-4.5 w-4.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 7V3h10v10h-4M3 7h10v10H3z"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-7 text-center"><button type="button" class="${again}" data-transfer-next>${cycle}${escape(t.transfer.next)}</button></p>
+        </div>`;
+  },
   message: (t) => {
     const row = (id, name, part, value, kind) => `
             <li class="flex min-h-14 items-center gap-3 rounded-xl bg-night px-3 py-2 ring-1 ring-foam/15"><img class="h-9 w-9 shrink-0 rounded-lg bg-[#fff] object-contain p-1" src="/assets/images/supports/${id}.webp" width="36" height="36" alt=""><span class="min-w-0"><strong class="block text-[15px] leading-snug text-white">${escape(name)}</strong><code class="block font-mono text-xs text-foam/80 rtl:text-right" dir="ltr">${id}</code></span><span class="state ms-auto inline-flex items-center gap-2 text-end text-sm leading-snug font-bold" ${part} data-kind="${kind}">${escape(value)}</span></li>`;
@@ -402,7 +424,7 @@ const home = (lang, pkgs) => {
           <h2 class="text-lg font-bold text-pine">${escape(t.pick)}</h2>
           <a class="${link} text-[15px]" href="${prefix[lang]}/packages/">${escape(t.catalog.seeAll)} (${number(pkgs.length, lang)})</a>
         </div>
-        <div class="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4" role="group" aria-label="${escape(t.pick)}">${each(pkgs.filter((pkg) => pkg.featured), (pkg, i) => `
+        <div class="mt-3 grid grid-cols-2 gap-2 ${pkgs.filter((pkg) => pkg.featured).length > 4 ? 'max-lg:[&>:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-5' : 'lg:grid-cols-4'}" role="group" aria-label="${escape(t.pick)}">${each(pkgs.filter((pkg) => pkg.featured), (pkg, i) => `
           <button type="button" class="pick flex min-h-16 min-w-0 flex-col items-start justify-center gap-1 rounded-xl bg-deep px-4 py-3 text-start text-foam ring-1 ring-foam/15 transition-colors duration-150 hover:text-white hover:ring-foam/40 aria-pressed:bg-glow aria-pressed:text-lamp aria-pressed:ring-2 aria-pressed:ring-lamp sm:flex-row sm:items-center sm:justify-start sm:gap-3" aria-pressed="${i === 0}" data-show="${escape(pkg.name)}">${glyph(pkg)}<span class="min-w-0"><strong class="block text-[17px] leading-snug text-white max-sm:text-[15px]">${escape(pkg.short?.[lang] ?? pkg.name)}</strong><span class="block truncate font-mono text-[13px] opacity-80 max-sm:text-[11.5px]" lang="en" dir="ltr">${escape(pkg.name)}</span></span></button>`)}
         </div>
       </div>${each(pkgs.filter((pkg) => pkg.featured), (pkg) => panel(pkg, lang, false))}

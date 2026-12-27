@@ -109,6 +109,20 @@
       });
     });
 
+    root.querySelectorAll('[data-transfer]').forEach((picture) => {
+      const states = JSON.parse(picture.dataset.transfer);
+      const part = (name) => picture.querySelector(`[data-transfer-${name}]`);
+      let at = 0;
+      part('next').addEventListener('click', () => {
+        at = (at + 1) % states.length;
+        const [head, tail, tomans, plus] = states[at];
+        part('head').textContent = head;
+        part('tail').textContent = tail;
+        part('equals').textContent = picture.dataset.equals.replace('{t}', tomans);
+        part('order').textContent = picture.dataset.order.replace('{n}', plus);
+      });
+    });
+
     root.querySelectorAll('[data-slugs]').forEach((picture) => {
       const titles = JSON.parse(picture.dataset.slugs);
       const part = (name) => picture.querySelector(`[data-slug-${name}]`);

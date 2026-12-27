@@ -1233,6 +1233,8 @@
       "en": "Card to card",
       "fa": "کارت به کارت"
     },
-    "glyph": "cards"
+    "glyph": "cards",
+    "featured": true,
+    "picture": "transfer"
   }
 ]
