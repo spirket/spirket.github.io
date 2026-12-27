@@ -555,8 +555,8 @@
         "fa": "اسم سرویس را در ‎.env‎ بنویسید. کد همان می‌ماند."
       },
       "note": {
-        "en": "The names belong to their owners. The package works with their public APIs and isn’t made with them. It was tested against fake servers, not real accounts.",
-        "fa": "نام‌ها متعلق به صاحبانشان است. پکیج با API عمومی این سرویس‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است. تست‌ها با سرورهای ساختگی انجام شده‌اند، نه حساب واقعی."
+        "en": "The names and logos belong to their owners. The package works with their public APIs and isn’t made with them. It was tested against fake servers, not real accounts.",
+        "fa": "نام‌ها و نشان‌ها متعلق به صاحبانشان است. پکیج با API عمومی این سرویس‌ها کار می‌کند و با همکاری آن‌ها ساخته نشده است. تست‌ها با سرورهای ساختگی انجام شده‌اند، نه حساب واقعی."
       },
       "more": {
         "en": "What each provider needs",
@@ -567,82 +567,98 @@
         [
           "kavenegar",
           "Kavenegar",
-          "کاوه‌نگار"
+          "کاوه‌نگار",
+          "kavenegar.webp"
         ],
         [
           "smsir",
           "sms.ir",
-          "sms.ir"
+          "sms.ir",
+          "smsir.webp"
         ],
         [
           "melipayamak",
           "Melipayamak",
-          "ملی‌پیامک"
+          "ملی‌پیامک",
+          "melipayamak.webp"
         ],
         [
           "farapayamak",
           "Farapayamak",
-          "فراپیامک"
+          "فراپیامک",
+          "farapayamak.webp"
         ],
         [
           "farazsms",
           "FarazSMS",
-          "فراز اس‌ام‌اس"
+          "فراز اس‌ام‌اس",
+          "farazsms.webp"
         ],
         [
           "payamresan",
           "Payam Resan",
-          "پیام‌رسان"
+          "پیام‌رسان",
+          "payamresan.webp"
         ],
         [
           "niksms",
           "NikSMS",
-          "نیک اس‌ام‌اس"
+          "نیک اس‌ام‌اس",
+          "niksms.webp"
         ],
         [
           "ghasedak",
           "Ghasedak",
-          "قاصدک"
+          "قاصدک",
+          "ghasedak.webp"
         ],
         [
           "magfa",
           "Magfa",
-          "مگفا"
+          "مگفا",
+          "magfa.webp"
         ],
         [
           "ippanel",
           "IPPanel",
-          "آی‌پی‌پنل"
+          "آی‌پی‌پنل",
+          "ippanel.webp"
         ],
         [
           "asanak",
           "Asanak",
-          "آسانک"
+          "آسانک",
+          "asanak.webp"
         ],
         [
           "amoot",
           "Amoot",
-          "آموت"
+          "آموت",
+          "amoot.webp"
         ],
         [
           "msgway",
           "MsgWay",
-          "راه پیام"
+          "راه پیام",
+          "msgway.webp"
         ],
         [
           "najva",
           "Najva",
-          "نجوا"
+          "نجوا",
+          "najva.webp"
         ],
         [
           "mediana",
           "Mediana",
-          "مدیانا"
+          "مدیانا",
+          "mediana.webp"
         ],
         [
           "raygansms",
           "Raygan SMS",
-          "رایگان اس‌ام‌اس"
+          "رایگان اس‌ام‌اس",
+          "raygansms.webp"
         ]
       ]
     }

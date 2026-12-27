@@ -191,7 +191,7 @@ const supports = (pkg, lang) => {
       </div>
       <ul class="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">${each(items, ([id, en, fa, logo]) => `
         <li class="flex min-h-20 items-center gap-3 rounded-lg bg-deep px-4 py-3 ring-1 ring-foam/15">${logo ? `
-          <img class="h-9 w-9 shrink-0 rounded-md bg-white object-contain p-1" src="/assets/images/supports/${escape(logo)}" width="36" height="36" alt="" loading="lazy">` : ''}
+          <img class="h-11 w-11 shrink-0 rounded-lg bg-white object-contain p-1.5" src="/assets/images/supports/${escape(logo)}" width="44" height="44" alt="" loading="lazy">` : ''}
           <span class="min-w-0"><strong class="block text-lg leading-snug text-white">${escape(lang === 'fa' ? fa : en)}</strong><code class="block font-mono text-sm text-foam/80 rtl:text-right" dir="ltr">${escape(id)}</code></span>
         </li>`)}
       </ul>
