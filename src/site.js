@@ -54,6 +54,28 @@
     timer = setTimeout(step, 1800);
   };
 
+  // The first page shows one package at a time, chosen by its button or by the address.
+  document.querySelectorAll('[data-picker]').forEach((picker) => {
+    const buttons = [...picker.querySelectorAll('[data-show]')];
+    const panels = [...picker.querySelectorAll('[data-shown]')];
+    if (buttons.length < 2) return;
+    const show = (name, reach) => {
+      if (!panels.some((panel) => panel.id === name)) return false;
+      panels.forEach((panel) => (panel.hidden = panel.id !== name));
+      buttons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.show === name));
+      if (reach) buttons.find((button) => button.dataset.show === name).scrollIntoView({ block: 'nearest', inline: 'center' });
+      return true;
+    };
+    picker.querySelector('[data-pick]').hidden = false;
+    picker.addEventListener('click', ({ target }) => {
+      const button = target.closest('[data-show]');
+      if (button && show(button.dataset.show, true)) history.replaceState(null, '', `#${button.dataset.show}`);
+    });
+    const fromAddress = () => show(decodeURIComponent(location.hash.slice(1)), true);
+    addEventListener('hashchange', fromAddress);
+    fromAddress() || show(panels[0].id);
+  });
+
   // The list of packages in the footer closes at a click outside it, and at Escape.
   document.addEventListener('click', ({ target }) => document.querySelectorAll('details.report[open]').forEach((list) => list.contains(target) || (list.open = false)));
   document.addEventListener('keydown', ({ key }) => key === 'Escape' && document.querySelectorAll('details.report[open]').forEach((list) => ((list.open = false), list.querySelector('summary').focus())));

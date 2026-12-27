@@ -1,0 +1,198 @@
+{
+ "laravel-jalali": [
+  [
+   "install",
+   "Install",
+   "نصب"
+  ],
+  [
+   "models",
+   "Models",
+   "مدل‌ها"
+  ],
+  [
+   "validation",
+   "Validation",
+   "اعتبارسنجی"
+  ],
+  [
+   "queries",
+   "Queries",
+   "کوئری‌ها"
+  ],
+  [
+   "views",
+   "Views",
+   "نماها"
+  ],
+  [
+   "dates",
+   "Dates",
+   "تاریخ‌ها"
+  ],
+  [
+   "formatting",
+   "Formatting",
+   "قالب‌بندی"
+  ],
+  [
+   "holidays",
+   "Holidays",
+   "تعطیلات رسمی"
+  ],
+  [
+   "convert",
+   "Convert dates",
+   "تبدیل تاریخ"
+  ],
+  [
+   "calendar",
+   "The calendar",
+   "تقویم"
+  ],
+  [
+   "methods",
+   "Every method",
+   "همه‌ی متدها"
+  ],
+  [
+   "testing",
+   "Tests",
+   "تست"
+  ],
+  [
+   "reliability",
+   "Reliability",
+   "اطمینان‌پذیری"
+  ],
+  [
+   "migrate",
+   "Move from morilog/jalali or Verta",
+   "مهاجرت از morilog/jalali یا Verta"
+  ],
+  [
+   "ai",
+   "AI agents",
+   "هوش مصنوعی"
+  ],
+  [
+   "questions",
+   "Common questions",
+   "پرسش‌های رایج"
+  ]
+ ],
+ "laravel-sluggable-fa": [
+  [
+   "install",
+   "Install",
+   "نصب"
+  ],
+  [
+   "models",
+   "Models",
+   "مدل‌ها"
+  ],
+  [
+   "find",
+   "Find a model",
+   "پیدا کردن مدل"
+  ],
+  [
+   "text",
+   "Text without a model",
+   "متن بدون مدل"
+  ],
+  [
+   "settings",
+   "Settings",
+   "تنظیمات"
+  ],
+  [
+   "finglish",
+   "Finglish",
+   "فینگلیش"
+  ],
+  [
+   "limits",
+   "Good to know",
+   "خوب است بدانید"
+  ]
+ ],
+ "laravel-payamak": [
+  [
+   "install",
+   "Install",
+   "نصب"
+  ],
+  [
+   "send",
+   "Send a message",
+   "ارسال پیام"
+  ],
+  [
+   "providers",
+   "Providers",
+   "سرویس‌ها"
+  ],
+  [
+   "templates",
+   "Templates and login codes",
+   "پترن و کد ورود"
+  ],
+  [
+   "failover",
+   "Failover",
+   "جایگزین خودکار"
+  ],
+  [
+   "errors",
+   "Errors",
+   "خطاها"
+  ],
+  [
+   "notifications",
+   "Notifications and queues",
+   "نوتیفیکیشن و صف"
+  ],
+  [
+   "fake",
+   "The fake provider",
+   "سرویس fake"
+  ],
+  [
+   "tests",
+   "Tests",
+   "تست"
+  ],
+  [
+   "custom",
+   "Your own provider",
+   "سرویس دلخواه خودتان"
+  ],
+  [
+   "events",
+   "Events",
+   "رویدادها"
+  ],
+  [
+   "stored",
+   "Stored messages",
+   "ذخیره‌ی پیام‌ها"
+  ],
+  [
+   "settings",
+   "Settings",
+   "تنظیمات"
+  ],
+  [
+   "live",
+   "Before you go live",
+   "قبل از استفاده‌ی واقعی"
+  ],
+  [
+   "notes",
+   "Good to know",
+   "خوب است بدانید"
+  ]
+ ]
+}

@@ -61,7 +61,9 @@
         "reliability": "What you can count on",
         "more": "More packages",
         "breadcrumb": "Breadcrumb",
-        "release": "Latest release"
+        "release": "Latest release",
+        "guide": "In the guide",
+        "guideText": "Every page opens on its own. Start with the install, or go straight to what you need."
       },
       "footer": {
         "packages": "Packages",
@@ -127,6 +129,29 @@
       "report": {
         "choose": "Report it for a package",
         "all": "Or see all packages"
+      },
+      "pick": "Choose a package",
+      "guideShort": "Docs",
+      "ways": {
+        "title": "Every package, the same way",
+        "items": [
+          [
+            "Three languages",
+            "Each package has the same features in PHP, Go, and Rust, and the three are tested on the same cases."
+          ],
+          [
+            "Two guides",
+            "Every page of every guide is written in Persian and in English."
+          ],
+          [
+            "Made for Iran",
+            "The Persian calendar, Persian text, and Iranian services, as they are used here."
+          ],
+          [
+            "Free",
+            "The MIT License lets you use a package in any project, open or closed."
+          ]
+        ]
       }
     },
     "fa": {
@@ -187,7 +212,9 @@
         "reliability": "چیزهایی که می‌توانید رویشان حساب کنید",
         "more": "پکیج‌های دیگر",
         "breadcrumb": "مسیر صفحه",
-        "release": "آخرین نسخه"
+        "release": "آخرین نسخه",
+        "guide": "در راهنما",
+        "guideText": "هر صفحه جدا باز می‌شود. از نصب شروع کنید یا مستقیم سراغ همان چیزی بروید که لازم دارید."
       },
       "footer": {
         "packages": "پکیج‌ها",
@@ -253,6 +280,29 @@
       "report": {
         "choose": "گزارش برای یک پکیج",
         "all": "یا همه‌ی پکیج‌ها را ببینید"
+      },
+      "pick": "انتخاب پکیج",
+      "guideShort": "مستندات",
+      "ways": {
+        "title": "همهٔ پکیج‌ها، به یک روش",
+        "items": [
+          [
+            "سه زبان",
+            "هر پکیج همان امکانات را در PHP و Go و Rust دارد و هر سه با همان نمونه‌ها تست می‌شوند."
+          ],
+          [
+            "دو راهنما",
+            "هر صفحه از هر راهنما به فارسی و انگلیسی نوشته شده است."
+          ],
+          [
+            "برای ایران",
+            "تقویم شمسی، متن فارسی و سرویس‌های ایرانی، همان‌طور که این‌جا به کار می‌روند."
+          ],
+          [
+            "رایگان",
+            "مجوز MIT اجازه می‌دهد پکیج را در هر پروژه‌ای به کار ببرید، متن‌باز یا بسته."
+          ]
+        ]
       }
     }
   },
