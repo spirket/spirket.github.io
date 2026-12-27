@@ -51,7 +51,8 @@
 @utility shell { width: min(1320px, 100%); margin-inline: auto; padding-inline: clamp(20px, 4.5vw, 64px); }
 
 /* The hull is one picture for both languages; Persian reads from the other side, so it is mirrored. */
-.hull { background: linear-gradient(to bottom, var(--color-night), transparent 22%, transparent 80%, var(--color-night)); }
+/* The picture itself fades out, because it rocks: a cover that stays still would leave its edge bare. */
+.hull { mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.08) 8%, rgb(0 0 0 / 0.5) 22%, #000 36%, #000 80%, transparent); }
 [dir="rtl"] .mirror { transform: scaleX(-1); }
 
 /* The ship is lit from inside. It rocks slowly, the light of its lamps wavers, and sparks rise from the work.
@@ -64,10 +65,20 @@
   .sparks i { animation: spark var(--time, 6s) linear var(--wait, 0s) infinite; }
 }
 /* Inside the hull: the view walks slowly down the keel, a lamp swings from side to side, and dust drifts in its light. */
+/* It comes out of the dark like a pool of light: round at the top, slow at the bottom, with no straight edge. The steps follow a curve, since an even fade shows where it starts and ends. */
+.hold {
+  --wide: 78%;
+  --tall: 60%;
+  mask-image:
+    radial-gradient(ellipse var(--wide) var(--tall) at 50% 78%, #000 30%, rgb(0 0 0 / 0.9) 42%, rgb(0 0 0 / 0.68) 54%, rgb(0 0 0 / 0.4) 66%, rgb(0 0 0 / 0.18) 78%, rgb(0 0 0 / 0.05) 89%, transparent),
+    linear-gradient(to top, transparent 2%, rgb(0 0 0 / 0.04) 6%, rgb(0 0 0 / 0.16) 11%, rgb(0 0 0 / 0.5) 20%, rgb(0 0 0 / 0.84) 29%, #000 38%);
+  mask-composite: intersect;
+}
+@media (max-width: 767px) { .hold { --wide: 120%; --tall: 41%; } }
 .swing { background: radial-gradient(ellipse 50% 46% at 50% 62%, rgb(255 190 120), rgb(255 150 60 / 0.45) 50%, transparent 74%); mix-blend-mode: color-dodge; opacity: 0.3; }
 .dust i { position: absolute; inline-size: 4px; block-size: 4px; border-radius: 50%; background: #ffe2b8; box-shadow: 0 0 6px 1px rgb(255 190 120 / 0.7); opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .inside { transform-origin: 50% 56%; animation: walk 16s ease-in-out infinite alternate; will-change: transform; }
+  .inside { transform-origin: 50% 56%; animation: walk 11s ease-in-out infinite alternate; will-change: transform; }
   .swing { animation: swing 7s ease-in-out infinite alternate, lamp 4.5s ease-in-out infinite; will-change: transform, opacity; }
   .dust i { animation: dust var(--time, 10s) ease-in-out var(--wait, 0s) infinite; }
 }

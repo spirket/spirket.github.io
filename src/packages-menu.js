@@ -21,20 +21,20 @@
     .panel[hidden] { display: none; }
     @keyframes open { from { opacity: 0; transform: translateY(-.35rem); } }
     ul { flex: 1; min-block-size: 0; margin: 0; padding: .5rem; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
-    li a { display: grid; gap: .2rem; padding: .7rem .85rem; border-radius: .5rem; color: inherit; text-decoration: none; }
+    li a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: .85rem; padding: .6rem .7rem; border-radius: .5rem; color: inherit; text-decoration: none; transition: background-color .12s; }
     li a:hover, li a:focus-visible { background: var(--sp-hover, #2c3037); }
     li a:focus-visible { outline-offset: -2px; }
-    .name { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-weight: 650; direction: ltr; justify-content: flex-start; }
-    :host([dir="rtl"]) .name { justify-content: flex-end; }
-    .name b { font: 600 .9375rem/1.4 "JetBrains Mono", ui-monospace, monospace; }
-    .name i { padding: .05rem .4rem; border: 1px solid var(--sp-line, #2c3037); border-radius: .3rem; color: var(--sp-quiet, #a4a9b2); font: 600 .6875rem/1.5 system-ui, sans-serif; font-style: normal; }
-    [aria-current] .name b { color: var(--sp-accent, #ff9d45); }
-    .about { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--sp-quiet, #a4a9b2); font-size: .875rem; line-height: 1.55; }
+    li svg { inline-size: 1.5rem; block-size: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--sp-quiet, #a4a9b2); transition: color .12s; }
+    li a:hover svg, li a:focus-visible svg, [aria-current] svg, [aria-current] .title { color: var(--sp-accent, #ff9d45); }
+    .name { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: .75rem; }
+    .title { font-weight: 650; }
+    .name code { color: var(--sp-quiet, #a4a9b2); font: 500 .78125rem/1.6 "JetBrains Mono", ui-monospace, monospace; }
+    .about { display: block; overflow: hidden; color: var(--sp-quiet, #a4a9b2); font-size: .84375rem; line-height: 1.6; text-overflow: ellipsis; white-space: nowrap; }
     .all { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-block-size: 3.25rem; padding-inline: 1.35rem; border-block-start: 1px solid var(--sp-line, #2c3037); color: inherit; font-weight: 650; text-decoration: none; }
     .all:hover, .all:focus-visible { background: var(--sp-accent, #ff9d45); color: var(--sp-on-accent, #0a0b0d); }
     .all:focus-visible { outline-offset: -3px; outline-color: var(--sp-on-accent, #0a0b0d); }
     .all span { font-weight: 400; opacity: .8; }
-    @media (prefers-reduced-motion: reduce) { .panel { animation: none; } button, button svg { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .panel { animation: none; } button, svg, li a { transition: none; } }
   `;
 
   const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -54,8 +54,9 @@
         <div class="panel" id="panel" part="panel" hidden>
           <ul>${t.items.map((item) => `
             <li><a href="${escape(item.href)}"${item.name === current ? ' aria-current="page"' : ''}>
-              <span class="name"><b>${escape(item.name)}</b>${item.languages.map((name) => `<i>${escape(name)}</i>`).join('')}</span>
-              <span class="about">${escape(item.summary)}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">${item.glyph}</svg>
+              <span><span class="name"><span class="title">${escape(item.title ?? item.name)}</span>${item.title ? `<code lang="en" dir="ltr">${escape(item.name)}</code>` : ''}</span>
+              <span class="about">${escape(item.summary)}</span></span>
             </a></li>`).join('')}
           </ul>
           <a class="all" href="${escape(t.all)}">${escape(t.seeAll)}<span>${escape(t.count)}</span></a>
