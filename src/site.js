@@ -54,6 +54,10 @@
     timer = setTimeout(step, 1800);
   };
 
+  // The list of packages in the footer closes at a click outside it, and at Escape.
+  document.addEventListener('click', ({ target }) => document.querySelectorAll('details.report[open]').forEach((list) => list.contains(target) || (list.open = false)));
+  document.addEventListener('keydown', ({ key }) => key === 'Escape' && document.querySelectorAll('details.report[open]').forEach((list) => ((list.open = false), list.querySelector('summary').focus())));
+
   // Sets up everything inside root: the calendars, the language tabs and the catalog.
   const start = (root = document) => {
     root.querySelectorAll('[data-failover]').forEach((picture) => {
@@ -63,6 +67,10 @@
       part('next').addEventListener('click', () => {
         at = (at + 1) % states.length;
         ['first', 'second', 'result'].forEach((name, index) => (part(name).textContent = states[at][index]));
+        // The phone shows the message only when a provider sent it.
+        const kind = states[at][3];
+        part('phone').dataset.state = kind;
+        part('note').textContent = part('phone').dataset[kind] ?? '';
       });
     });
 

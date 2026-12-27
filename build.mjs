@@ -72,12 +72,20 @@ const pictures = {
     return `
         <div class="mx-auto w-full max-w-[380px]" data-failover="${escape(JSON.stringify(t.message.states))}">
           <p class="font-bold text-pine">${escape(t.message.title)}</p>
-          <div class="mt-3 rounded-2xl rounded-ee-sm bg-paper px-5 py-4 text-night">
-            <p class="font-[Vazirmatn] text-xl font-bold" lang="fa" dir="rtl">کد ورود شما: 4821</p>
-            <p class="mt-1 font-mono text-sm text-night/65" dir="ltr">09121234567</p>
+          <div class="phone mx-auto mt-4 w-[270px] rounded-t-[2.6rem] border-[7px] border-b-0 border-[#14323a] bg-paper px-4 pt-3 text-night" data-failover-phone data-state="arrived" data-none="${escape(t.message.phone.none)}" data-maybe="${escape(t.message.phone.maybe)}">
+            <div class="flex items-center justify-between px-2 text-xs font-bold" dir="ltr" aria-hidden="true"><span>9:41</span><i class="h-5 w-20 rounded-full bg-night"></i><span>5G</span></div>
+            <div class="mt-4 border-b border-night/10 pb-3 text-center">
+              <svg class="mx-auto h-10 w-10 rounded-full bg-night/10 p-2.5 text-night/60" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-7 7a7 7 0 0 1 14 0H3Z"/></svg>
+              <p class="mt-1 font-mono text-sm" dir="ltr">2000500666</p>
+              <p class="text-xs text-night/60">${escape(t.message.phone.sender)}</p>
+            </div>
+            <div class="relative h-[124px] pt-4" dir="rtl">
+              <p class="bubble w-fit max-w-[90%] rounded-2xl rounded-ss-sm bg-night/10 px-4 py-2.5 font-[Vazirmatn] text-lg font-bold" lang="fa">کد ورود شما: 4821</p>
+              <p class="note absolute inset-x-0 top-12 text-center text-sm text-night/65" data-failover-note></p>
+            </div>
           </div>
           <div aria-live="polite">
-            <ol class="mt-6 grid gap-3">${row('kavenegar', 'data-failover-first', first)}${row('smsir', 'data-failover-second', second)}
+            <ol class="grid gap-3">${row('kavenegar', 'data-failover-first', first)}${row('smsir', 'data-failover-second', second)}
             </ol>
             <p class="mt-5 min-h-[3.5rem] text-center font-bold text-pine" data-failover-result>${escape(result)}</p>
           </div>
@@ -257,9 +265,12 @@ const footer = (lang, pkgs, own) => {
       <h2 class="poster text-[clamp(48px,7.4vw,112px)] text-pine">${escape(t.helpTitle)}</h2>
       <div>
         <p class="max-w-[32em] text-xl leading-relaxed">${escape(t.helpText)}</p>
-        <ul class="mt-7 flex flex-wrap gap-4">${each(own ? [own] : list.filter((pkg) => pkg.featured).slice(0, 2), (pkg) => `
-          <li><a class="${primary}" href="${escape(pkg.repo)}/issues"><span>${escape(t.issues)} <bdi>${escape(pkg.name)}</bdi></span></a></li>`)}
-        </ul>
+        ${own ? `<p class="mt-7"><a class="${primary}" href="${escape(own.repo)}/issues"><span>${escape(t.issues)} <bdi>${escape(own.name)}</bdi></span></a></p>` : `<details class="report relative mt-7 w-fit max-w-full">
+          <summary class="${primary} cursor-pointer list-none gap-3 [&::-webkit-details-marker]:hidden"><span>${escape(t.report.choose)}</span><svg class="h-4 w-4 transition-transform duration-150" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+          <ul class="absolute inset-s-0 top-full z-20 mt-2 max-h-72 w-max min-w-full max-w-[min(22rem,calc(100vw-2.5rem))] overflow-y-auto rounded-md bg-night p-2 ring-1 ring-foam/30">${each(list, (pkg) => `
+            <li><a class="flex min-h-11 items-center rounded px-3 text-foam transition-colors duration-150 hover:bg-sea hover:text-white" href="${escape(pkg.repo)}/issues" lang="en" dir="ltr">${escape(pkg.name)}</a></li>`)}
+          </ul>
+        </details>`}
       </div>
     </div>
     <div class="shell grid gap-x-16 gap-y-10 border-t border-white/15 py-14 md:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,3fr)]">

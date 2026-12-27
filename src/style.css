@@ -122,3 +122,13 @@
 .typing input::placeholder { color: transparent; }
 @keyframes caret { 50% { opacity: 0; } }
 .typing [data-slug-persian], .typing [data-slug-finglish] { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* The phone of the text-message picture: its message is there only when a provider sent it */
+.phone { box-shadow: 0 0 0 1px rgb(169 198 200 / 0.35), 0 30px 40px rgb(0 0 0 / 0.45); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+.phone .bubble { transition: opacity 0.25s, translate 0.25s; }
+.phone[data-state="none"] .bubble { opacity: 0; translate: 0 10px; }
+.phone[data-state="maybe"] .bubble { opacity: 0.3; }
+.phone[data-state="arrived"] .note { display: none; }
+.phone[data-state="maybe"] .note { top: 4.75rem; }
+@media (prefers-reduced-motion: reduce) { .phone .bubble { transition: none; } }
+details.report[open] summary svg { rotate: 180deg; }

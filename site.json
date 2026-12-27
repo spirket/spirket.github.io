@@ -90,29 +90,43 @@
           [
             "No credit",
             "Sent",
-            "Sent by smsir"
+            "Sent by smsir",
+            "arrived"
           ],
           [
             "Sent",
             "Not asked",
-            "Sent by kavenegar"
+            "Sent by kavenegar",
+            "arrived"
           ],
           [
             "It is down",
             "Sent",
-            "Sent by smsir"
+            "Sent by smsir",
+            "arrived"
           ],
           [
             "Wrong number",
             "Not asked",
-            "Stopped: no provider should send it"
+            "Stopped: no provider should send it",
+            "none"
           ],
           [
             "No answer",
             "Not asked",
-            "Stopped: it may have been sent"
+            "Stopped: it may have been sent",
+            "maybe"
           ]
-        ]
+        ],
+        "phone": {
+          "none": "No message arrived",
+          "maybe": "It may have arrived",
+          "sender": "From your line"
+        }
+      },
+      "report": {
+        "choose": "Report it for a package",
+        "all": "Or see all packages"
       }
     },
     "fa": {
@@ -202,29 +216,43 @@
           [
             "اعتبار ندارد",
             "ارسال شد",
-            "ارسال با smsir"
+            "ارسال با smsir",
+            "arrived"
           ],
           [
             "ارسال شد",
             "از آن خواسته نشد",
-            "ارسال با kavenegar"
+            "ارسال با kavenegar",
+            "arrived"
           ],
           [
             "قطع است",
             "ارسال شد",
-            "ارسال با smsir"
+            "ارسال با smsir",
+            "arrived"
           ],
           [
             "شماره اشتباه است",
             "از آن خواسته نشد",
-            "متوقف شد: هیچ سرویسی نباید آن را بفرستد"
+            "متوقف شد: هیچ سرویسی نباید آن را بفرستد",
+            "none"
           ],
           [
             "پاسخی نمی‌آید",
             "از آن خواسته نشد",
-            "متوقف شد: شاید ارسال شده باشد"
+            "متوقف شد: شاید ارسال شده باشد",
+            "maybe"
           ]
-        ]
+        ],
+        "phone": {
+          "none": "پیامی نرسید",
+          "maybe": "شاید رسیده باشد",
+          "sender": "از خط شما"
+        }
+      },
+      "report": {
+        "choose": "گزارش برای یک پکیج",
+        "all": "یا همه‌ی پکیج‌ها را ببینید"
       }
     }
   },
