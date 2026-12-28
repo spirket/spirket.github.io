@@ -1,4 +1,5 @@
 // Writes the site into dist/ from site.json and packages.json. Run it with: npm run build
+import { nav, toastDemo, ecosystems, discover, hubRoutes } from './src/hub.mjs';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -25,6 +26,7 @@ const count = (n, t, lang) => (n === 1 ? t.catalog.one : t.catalog.many).replace
 // The pages of each package's documentation, in the groups of its own menu.
 const guides = JSON.parse(read('guides.json'));
 const glyphs = {
+  toast: '<path d="M3 10 21 3l-7 18-4-7-7-4zm7 4L21 3"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   slug: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',
   message: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
@@ -62,6 +64,7 @@ const cycle = '<svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" str
 
 // Pictures that a package can ask for by name with "picture" in packages.json.
 const pictures = {
+  toast: t => toastDemo(t === site.text.fa ? 'fa' : 'en'),
   calendar: (t) => `
         <div>
           <div class="calendar mx-auto w-full max-w-[340px]" data-calendar dir="rtl">
@@ -320,8 +323,7 @@ const header = (lang, path, own) => {
   const other = lang === 'en' ? 'fa' : 'en';
   const links = [
     [`${prefix[lang]}/packages/`, t.nav.packages],
-    [`${prefix[lang]}/#name`, t.nav.name],
-    [`${prefix[lang]}/#contribute`, t.nav.contribute],
+    ...nav(lang, ['docs','playground','blog','about']),
   ];
   return `
   <a class="sr-only z-50 rounded-md bg-lamp px-5 py-3 font-bold text-night focus:not-sr-only focus:fixed! focus:top-4 focus:start-4" href="#main">${escape(t.skip)}</a>
@@ -329,11 +331,11 @@ const header = (lang, path, own) => {
     <div class="shell flex min-h-16 items-center justify-between gap-3 sm:min-h-18 sm:gap-6">
       ${brand(t, lang)}
       <nav class="flex items-center gap-x-2 sm:gap-x-8" aria-label="${escape(t.nav.main)}">
-        <spirket-packages class="font-medium max-md:hidden" lang="${lang}"${own ? ` current="${escape(own.name)}"` : ''}><a class="${plain}" href="${links[0][0]}">${escape(links[0][1])}</a></spirket-packages>${each(links.slice(1), ([href, label]) => `
-        <a class="${plain} max-md:hidden" href="${href}">${escape(label)}</a>`)}
-        <a class="${plain} max-md:hidden" href="${escape(site.github)}" lang="en">GitHub</a>
+        <spirket-packages class="font-medium max-lg:hidden" lang="${lang}"${own ? ` current="${escape(own.name)}"` : ''}><a class="${plain}" href="${links[0][0]}">${escape(links[0][1])}</a></spirket-packages>${each(links.slice(1), ([href, label]) => `
+        <a class="${plain} max-lg:hidden" href="${href}">${escape(label)}</a>`)}
+        <a class="${plain} max-lg:hidden" href="${escape(site.github)}" lang="en">GitHub</a>
         <a class="language ${plain} gap-2 px-1 sm:gap-2.5" href="${prefix[other]}${path}" lang="${other}" hreflang="${other}">${languageLink(other, 'max-[359px]:sr-only')}</a>
-        <details class="relative md:hidden">
+        <details class="relative lg:hidden">
           <summary class="flex min-h-11 cursor-pointer list-none items-center rounded-md px-3 font-semibold ring-1 sm:px-4 ring-foam/30 [&::-webkit-details-marker]:hidden">${escape(t.nav.menu)}</summary>
           <div class="absolute end-0 top-full mt-3 grid min-w-56 rounded-xl bg-deep p-3 shadow-2xl ring-1 ring-foam/20">${each(links, ([href, label]) => `
             <a class="${plain} min-h-12 rounded-md px-4 hover:bg-sea" href="${href}">${escape(label)}</a>`)}
@@ -374,7 +376,7 @@ const footer = (lang, pkgs, own) => {
       </div>
       <nav aria-label="${escape(t.footer.packages)}">
         <h2 class="${heading}">${escape(t.footer.packages)}</h2>
-        <ul class="mt-2">${each(list.slice(0, 5), (pkg) => `
+        <ul class="mt-2">${each(list.slice(0, 8), (pkg) => `
           <li><a class="${item}" href="${packagePath(pkg, lang)}" lang="en" dir="ltr">${escape(pkg.name)}</a></li>`)}
           <li><a class="${item}" href="${prefix[lang]}/packages/">${escape(t.catalog.seeAll)}</a></li>
         </ul>
@@ -383,7 +385,7 @@ const footer = (lang, pkgs, own) => {
         <h2 class="${heading}">${escape(t.footer.project)}</h2>
         <ul class="mt-2">
           <li><a class="${item}" href="${escape(site.github)}" lang="en">GitHub</a></li>
-          <li><a class="${item}" href="${prefix[lang]}/#name">${escape(t.nav.name)}</a></li>
+          ${each(nav(lang,['docs','releases','blog','about','contributing']),([url,label])=>`<li><a class="${item}" href="${url}">${label}</a></li>`)}
           <li><a class="${item} gap-2.5" href="${prefix[other]}/" lang="${other}" hreflang="${other}">${languageLink(other)}</a></li>
         </ul>
       </nav>
@@ -407,7 +409,8 @@ const home = (lang, pkgs) => {
     <div class="shell relative z-10 pt-[clamp(48px,7vw,96px)]">
       <h1 class="poster max-w-[9.3em] text-[clamp(56px,6.4vw,98px)] text-wrap text-pine max-sm:text-[9.4vw] rtl:max-w-none rtl:text-[clamp(54px,6.2vw,94px)] max-sm:rtl:text-[9.6vw]">${escape(t.title)}</h1>
       <p class="mt-7 max-w-[24em] text-balance text-xl leading-relaxed text-white">${escape(t.intro)}</p>
-      <p class="mt-8 flex flex-wrap items-center gap-3"><a class="${primary} whitespace-nowrap max-sm:flex-1 max-sm:px-3 max-sm:text-base" href="#packages">${escape(t.see)}</a><a class="${ghost} bg-night/85 whitespace-nowrap backdrop-blur-sm max-sm:flex-1 max-sm:px-3" href="${escape(site.github)}">${escape(t.source)}</a></p>
+      <form action="${prefix[lang]}/packages/" role="search" class="hub-search"><input type="search" name="q" aria-label="${escape(t.catalog.search)}" placeholder="${escape(t.catalog.placeholder)}"><button>${escape(t.catalog.search)}</button></form>
+      <p class="mt-5 flex flex-wrap items-center gap-3"><a class="${primary} whitespace-nowrap max-sm:flex-1 max-sm:px-3 max-sm:text-base" href="#packages">${escape(t.see)}</a><a class="${ghost} bg-night/85 whitespace-nowrap backdrop-blur-sm max-sm:flex-1 max-sm:px-3" href="${escape(site.github)}">${escape(t.source)}</a></p>
     </div>
     <div class="hull relative -z-10 -mt-[max(96px,22vw)] max-md:mt-2 max-md:-ms-[62%] max-md:w-[165%]">
       <div class="mirror">
@@ -420,13 +423,14 @@ const home = (lang, pkgs) => {
     </div>
   </div>
   <main id="main">
+    <section class="shell hub"><h2>${lang==='fa'?'اکوسیستم‌ها':'Ecosystems'}</h2>${ecosystems(lang,pkgs)}</section>
     <div class="scroll-mt-18" id="packages" data-picker>
       <div class="shell pt-6 pb-6" hidden data-pick>
         <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
           <h2 class="text-lg font-bold text-pine">${escape(t.pick)}</h2>
           <a class="${link} text-[15px]" href="${prefix[lang]}/packages/">${escape(t.catalog.seeAll)} (${number(pkgs.length, lang)})</a>
         </div>
-        <div class="mt-3 grid grid-cols-2 gap-2 ${pkgs.filter((pkg) => pkg.featured).length > 4 ? 'max-lg:[&>:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-5' : 'lg:grid-cols-4'}" role="group" aria-label="${escape(t.pick)}">${each(pkgs.filter((pkg) => pkg.featured), (pkg, i) => `
+        <div class="mt-3 grid grid-cols-2 gap-2 ${pkgs.filter((pkg) => pkg.featured).length > 4 ? 'max-lg:[&>:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3 xl:grid-cols-6' : 'lg:grid-cols-4'}" role="group" aria-label="${escape(t.pick)}">${each(pkgs.filter((pkg) => pkg.featured), (pkg, i) => `
           <button type="button" class="pick flex min-h-16 min-w-0 flex-col items-start justify-center gap-1 rounded-xl bg-deep px-4 py-3 text-start text-foam ring-1 ring-foam/15 transition-colors duration-150 hover:text-white hover:ring-foam/40 aria-pressed:bg-glow aria-pressed:text-lamp aria-pressed:ring-2 aria-pressed:ring-lamp sm:flex-row sm:items-center sm:justify-start sm:gap-3" aria-pressed="${i === 0}" data-show="${escape(pkg.name)}">${glyph(pkg)}<span class="min-w-0"><strong class="block text-[17px] leading-snug text-white max-sm:text-[15px]">${escape(pkg.short?.[lang] ?? pkg.name)}</strong><span class="block truncate font-mono text-[13px] opacity-80 max-sm:text-[11.5px]" lang="en" dir="ltr">${escape(pkg.name)}</span></span></button>`)}
         </div>
       </div>${each(pkgs.filter((pkg) => pkg.featured), (pkg) => panel(pkg, lang, false))}
@@ -482,6 +486,7 @@ const home = (lang, pkgs) => {
       </div>${cards(ordered(pkgs).slice(0, 6), lang)}
     </section>` : ''}
     </div>
+    ${discover(lang,pkgs)}
     <section class="dark relative isolate grid min-h-[max(800px,62vw)] scroll-mt-18 overflow-hidden bg-night max-md:min-h-[640px]" id="name">
       <div class="hold absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <img class="inside h-full w-full object-cover object-[50%_100%] max-md:absolute max-md:bottom-0 max-md:left-[-45%] max-md:h-auto max-md:w-[190%] max-md:max-w-none" src="/assets/images/frames.webp" width="2000" height="1250" alt="" loading="lazy">
@@ -503,7 +508,7 @@ const all = (lang, pkgs) => {
     <div class="shell pt-[clamp(48px,7vw,96px)] pb-12">
       <h1 class="poster text-[clamp(60px,10.4vw,158px)] text-pine">${escape(t.catalog.title)}</h1>
       <p class="mt-6 max-w-[30em] text-xl leading-relaxed text-white">${escape(t.catalog.intro)}</p>
-    </div>${catalog(pkgs, lang)}
+    ${ecosystems(lang,pkgs)}</div>${catalog(pkgs, lang)}
   </main>`;
 };
 
@@ -580,13 +585,14 @@ export const routes = (pkgs = packages) => [
       { '@type': 'ItemList', numberOfItems: pkgs.length, itemListElement: ordered(pkgs).map((pkg, i) => ({ '@type': 'ListItem', position: i + 1, name: pkg.name, url: origin + packagePath(pkg, lang) })) },
     ],
   },
+  ...hubRoutes(pkgs,{cards,escape,site}),
   ...pkgs.map((pkg) => ({
     path: `/packages/${pkg.name}/`,
     pkg,
     body: (lang) => one(pkg, lang, pkgs),
     seo: (t, lang) => pkg.seo?.[lang] ?? { title: `${pkg.name} | ${t.brand}`, description: pkg.summary[lang] },
     data: (lang, t, url) => [
-      { '@type': 'SoftwareSourceCode', url, name: pkg.name, description: pkg.summary[lang], inLanguage: lang, codeRepository: pkg.repo, programmingLanguage: Object.keys(pkg.install), ...(pkg.license && { license: `https://spdx.org/licenses/${pkg.license}.html` }), author: { '@id': `${origin}/#author` }, isPartOf: { '@id': `${origin}/#site` } },
+      { '@type': 'SoftwareSourceCode', url, name: pkg.name, description: pkg.summary[lang], inLanguage: lang, codeRepository: pkg.repo, programmingLanguage: pkg.ecosystem==='javascript'?['TypeScript','JavaScript']:Object.keys(pkg.install), ...(pkg.license && { license: `https://spdx.org/licenses/${pkg.license}.html` }), author: { '@id': `${origin}/#author` }, isPartOf: { '@id': `${origin}/#site` } },
       { '@type': 'BreadcrumbList', itemListElement: [[t.brand, `${prefix[lang]}/`], [t.catalog.title, `${prefix[lang]}/packages/`], [pkg.name, packagePath(pkg, lang)]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: origin + item })) },
     ],
   })),
@@ -653,7 +659,7 @@ const release = async (pkg) => {
     const answer = await fetch(`https://api.github.com/repos/${path}/releases/latest`, { headers, signal: AbortSignal.timeout(8000) });
     if (!answer.ok) return;
     const { tag_name: tag, published_at: at, html_url: url } = await answer.json();
-    if (tag && url) pkg.release = { tag, url, at: at?.slice(0, 10) };
+    if (tag && url) pkg.release = { tag: escape(tag), url: escape(url), at: at?.slice(0, 10) };
   } catch {}
 };
 

@@ -182,3 +182,25 @@ details.report[open] summary svg { rotate: 180deg; }
   .folded > :nth-child(n + 9) { display: none; }
   .unfold { display: flex; inline-size: 100%; min-block-size: 3rem; margin-block-start: 0.75rem; align-items: center; justify-content: center; border-radius: 0.75rem; background: var(--color-deep); color: #fff; font-weight: 600; box-shadow: inset 0 0 0 1px rgb(164 169 178 / 0.25); }
 }
+
+.hub { padding-block: clamp(36px,6vw,88px); }
+.hub h1 { font-size:clamp(44px,6.6vw,100px);color:var(--color-pine);max-width:18em;overflow-wrap:anywhere }
+.hub h2 { font:800 clamp(32px,4vw,60px)/1.15 var(--font-display); color:var(--color-pine);margin-block:1.2em .5em }
+.hub h2:first-child {margin-top:0}
+.hub p {max-width:66ch;line-height:1.9;margin-block:1.3em;color:#d7dae0}
+.hub .hub-intro{font-size:clamp(18px,2vw,24px);text-wrap:balance;margin-bottom:2em}
+.hub pre{background:#17191e;border-radius:16px;padding:24px;overflow:auto;max-width:70ch;color:#ffe1bf}
+.hub a:not(.hub-tile),.hub-demo a{color:var(--color-lamp);text-underline-offset:5px;text-decoration:underline}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-block:24px}
+.hub-tile{padding:26px;background:linear-gradient(120deg,#1d2025,#131519);border:1px solid #ffffff20;border-radius:18px;display:grid;align-content:start;gap:12px}
+.hub-tile:hover{border-color:var(--color-lamp)}
+.hub-tile strong{font-size:22px;color:var(--color-pine);overflow-wrap:anywhere}
+.hub-tile strong::after{content:'↗';float:inline-end;color:var(--color-lamp)}
+.hub-tile span{color:#c6cbd3;line-height:1.7}
+.hub-search,.hub-demo{display:flex;align-items:center;gap:12px;padding:8px;background:#15171bf5;border-radius:14px;border:1px solid #ffffff30;max-width:510px;margin-top:24px}
+.hub-search input{min-width:0;flex:1;padding-inline:12px}
+.hub-search button,.hub-action{background:var(--color-lamp);color:#111;padding:12px 16px;border-radius:9px;font-weight:700;cursor:pointer}
+.hub-demo{flex-wrap:wrap;padding:22px;gap:18px}
+.hub-message{flex-basis:100%;padding:20px;border-radius:12px;color:#192239;background:#fff9ef;font-weight:600;box-shadow:0 12px 20px #0003}
+.hub-message::before{content:'✓';margin-inline-end:10px;color:#08765c}
+@media(max-width:480px){.hub-search{font-size:14px}.hub-search button{padding-inline:10px}}

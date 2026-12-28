@@ -1,6 +1,7 @@
 [
   {
     "name": "laravel-jalali",
+    "ecosystem": "laravel",
     "featured": true,
     "picture": "calendar",
     "repo": "https://github.com/spirket/laravel-jalali",
@@ -216,6 +217,7 @@
   },
   {
     "name": "laravel-sluggable-fa",
+    "ecosystem": "laravel",
     "featured": true,
     "picture": "slug",
     "repo": "https://github.com/spirket/laravel-sluggable-fa",
@@ -420,6 +422,7 @@
   },
   {
     "name": "laravel-payamak",
+    "ecosystem": "laravel",
     "featured": true,
     "picture": "message",
     "repo": "https://github.com/spirket/laravel-payamak",
@@ -740,6 +743,7 @@
   },
   {
     "name": "laravel-pardakht",
+    "ecosystem": "laravel",
     "featured": true,
     "picture": "receipt",
     "repo": "https://github.com/spirket/laravel-pardakht",
@@ -1176,6 +1180,7 @@
   },
   {
     "name": "laravel-card-to-card",
+    "ecosystem": "laravel",
     "repo": "https://github.com/spirket/laravel-card-to-card",
     "docs": {
       "en": "https://spirket.github.io/laravel-card-to-card/",
@@ -1426,5 +1431,104 @@
     "featured": true,
     "picture": "transfer",
     "app": "app/"
+  },
+  {
+    "name": "toast-fly",
+    "ecosystem": "javascript",
+    "short": {
+      "en": "Toast Fly",
+      "fa": "توست فلای"
+    },
+    "featured": true,
+    "picture": "toast",
+    "license": "MIT",
+    "repo": "https://github.com/m-negahi/toast-fly",
+    "docs": {
+      "en": "https://spirket.github.io/toast-fly/",
+      "fa": "https://spirket.github.io/toast-fly/"
+    },
+    "guide": "installation/",
+    "sitemap": "https://spirket.github.io/toast-fly/sitemap.xml",
+    "summary": {
+      "en": "Show RTL and LTR notifications in React and Vue. Follow a promise, ask for confirmation, or update an existing message.",
+      "fa": "نمایش اعلان راست‌به‌چپ و چپ‌به‌راست در React و Vue، پیگیری نتیجهٔ عملیات، دریافت تأیید و ویرایش پیام."
+    },
+    "heading": {
+      "en": "Toast notifications for React and Vue",
+      "fa": "اعلان‌های React و Vue"
+    },
+    "keywords": {
+      "en": "javascript typescript react vue toast notifications rtl ltr promise npm",
+      "fa": "جاوااسکریپت اعلان پیام ری‌اکت ویو تایپ‌اسکریپت"
+    },
+    "requires": {
+      "en": "React 18–19 or Vue 3.5+ (3.x)",
+      "fa": "React 18–19 یا Vue 3.5+ (3.x)"
+    },
+    "install": {
+      "React": {
+        "command": "npm install https://spirket.github.io/toast-fly/preview.tgz",
+        "registry": [
+          "Preview",
+          "https://spirket.github.io/toast-fly/installation/"
+        ],
+        "code": [
+          [
+            "import { useToast } from '@spirket/toast-fly/react'",
+            ""
+          ],
+          [
+            "const toast = useToast()",
+            ""
+          ],
+          [
+            "toast.push({ title: 'Saved' })",
+            ""
+          ]
+        ]
+      },
+      "Vue": {
+        "command": "npm install https://spirket.github.io/toast-fly/preview.tgz",
+        "registry": [
+          "Preview",
+          "https://spirket.github.io/toast-fly/installation/"
+        ],
+        "code": [
+          [
+            "import { useToast } from '@spirket/toast-fly/vue'",
+            ""
+          ],
+          [
+            "const toast = useToast()",
+            ""
+          ],
+          [
+            "toast.push({ title: 'Saved' })",
+            ""
+          ]
+        ]
+      },
+      "Core": {
+        "command": "npm install https://spirket.github.io/toast-fly/preview.tgz",
+        "registry": [
+          "Preview",
+          "https://spirket.github.io/toast-fly/installation/"
+        ],
+        "code": [
+          [
+            "import { createStore } from '@spirket/toast-fly/core'",
+            ""
+          ],
+          [
+            "const store = createStore(() => ({}))",
+            ""
+          ],
+          [
+            "store.api.push({ title: 'Saved' })",
+            ""
+          ]
+        ]
+      }
+    }
   }
 ]

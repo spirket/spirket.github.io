@@ -346,3 +346,16 @@
   window.spirket = { start };
   start();
 }
+
+document.querySelectorAll('[data-demo]').forEach((box) => {
+  const button = box.querySelector('button')
+  const message = box.querySelector('[role=status]')
+  const fa = document.documentElement.lang === 'fa'
+  const original = [message.textContent, button.textContent]
+  button.addEventListener('click', () => {
+    const saved = button.dataset.saved !== 'true'
+    button.dataset.saved = String(saved)
+    message.textContent = saved ? (fa ? 'تغییرات ذخیره شد.' : 'Changes saved.') : original[0]
+    button.textContent = saved ? (fa ? 'تکرار نمونه' : 'Reset demo') : original[1]
+  })
+})

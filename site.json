@@ -14,8 +14,8 @@
         "menu": "Menu",
         "main": "Main"
       },
-      "title": "Open-source packages for Laravel",
-      "intro": "Built for PHP, Go, and Rust. Free to use under the MIT License.",
+      "title": "Open-source tools for developers",
+      "intro": "Handle payments and Persian dates in Laravel. Build notifications in React and Vue. Try the examples here.",
       "see": "See the packages",
       "hull": "The wooden frame of a ship on a dark shipyard floor, lit by lamps from inside.",
       "docs": "Read the docs",
@@ -35,8 +35,8 @@
       "issues": "Open an issue for",
       "authorName": "Morteza Negahi",
       "seo": {
-        "title": "Spirket: open-source Laravel packages for PHP, Go and Rust",
-        "description": "Free, MIT-licensed packages for Laravel in PHP, Go, and Rust, made by Morteza Negahi. Start with laravel-jalali: Persian (Jalali, Shamsi) dates for models, validation, and queries."
+        "title": "Spirket | Open-source Laravel and JavaScript packages",
+        "description": "Handle payments and Persian dates in Laravel. Build notifications in React and Vue. Try the examples here."
       },
       "details": "Package details",
       "catalog": {
@@ -51,8 +51,8 @@
         "clear": "Clear the search",
         "seeAll": "See all packages",
         "filter": "Filter by language",
-        "seoTitle": "All packages: Laravel for PHP, Go and Rust | Spirket",
-        "seoDescription": "The full list of Spirket’s open-source Laravel packages. Search by name or keyword, and filter by PHP, Go, or Rust."
+        "seoTitle": "Laravel and JavaScript package catalog | Spirket",
+        "seoDescription": "Search Spirket packages by name, language or framework. Find installation instructions, demos and source code."
       },
       "package": {
         "languages": "Languages",
@@ -145,10 +145,10 @@
         "choose": "Report it for a package",
         "all": "Or see all packages"
       },
-      "pick": "Choose a package",
+      "pick": "Interactive examples",
       "guideShort": "Docs",
       "ways": {
-        "title": "Every package, the same way",
+        "title": "Inside the Laravel packages",
         "items": [
           [
             "Three languages",
@@ -268,8 +268,8 @@
         "menu": "منو",
         "main": "اصلی"
       },
-      "title": "پکیج‌های متن‌باز لاراول",
-      "intro": "برای PHP و Go و Rust. استفاده از همه رایگان است، با مجوز MIT.",
+      "title": "ابزارهای متن‌باز برای توسعه‌دهندگان",
+      "intro": "از پرداخت و تاریخ شمسی در لاراول تا اعلان‌های React و Vue. با مثال‌های زنده شروع کنید.",
       "see": "دیدن پکیج‌ها",
       "hull": "اسکلت چوبی یک کشتی در کارگاهی تاریک که چراغ‌ها از درون روشنش کرده‌اند.",
       "docs": "خواندن مستندات",
@@ -289,8 +289,8 @@
       "issues": "ثبت issue برای",
       "authorName": "مرتضی نگهی",
       "seo": {
-        "title": "اسپرکت: پکیج‌های متن‌باز لاراول برای PHP، Go و Rust",
-        "description": "پکیج‌های رایگان و متن‌باز لاراول برای PHP، Go و Rust با مجوز MIT، ساخته‌ی مرتضی نگهی. با laravel-jalali شروع کنید: پکیج تاریخ شمسی (جلالی) برای مدل، اعتبارسنجی و کوئری."
+        "title": "اسپرکت | ابزارهای متن‌باز لاراول و جاوااسکریپت",
+        "description": "از پرداخت و تاریخ شمسی در لاراول تا اعلان‌های React و Vue. با مثال‌های زنده شروع کنید."
       },
       "details": "جزئیات پکیج",
       "catalog": {
@@ -305,8 +305,8 @@
         "clear": "پاک کردن جست‌وجو",
         "seeAll": "دیدن همه‌ی پکیج‌ها",
         "filter": "فیلتر بر اساس زبان",
-        "seoTitle": "همه‌ی پکیج‌ها: لاراول برای PHP، Go و Rust | اسپرکت",
-        "seoDescription": "فهرست کامل پکیج‌های متن‌باز لاراول اسپرکت. با نام یا کلیدواژه جست‌وجو کنید و بر اساس PHP، Go یا Rust فیلتر کنید."
+        "seoTitle": "فهرست پکیج‌های لاراول و جاوااسکریپت | اسپرکت",
+        "seoDescription": "پکیج‌های اسپرکت را با نام، زبان و فریم‌ورک پیدا کنید."
       },
       "package": {
         "languages": "زبان‌ها",
@@ -399,10 +399,10 @@
         "choose": "گزارش برای یک پکیج",
         "all": "یا همه‌ی پکیج‌ها را ببینید"
       },
-      "pick": "انتخاب پکیج",
+      "pick": "نمونه‌های تعاملی",
       "guideShort": "مستندات",
       "ways": {
-        "title": "همه‌ی پکیج‌ها، به یک روش",
+        "title": "پکیج‌های لاراول",
         "items": [
           [
             "سه زبان",
