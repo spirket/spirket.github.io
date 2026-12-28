@@ -185,7 +185,7 @@ details.report[open] summary svg { rotate: 180deg; }
 
 .hub { padding-block: clamp(36px,6vw,88px); }
 .hub h1 { font-size:clamp(44px,6.6vw,100px);color:var(--color-pine);max-width:18em;overflow-wrap:anywhere }
-.hub h2 { font:800 clamp(32px,4vw,60px)/1.15 var(--font-display); color:var(--color-pine);margin-block:1.2em .5em }
+.hub h2 { @apply poster; font-size:clamp(40px,5vw,68px); color:var(--color-pine);margin-block:1.2em .5em }
 .hub h2:first-child {margin-top:0}
 .hub p {max-width:66ch;line-height:1.9;margin-block:1.3em;color:#d7dae0}
 .hub .hub-intro{font-size:clamp(18px,2vw,24px);text-wrap:balance;margin-bottom:2em}
@@ -197,9 +197,22 @@ details.report[open] summary svg { rotate: 180deg; }
 .hub-tile strong{font-size:22px;color:var(--color-pine);overflow-wrap:anywhere}
 .hub-tile strong::after{content:'↗';float:inline-end;color:var(--color-lamp)}
 .hub-tile span{color:#c6cbd3;line-height:1.7}
+.hub-tile b{font-weight:400;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.hub-version{color:#fff;font:600 16px/1.7 var(--font-mono)}
+@media(max-width:639px){
+  .hub-rows{gap:0;background:linear-gradient(120deg,#1d2025,#131519);border:1px solid #ffffff20;border-radius:18px;overflow:hidden}
+  .hub-rows .hub-tile{padding:14px 18px;gap:2px;background:none;border:0;border-radius:0}
+  .hub-rows .hub-tile + .hub-tile{border-top:1px solid #ffffff1a}
+  .hub-rows .hub-tile:focus-visible{outline-offset:-3px}
+  .hub-rows .hub-tile strong{font-size:18px}
+  .hub-rows .hub-tile span{font-size:15px;line-height:1.55}
+  .hub-rows .hub-version{font-size:14px}
+}
 .hub-search,.hub-demo{display:flex;align-items:center;gap:12px;padding:8px;background:#15171bf5;border-radius:14px;border:1px solid #ffffff30;max-width:510px;margin-top:24px}
 .hub-search input{min-width:0;flex:1;padding-inline:12px}
-.hub-search button,.hub-action{background:var(--color-lamp);color:#111;padding:12px 16px;border-radius:9px;font-weight:700;cursor:pointer}
+.hub-search button{background:var(--color-sea);color:#fff;padding:12px 16px;border-radius:9px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.hub-search button:hover{background:var(--color-pine);color:var(--color-night)}
+.hub-action{background:var(--color-lamp);color:#111;padding:12px 16px;border-radius:9px;font-weight:700;cursor:pointer}
 .hub-demo{flex-wrap:wrap;padding:22px;gap:18px}
 .hub-message{flex-basis:100%;padding:20px;border-radius:12px;color:#192239;background:#fff9ef;font-weight:600;box-shadow:0 12px 20px #0003}
 .hub-message::before{content:'✓';margin-inline-end:10px;color:#08765c}

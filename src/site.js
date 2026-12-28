@@ -333,6 +333,8 @@
       const persian = document.documentElement.lang === 'fa';
       const total = data.package.downloads?.total ?? 0;
       if (place.dataset.least && total < Number(place.dataset.least)) return;
+      // The build already wrote this version and its date.
+      if (place.querySelector('[data-version]')?.textContent === latest.version.replace(/^v?/, 'v')) return;
       place.querySelectorAll('[data-version]').forEach((part) => (part.textContent = latest.version.replace(/^v?/, 'v')));
       place.querySelectorAll('[data-released]').forEach((part) => {
         part.dateTime = latest.time.slice(0, 10);

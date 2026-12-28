@@ -1,5 +1,5 @@
 // Writes the site into dist/ from site.json and packages.json. Run it with: npm run build
-import { nav, toastDemo, ecosystems, discover, hubRoutes } from './src/hub.mjs';
+import { nav, packagist, toastDemo, ecosystems, discover, hubRoutes } from './src/hub.mjs';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -266,9 +266,6 @@ const supports = (pkg, lang) => {
     </section>`;
 };
 
-// The name on Packagist, from which the page reads the latest version when it opens.
-const packagist = (pkg) => pkg.install.PHP?.command?.match(/composer require (\S+)/)?.[1];
-
 const card = (pkg, lang) => {
   const t = site.text[lang];
   const used = Object.keys(pkg.install);
@@ -368,7 +365,7 @@ const footer = (lang, pkgs, own) => {
         </details>`}
       </div>
     </div>
-    <div class="shell"><div class="grid gap-x-16 gap-y-10 border-t border-white/12 py-14 md:grid-cols-[minmax(0,6fr)_minmax(0,3fr)_minmax(0,3fr)]">
+    <div class="shell"><div class="grid gap-x-16 gap-y-10 border-t border-white/12 py-14 max-md:grid-cols-[3fr_2fr] max-md:gap-x-6 max-md:[&>:first-child]:col-span-2 md:grid-cols-[minmax(0,6fr)_minmax(0,3fr)_minmax(0,3fr)]">
       <div>
         ${brand(t, lang)}
         <p class="mt-4 max-w-[26em] leading-relaxed">${escape(t.footer.license)}</p>
@@ -427,10 +424,10 @@ const home = (lang, pkgs) => {
     <div class="scroll-mt-18" id="packages" data-picker>
       <div class="shell pt-6 pb-6" hidden data-pick>
         <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
-          <h2 class="text-lg font-bold text-pine">${escape(t.pick)}</h2>
+          <h2 class="poster text-[clamp(40px,5vw,68px)] text-pine">${escape(t.pick)}</h2>
           <a class="${link} text-[15px]" href="${prefix[lang]}/packages/">${escape(t.catalog.seeAll)} (${number(pkgs.length, lang)})</a>
         </div>
-        <div class="mt-3 grid grid-cols-2 gap-2 ${pkgs.filter((pkg) => pkg.featured).length > 4 ? 'max-lg:[&>:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3 xl:grid-cols-6' : 'lg:grid-cols-4'}" role="group" aria-label="${escape(t.pick)}">${each(pkgs.filter((pkg) => pkg.featured), (pkg, i) => `
+        <div class="mt-6 grid grid-cols-2 gap-2 ${pkgs.filter((pkg) => pkg.featured).length > 4 ? 'max-lg:[&>:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3 xl:grid-cols-6' : 'lg:grid-cols-4'}" role="group" aria-label="${escape(t.pick)}">${each(pkgs.filter((pkg) => pkg.featured), (pkg, i) => `
           <button type="button" class="pick flex min-h-16 min-w-0 flex-col items-start justify-center gap-1 rounded-xl bg-deep px-4 py-3 text-start text-foam ring-1 ring-foam/15 transition-colors duration-150 hover:text-white hover:ring-foam/40 aria-pressed:bg-glow aria-pressed:text-lamp aria-pressed:ring-2 aria-pressed:ring-lamp sm:flex-row sm:items-center sm:justify-start sm:gap-3" aria-pressed="${i === 0}" data-show="${escape(pkg.name)}">${glyph(pkg)}<span class="min-w-0"><strong class="block text-[17px] leading-snug text-white max-sm:text-[15px]">${escape(pkg.short?.[lang] ?? pkg.name)}</strong><span class="block truncate font-mono text-[13px] opacity-80 max-sm:text-[11.5px]" lang="en" dir="ltr">${escape(pkg.name)}</span></span></button>`)}
         </div>
       </div>${each(pkgs.filter((pkg) => pkg.featured), (pkg) => panel(pkg, lang, false))}
@@ -659,7 +656,7 @@ const release = async (pkg) => {
     const answer = await fetch(`https://api.github.com/repos/${path}/releases/latest`, { headers, signal: AbortSignal.timeout(8000) });
     if (!answer.ok) return;
     const { tag_name: tag, published_at: at, html_url: url } = await answer.json();
-    if (tag && url) pkg.release = { tag: escape(tag), url: escape(url), at: at?.slice(0, 10) };
+    if (tag && url) pkg.release = { tag: escape(tag), url: escape(url), at: at?.slice(0, 10), time: at };
   } catch {}
 };
 
