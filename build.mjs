@@ -64,6 +64,16 @@ const cycle = '<svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" str
 
 // Pictures that a package can ask for by name with "picture" in packages.json.
 const pictures = {
+  datewheel: (t, pkg) => {
+    const fa = t === site.text.fa;
+    const lang = fa ? 'fa' : 'en';
+    return `<a class="block rounded-2xl bg-[#fffcf6] p-5 text-[#123d29]" href="${pkg.docs[lang]}${pkg.playground}">
+      <strong class="block text-xl">${fa ? 'فروردین ۱۴۰۴' : 'March 2025'}</strong>
+      <span class="my-5 flex justify-around rounded-full bg-[#deedd6] py-2 font-bold">${each([0,1,2,3,4,5,6], i => `<span class="grid size-8 place-items-center rounded-full ${i === 0 || i === 6 ? 'bg-[#075d34] text-white' : ''}">${number(i + (fa ? 1 : 21), lang)}</span>`)}</span>
+      <span class="block font-mono text-sm" dir="ltr">2025-03-21 → 2025-03-27</span>
+      <span class="mt-5 block font-bold underline">${fa ? 'انتخاب بازه در آزمایشگاه' : 'Try a date range'}</span>
+    </a>`;
+  },
   toast: t => toastDemo(t === site.text.fa ? 'fa' : 'en'),
   calendar: (t) => `
         <div>
@@ -229,7 +239,7 @@ const panel = (pkg, lang, own) => {
           <p class="mt-8 flex flex-wrap items-center gap-3 max-lg:order-3">${pkg.docs ? `
             <a class="${primary} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.guide ?? 'install/')}">${escape(t.docs)}</a>` : ''}${own ? '' : `
             <a class="${ghost} max-sm:flex-1" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
-            <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo)}">${escape(t.source)}</a>${pkg.app && pkg.docs ? `
+            <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo ?? pkg.docs[lang])}">${escape(pkg.repo ? t.source : pkg.short[lang])}</a>${pkg.app && pkg.docs ? `
             <a class="${ghost} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.app)}">${escape(t.app)}</a>` : ''}
           </p>
         </div>${pkg.picture ? `
@@ -357,10 +367,10 @@ const footer = (lang, pkgs, own) => {
       <h2 class="poster text-[clamp(40px,5vw,68px)] text-pine">${escape(t.helpTitle)}</h2>
       <div>
         <p class="max-w-[32em] text-xl leading-relaxed">${escape(t.helpText)}</p>
-        ${own ? `<p class="mt-7"><a class="${primary} max-sm:px-4 max-sm:text-base" href="${escape(own.repo)}/issues"><span>${escape(t.issues)} <bdi class="whitespace-nowrap">${escape(own.name)}</bdi></span></a></p>` : `<details class="report relative mt-7 w-fit max-w-full">
+        ${own ? `<p class="mt-7"><a class="${primary} max-sm:px-4 max-sm:text-base" href="${escape(own.issueRepo ?? own.repo)}/issues"><span>${escape(t.issues)} <bdi class="whitespace-nowrap">${escape(own.name)}</bdi></span></a></p>` : `<details class="report relative mt-7 w-fit max-w-full">
           <summary class="${primary} cursor-pointer list-none gap-3 [&::-webkit-details-marker]:hidden"><span>${escape(t.report.choose)}</span><svg class="h-4 w-4 transition-transform duration-150" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
           <ul class="absolute inset-s-0 top-full z-20 mt-2 max-h-72 w-max min-w-full max-w-[min(22rem,calc(100vw-2.5rem))] overflow-y-auto rounded-md bg-night p-2 ring-1 ring-foam/30">${each(list, (pkg) => `
-            <li><a class="flex min-h-11 items-center rounded px-3 text-foam transition-colors duration-150 hover:bg-sea hover:text-white" href="${escape(pkg.repo)}/issues" lang="en" dir="ltr">${escape(pkg.name)}</a></li>`)}
+            <li><a class="flex min-h-11 items-center rounded px-3 text-foam transition-colors duration-150 hover:bg-sea hover:text-white" href="${escape(pkg.issueRepo ?? pkg.repo)}/issues" lang="en" dir="ltr">${escape(pkg.name)}</a></li>`)}
           </ul>
         </details>`}
       </div>
@@ -427,7 +437,7 @@ const home = (lang, pkgs) => {
           <h2 class="poster text-[clamp(40px,5vw,68px)] text-pine">${escape(t.pick)}</h2>
           <a class="${link} text-[15px]" href="${prefix[lang]}/packages/">${escape(t.catalog.seeAll)} (${number(pkgs.length, lang)})</a>
         </div>
-        <div class="mt-6 grid grid-cols-2 gap-2 ${pkgs.filter((pkg) => pkg.featured).length > 4 ? 'max-lg:[&>:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-3 xl:grid-cols-6' : 'lg:grid-cols-4'}" role="group" aria-label="${escape(t.pick)}">${each(pkgs.filter((pkg) => pkg.featured), (pkg, i) => `
+        <div class="mt-6 grid grid-cols-2 gap-2 ${pkgs.filter((pkg) => pkg.featured).length > 4 ? 'max-lg:[&>:last-child:nth-child(odd)]:col-span-2 lg:grid-cols-4' : 'lg:grid-cols-4'}" role="group" aria-label="${escape(t.pick)}">${each(pkgs.filter((pkg) => pkg.featured), (pkg, i) => `
           <button type="button" class="pick flex min-h-16 min-w-0 flex-col items-start justify-center gap-1 rounded-xl bg-deep px-4 py-3 text-start text-foam ring-1 ring-foam/15 transition-colors duration-150 hover:text-white hover:ring-foam/40 aria-pressed:bg-glow aria-pressed:text-lamp aria-pressed:ring-2 aria-pressed:ring-lamp sm:flex-row sm:items-center sm:justify-start sm:gap-3" aria-pressed="${i === 0}" data-show="${escape(pkg.name)}">${glyph(pkg)}<span class="min-w-0"><strong class="block text-[17px] leading-snug text-white max-sm:text-[15px]">${escape(pkg.short?.[lang] ?? pkg.name)}</strong><span class="block truncate font-mono text-[13px] opacity-80 max-sm:text-[11.5px]" lang="en" dir="ltr">${escape(pkg.name)}</span></span></button>`)}
         </div>
       </div>${each(pkgs.filter((pkg) => pkg.featured), (pkg) => panel(pkg, lang, false))}
@@ -649,7 +659,7 @@ export const page = (route, lang, pkgs = packages) => {
 
 // The newest release of a package, read from GitHub while the site is built. A package without one, or a failed request, shows nothing.
 const release = async (pkg) => {
-  const [, path] = pkg.repo.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)$/) ?? [];
+  const [, path] = pkg.repo?.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)$/) ?? [];
   if (!path) return;
   try {
     const headers = { 'user-agent': 'spirket-site', accept: 'application/vnd.github+json', ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) };
@@ -696,6 +706,7 @@ ${pages.flatMap((route) => languages.map((lang) => `  <url>
     <lastmod>${today}</lastmod>
 ${[...languages.map((l) => [l, l]), ['x-default', 'en']].map(([code, l]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${origin}${prefix[l]}${route.path}"/>`).join('\n')}
   </url>`)).join('\n')}
+${packages.filter(pkg => pkg.playground && pkg.docs.en.startsWith(origin + '/')).map(pkg => `  <url><loc>${escape(pkg.docs.en)}</loc></url>`).join('\n')}
 </urlset>
 `);
   write('robots.txt', `User-agent: *\nAllow: /\n\n${[`${origin}/sitemap.xml`, ...packages.map((pkg) => pkg.sitemap).filter(Boolean)].map((url) => `Sitemap: ${url}`).join('\n')}\n`);

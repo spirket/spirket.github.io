@@ -1530,5 +1530,145 @@
         ]
       }
     }
+  },
+  {
+    "name": "datewheel",
+    "ecosystem": "javascript",
+    "short": {
+      "en": "Datewheel",
+      "fa": "دیت‌ویل"
+    },
+    "featured": true,
+    "glyph": "calendar",
+    "picture": "datewheel",
+    "license": "MIT",
+    "issueRepo": "https://github.com/spirket/spirket.github.io",
+    "docs": {
+      "en": "https://spirket.github.io/datewheel/",
+      "fa": "https://spirket.github.io/datewheel/"
+    },
+    "guide": "#docs",
+    "playground": "#play",
+    "summary": {
+      "en": "Pick dates, times and ranges in React and Vue. Display a Jalali date and send a Gregorian value to your API, with separate input and output time zones.",
+      "fa": "تاریخ، ساعت و بازه را در React و Vue انتخاب کنید. تاریخ را شمسی نمایش دهید و مقدار میلادی به سرور بفرستید. منطقهٔ زمانی ورودی و خروجی هم جداگانه تنظیم می‌شود."
+    },
+    "heading": {
+      "en": "Date and time pickers for React and Vue",
+      "fa": "انتخابگر تاریخ و ساعت برای React و Vue"
+    },
+    "keywords": {
+      "en": "TypeScript calendar Gregorian Persian Jalali Buddhist Hijri Umm al-Qura RTL range timezone npm",
+      "fa": "جاوااسکریپت تقویم شمسی جلالی میلادی قمری بودایی تایپ‌اسکریپت ری‌اکت ویو"
+    },
+    "requires": {
+      "en": "React 18+ or Vue 3.5+ (3.x)",
+      "fa": "React 18 به بالا یا Vue 3.5 به بالا (3.x)"
+    },
+    "install": {
+      "React": {
+        "command": "npm install https://spirket.github.io/datewheel/spirket-datewheel-0.2.0.tgz",
+        "registry": [
+          "Preview",
+          "https://spirket.github.io/datewheel/#install"
+        ],
+        "code": [
+          [
+            "import { DateWheel } from '@spirket/datewheel/react'",
+            ""
+          ],
+          [
+            "import '@spirket/datewheel/style.css'",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "export const Booking = () => (",
+            ""
+          ],
+          [
+            "  <DateWheel mode=\"date-range\" variant=\"calendar\"",
+            ""
+          ],
+          [
+            "    onChange={console.log} />",
+            ""
+          ],
+          [
+            ")",
+            ""
+          ]
+        ]
+      },
+      "Vue": {
+        "command": "npm install https://spirket.github.io/datewheel/spirket-datewheel-0.2.0.tgz",
+        "registry": [
+          "Preview",
+          "https://spirket.github.io/datewheel/#install"
+        ],
+        "code": [
+          [
+            "<script setup lang=\"ts\">",
+            ""
+          ],
+          [
+            "import { DateWheel } from '@spirket/datewheel/vue'",
+            ""
+          ],
+          [
+            "import '@spirket/datewheel/style.css'",
+            ""
+          ],
+          [
+            "</script>",
+            ""
+          ],
+          [
+            "<template>",
+            ""
+          ],
+          [
+            "  <DateWheel mode=\"date-range\" variant=\"calendar\" />",
+            ""
+          ],
+          [
+            "</template>",
+            ""
+          ]
+        ]
+      },
+      "Core": {
+        "command": "npm install https://spirket.github.io/datewheel/spirket-datewheel-0.2.0.tgz",
+        "registry": [
+          "Preview",
+          "https://spirket.github.io/datewheel/#install"
+        ],
+        "code": [
+          [
+            "import { convertDate } from '@spirket/datewheel/core'",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "convertDate('1404-01-01', {",
+            ""
+          ],
+          [
+            "  from: 'persian', to: 'gregory'",
+            ""
+          ],
+          [
+            "}) // 2025-03-21",
+            ""
+          ]
+        ]
+      }
+    }
   }
 ]

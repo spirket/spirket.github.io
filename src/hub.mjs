@@ -80,14 +80,18 @@ export function hubRoutes(pkgs,{cards,escape,site}){
     data:(lang,t,url)=>[{'@type':type,url,name:tr(lang,title),headline:tr(lang,title),description:tr(lang,lead),inLanguage:lang}],
     body:lang=>`<main class="shell hub" id="main"><h1 class="poster">${tr(lang,title)}</h1><p class="hub-intro">${tr(lang,lead)}</p>${content(lang,base(lang))}</main>`
   })
-  const directory=(lang,mode)=>grid(pkgs.map(p=>tile(mode==='play' ? p.picture==='toast'?p.docs[lang]+'playground/':base(lang)+'/#'+p.name : p.docs[lang]+(p.guide??'install/'),p.name,p.summary[lang])).join(''))
+  const directory=(lang,mode)=>grid(pkgs.map(p=>{
+    const demo = p.playground ?? (p.picture==='toast' ? 'playground/' : null)
+    const url = mode==='play' ? (demo ? p.docs[lang]+demo : base(lang)+'/#'+p.name) : p.docs[lang]+(p.guide??'install/')
+    return tile(url,p.name,p.summary[lang])
+  }).join(''))
   return [
     ...groups(pkgs).map(key=>render('/ecosystems/'+key+'/',categories[key],categories[key].slice(2),lang=>cards(pkgs.filter(p=>p.ecosystem===key),lang),'CollectionPage')),
     render('/docs/',labels.docs,['Installation guides and working examples for each package.','راهنمای نصب و مثال‌های کاربردی هر پکیج.'],lang=>directory(lang,'docs'),'CollectionPage'),
     render('/playground/',labels.playground,['Try a notification here, then open a package demo to explore its controls.','اعلان را اینجا امتحان کنید و برای تنظیمات بیشتر نمونهٔ هر پکیج را باز کنید.'],lang=>toastDemo(lang).replace(/<a href=.*?<\/a>/,'')+directory(lang,'play')),
     render('/releases/',labels.releases,['Latest published versions and release notes on GitHub.','آخرین نسخه‌های منتشرشده و یادداشت تغییرات در گیت‌هاب.'],lang=>releases(lang,pkgs)),
     render('/about/',labels.about,['Spirket builds open-source packages for Laravel and JavaScript.','اسپرکت ابزارهای متن‌باز برای لاراول و جاوااسکریپت می‌سازد.'],(lang,b)=>ecosystems(lang,pkgs)+`<h2>${site.text[lang].nameTitle}</h2><p>${site.text[lang].nameText}</p><a href="${b}/contributing/">${tr(lang,labels.contributing)} →</a>`),
-    render('/contributing/',labels.contributing,['Report a bug, improve a translation or send a tested change.','گزارش خطا، بهبود ترجمه یا ارسال تغییر همراه با تست.'],lang=>`<h2>${tr(lang,['Contributors','مشارکت‌کنندگان'])}</h2><p><a href="${site.author.url}">${site.text[lang].authorName}</a> · ${tr(lang,['Maintainer','نگهدارنده'])}</p><p>${tr(lang,['Choose a repository. Include your framework version, a minimal example, the expected result and the actual output. Link your pull request to the issue and include a regression test.','مخزن را انتخاب کنید. نسخهٔ فریم‌ورک، مثال کوتاه، نتیجهٔ مورد انتظار و خروجی واقعی را بنویسید. درخواست تغییر را به گزارش متصل کنید و یک تست برای جلوگیری از تکرار خطا اضافه کنید.'])}</p>`+grid(pkgs.map(p=>tile(p.repo+'/issues',p.name,tr(lang,['Browse issues','مشاهدهٔ گزارش‌ها']))).join(''))),
+    render('/contributing/',labels.contributing,['Report a bug, improve a translation or send a tested change.','گزارش خطا، بهبود ترجمه یا ارسال تغییر همراه با تست.'],lang=>`<h2>${tr(lang,['Contributors','مشارکت‌کنندگان'])}</h2><p><a href="${site.author.url}">${site.text[lang].authorName}</a> · ${tr(lang,['Maintainer','نگهدارنده'])}</p><p>${tr(lang,['Choose a repository. Include your framework version, a minimal example, the expected result and the actual output. Link your pull request to the issue and include a regression test.','مخزن را انتخاب کنید. نسخهٔ فریم‌ورک، مثال کوتاه، نتیجهٔ مورد انتظار و خروجی واقعی را بنویسید. درخواست تغییر را به گزارش متصل کنید و یک تست برای جلوگیری از تکرار خطا اضافه کنید.'])}</p>`+grid(pkgs.map(p=>tile((p.issueRepo??p.repo)+'/issues',p.name,tr(lang,['Browse issues','مشاهدهٔ گزارش‌ها']))).join(''))),
     render('/blog/',labels.blog,['Practical guides from Spirket projects.','راهنمای کاربردی پروژه‌های اسپرکت.'],(lang,b)=>grid(posts.map(post=>tile(b+'/blog/'+post.slug+'/',tr(lang,post.title),tr(lang,post.lead))).join('')),'CollectionPage'),
     ...posts.map(post=>render('/blog/'+post.slug+'/',post.title,post.lead,lang=>{
       const pkg=pkgs.find(p=>p.name===post.pkg)
