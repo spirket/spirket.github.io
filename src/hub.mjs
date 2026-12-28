@@ -41,8 +41,11 @@ const posts = [
 const tr = (lang, pair) => pair[lang === 'fa' ? 1 : 0]
 const base = lang => lang === 'fa' ? '/fa' : ''
 export const nav = (lang, names) => names.map(name => [base(lang)+'/'+name+'/',tr(lang,labels[name])])
+// The name on Packagist, from which the page reads the latest version when it opens.
+export const packagist = pkg => pkg.install.PHP?.command?.match(/composer require (\S+)/)?.[1]
 const tile = (url,title,text) => `<a class="hub-tile" href="${url}"><strong>${title}</strong><span>${text}</span></a>`
-const grid = html => `<div class="hub-grid">${html}</div>`
+// With rows, the tiles are one short list on a phone.
+const grid = (html,rows) => `<div class="hub-grid${rows?' hub-rows':''}">${html}</div>`
 const groups = pkgs => Object.keys(categories).filter(key=>pkgs.some(pkg=>pkg.ecosystem===key))
 export function ecosystems(lang,pkgs){
   return grid(groups(pkgs).map(key=>tile(base(lang)+'/ecosystems/'+key+'/',tr(lang,categories[key]),tr(lang,categories[key].slice(2)))).join(''))
@@ -52,13 +55,21 @@ export const toastDemo = lang => `<div class="hub-demo" data-demo>
   <button type="button" class="hub-action">${tr(lang,['Save changes','ذخیرهٔ تغییرات'])}</button>
   <a href="${base(lang)}/playground/">${tr(lang,['Open playground','ورود به آزمایشگاه'])}</a>
 </div>`
+const day = (lang,time) => new Intl.DateTimeFormat(lang==='fa'?'fa-IR-u-ca-persian':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Tehran'}).format(new Date(time))
 function releases(lang,pkgs){
-  return grid([...pkgs].sort((a,b)=>(b.release?.at||'').localeCompare(a.release?.at||'')).map(p=>tile(p.release?.url||p.repo+'/releases',p.name,p.release ? p.release.tag+' · '+(p.release.at||'') : tr(lang,['View release history','تاریخچهٔ نسخه‌ها']))).join(''))
+  // The site is built only at a push, so site.js updates the version, and the link always goes to the newest release.
+  const released = p => `<b${packagist(p)?` data-packagist="${packagist(p)}"`:''}><bdi class="hub-version" dir="ltr" data-version>${p.release.tag}</bdi>${p.release.time?` <time datetime="${p.release.at}" data-released>${day(lang,p.release.time)}</time>`:''}</b>`
+  const entry = p => {
+    if (p.release) return tile(p.repo+'/releases/latest',p.name,released(p))
+    if (Object.values(p.install).every(({registry})=>registry[0]==='Preview')) return tile(p.docs[lang],p.name,tr(lang,['Preview, before the first release','پیش‌نمایش، پیش از اولین نسخه']))
+    return tile(p.repo+'/releases',p.name,tr(lang,['View release history','تاریخچهٔ نسخه‌ها']))
+  }
+  return grid([...pkgs].sort((a,b)=>(b.release?.time||'').localeCompare(a.release?.time||'')).map(entry).join(''),true)
 }
 export function discover(lang,pkgs){
   const b=base(lang)
   return `<section class="shell hub"><h2>${tr(lang,['Get started','شروع کار'])}</h2>
-  ${grid([tile(b+'/docs/',tr(lang,labels.docs),tr(lang,['Choose a library and copy the install command.','کتابخانه را انتخاب و دستور نصب را کپی کنید.'])), tile(b+'/playground/',tr(lang,labels.playground),tr(lang,['Try interactive examples before installing.','قبل از نصب نمونه‌های تعاملی را امتحان کنید.'])),tile(b+'/contributing/',tr(lang,['Contributors','مشارکت‌کنندگان']),tr(lang,['Meet the maintainers and submit your first change.','با سازندگان آشنا شوید و اولین تغییر را پیشنهاد دهید.']))].join(''))}
+  ${grid([tile(b+'/docs/',tr(lang,labels.docs),tr(lang,['Choose a library and copy the install command.','کتابخانه را انتخاب و دستور نصب را کپی کنید.'])), tile(b+'/playground/',tr(lang,labels.playground),tr(lang,['Try interactive examples before installing.','قبل از نصب نمونه‌های تعاملی را امتحان کنید.'])),tile(b+'/contributing/',tr(lang,['Contributors','مشارکت‌کنندگان']),tr(lang,['Meet the maintainers and submit your first change.','با سازندگان آشنا شوید و اولین تغییر را پیشنهاد دهید.']))].join(''),true)}
   <h2>${tr(lang,['Latest releases','آخرین نسخه‌ها'])}</h2>${releases(lang,pkgs)}</section>`
 }
 
