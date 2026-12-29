@@ -9,7 +9,7 @@ export async function resolvePackage(pkg, request = fetch) {
     if (response.status === 404) return;
     if (!response.ok) throw new Error('npm returned ' + response.status);
     const meta = await response.json();
-    if (meta.name !== name || !meta.maintainers?.some(user => user.name === 'kindslayer')
+    if (meta.name !== name || !meta.maintainers?.some(user => user.name === 'spirket')
         || meta.repository?.url !== 'git+' + pkg.repo + '.git') return;
     for (const entry of Object.values(pkg.install)) {
       entry.command = 'npm install ' + name;
