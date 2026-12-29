@@ -361,3 +361,25 @@ document.querySelectorAll('[data-demo]').forEach((box) => {
     button.textContent = saved ? (fa ? 'تکرار نمونه' : 'Reset demo') : original[1]
   })
 })
+
+document.querySelectorAll('.range-demo').forEach(demo => {
+  const days = [...demo.querySelectorAll('button')];
+  const fa = demo.closest('[lang]')?.lang === 'fa';
+  let pending = null;
+  days.forEach((button, index) => button.addEventListener('click', () => {
+    const first = Math.min(pending ?? index, index);
+    const last = Math.max(pending ?? index, index);
+    pending = pending === null ? index : null;
+    days.forEach((day, i) => {
+      day.setAttribute('aria-pressed', String(i >= first && i <= last));
+      day.toggleAttribute('data-start', i === first);
+      day.toggleAttribute('data-end', i === last);
+    });
+    const label = i => days[i].getAttribute('aria-label');
+    demo.querySelector('output').textContent = pending !== null
+      ? label(first) + (fa ? ' · پایان را انتخاب کنید' : ' · Pick end date')
+      : first === last ? label(first) : fa
+        ? days[first].textContent + ' تا ' + label(last)
+        : label(first) + ' – ' + label(last);
+  }));
+});

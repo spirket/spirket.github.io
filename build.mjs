@@ -67,12 +67,34 @@ const pictures = {
   datewheel: (t, pkg) => {
     const fa = t === site.text.fa;
     const lang = fa ? 'fa' : 'en';
-    return `<a class="block rounded-2xl bg-[#fffcf6] p-5 text-[#123d29]" href="${pkg.docs[lang]}${pkg.playground}">
-      <strong class="block text-xl">${fa ? 'فروردین ۱۴۰۴' : 'March 2025'}</strong>
-      <span class="my-5 flex justify-around rounded-full bg-[#deedd6] py-2 font-bold">${each([0,1,2,3,4,5,6], i => `<span class="grid size-8 place-items-center rounded-full ${i === 0 || i === 6 ? 'bg-[#075d34] text-white' : ''}">${number(i + (fa ? 1 : 21), lang)}</span>`)}</span>
-      <span class="block font-mono text-sm" dir="ltr">2025-03-21 → 2025-03-27</span>
-      <span class="mt-5 block font-bold underline">${fa ? 'انتخاب بازه در آزمایشگاه' : 'Try a date range'}</span>
-    </a>`;
+    const month = fa ? 'دی ۱۴۰۵' : 'December 2026';
+    const weekdays = fa ? ['ش','ی','د','س','چ','پ','ج'] : ['Su','Mo','Tu','We','Th','Fr','Sa'];
+    // Both example months begin on Tuesday. Persian weeks start on Saturday.
+    const offset = fa ? 3 : 2;
+    const days = Array.from({ length: fa ? 30 : 31 }, (_, i) => i + 1);
+    return `<section class="range-demo" aria-label="${fa ? 'انتخاب بازه' : 'Pick a date range'}">
+      <header>
+        <svg width="66" height="62" viewBox="0 0 78 72" aria-hidden="true">
+          <g transform="rotate(-9 35 35)">
+            <rect x="7" y="16" width="54" height="48" rx="9" fill="#caa872"/>
+            <rect x="7" y="12" width="54" height="49" rx="9" fill="#fff2cd" stroke="#dfc18d" stroke-width="2"/>
+            <path fill="#669453" d="M6 28v-8q0-9 10-9h36q10 0 10 9v8Z"/>
+            <path d="M21 7v10M46 7v10" stroke="#214b2e" stroke-width="6" stroke-linecap="round"/>
+            <path d="M17 37h7m6 0h7m6 0h7M17 48h7m6 0h7" stroke="#ddb876" stroke-width="6"/>
+          </g>
+          <path fill="#60924c" d="M42 63Q42 41 74 35Q71 62 42 63"/>
+          <path d="M37 69 65 44" stroke="#345f33" stroke-width="2.5"/>
+          <path fill="#ed981f" d="m67 1 2.5 8L77 12l-7.5 2L67 23l-2-9-8-2 8-3Z"/>
+        </svg>
+        <div><strong>${month}</strong><output aria-live="polite">${fa ? '۸ تا ۱۴ دی' : 'Dec 8 – Dec 14'}</output></div>
+      </header>
+      <div class="range-days">
+        ${each(weekdays, label => `<span aria-hidden="true">${label}</span>`)}
+        ${'<i></i>'.repeat(offset)}
+        ${each(days, d => `<button type="button" aria-label="${fa ? number(d, lang) + ' دی' : 'Dec ' + d}" aria-pressed="${d >= 8 && d <= 14}" ${d === 8 ? 'data-start' : d === 14 ? 'data-end' : ''}><b>${number(d, lang)}</b></button>`)}
+      </div>
+      <a href="${pkg.docs[lang]}${pkg.playground}">${fa ? 'باز کردن آزمایشگاه' : 'Open playground'} <span aria-hidden="true">${fa ? '←' : '→'}</span></a>
+    </section>`;
   },
   toast: t => toastDemo(t === site.text.fa ? 'fa' : 'en'),
   calendar: (t) => `
@@ -243,7 +265,7 @@ const panel = (pkg, lang, own) => {
             <a class="${ghost} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.app)}">${escape(t.app)}</a>` : ''}
           </p>
         </div>${pkg.picture ? `
-        <div class="stage rounded-3xl px-5 py-7 ring-1 ring-foam/12 max-lg:order-4 max-lg:mt-10 sm:px-7 sm:py-8">${pictures[pkg.picture](t, pkg)}${pkg.picture === 'calendar' ? `
+        <div class="max-lg:order-4 max-lg:mt-10 ${pkg.picture === 'datewheel' ? '' : 'stage rounded-3xl px-5 py-7 ring-1 ring-foam/12 sm:px-7 sm:py-8'}">${pictures[pkg.picture](t, pkg)}${pkg.picture === 'calendar' ? `
           <dl class="mx-auto mt-7 grid max-w-[340px] grid-cols-2 gap-6 border-t border-foam/15 pt-6" aria-live="polite">
             <div><dt class="text-sm text-foam">${escape(t.calendar.page)}</dt><dd class="mt-1 text-lg font-bold"><bdi data-page lang="fa"></bdi></dd></div>
             <div><dt class="text-sm text-foam">${escape(t.calendar.database)}</dt><dd class="mt-1 font-mono text-lg font-bold tabular-nums rtl:text-right" data-database dir="ltr"></dd></div>
