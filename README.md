@@ -10,11 +10,13 @@ The catalog uses the `ecosystem` field to build categories. Laravel and JavaScri
 
 The central deployment builds a pinned Toast Fly revision in a separate read-only job. Update the revision after verifying a release. When the repository moves to Spirket and project Pages is live, remove the toast job and the artifact download to avoid overlapping paths.
 
+The [Datewheel preview](https://spirket.github.io/datewheel/) ships from `public/datewheel/`. When updating it, copy the new playground and versioned package archive together and update the install links in both languages in `packages.json`. Check the [playground](https://spirket.github.io/datewheel/#play) and [docs](https://spirket.github.io/datewheel/#docs) after deployment.
+
 ## Add a package
 
 Add an entry to `packages.json` and push to `main`. The site publishes itself, and the package gets its own page, a card in the catalog and a line in the sitemap.
 
-- `name`, `repo`, `summary` and `install` are required. `install` holds, for each language, the `command`, the `registry` link and a few lines of `code` with their results.
+- `name`, `summary` and `install` are required. Include `repo` when the source repository is public. `install` holds, for each language, the `command`, the `registry` link and a few lines of `code` with their results.
 - `docs` is the documentation link in each language.
 - `sitemap` is optional: the address of the sitemap of the package's own docs. It is listed in `robots.txt`.
 - `keywords` are extra words that the catalog search finds, in each language.
