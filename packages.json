@@ -1558,8 +1558,8 @@
       "fa": "انتخابگر تاریخ و ساعت برای React و Vue"
     },
     "keywords": {
-      "en": "TypeScript calendar Gregorian Persian Jalali Buddhist Hijri Umm al-Qura RTL range timezone npm",
-      "fa": "جاوااسکریپت تقویم شمسی جلالی میلادی قمری بودایی تایپ‌اسکریپت ری‌اکت ویو"
+      "en": "TypeScript calendar Gregorian Persian Jalali Buddhist Hijri Umm al-Qura RTL range timezone npm holiday calendar disabled dates booking custom icons",
+      "fa": "جاوااسکریپت تقویم شمسی جلالی میلادی قمری بودایی تایپ‌اسکریپت ری‌اکت ویو تعطیلات رسمی رزرو تاریخ غیرفعال"
     },
     "requires": {
       "en": "React 18+ or Vue 3.5+ (3.x)",
@@ -1567,7 +1567,7 @@
     },
     "install": {
       "React": {
-        "command": "npm install https://spirket.github.io/datewheel/spirket-datewheel-0.2.0.tgz",
+        "command": "npm install https://spirket.github.io/datewheel/spirket-datewheel-0.2.1.tgz",
         "registry": [
           "Preview",
           "https://spirket.github.io/datewheel/#install"
@@ -1604,7 +1604,7 @@
         ]
       },
       "Vue": {
-        "command": "npm install https://spirket.github.io/datewheel/spirket-datewheel-0.2.0.tgz",
+        "command": "npm install https://spirket.github.io/datewheel/spirket-datewheel-0.2.1.tgz",
         "registry": [
           "Preview",
           "https://spirket.github.io/datewheel/#install"
@@ -1641,7 +1641,7 @@
         ]
       },
       "Core": {
-        "command": "npm install https://spirket.github.io/datewheel/spirket-datewheel-0.2.0.tgz",
+        "command": "npm install https://spirket.github.io/datewheel/spirket-datewheel-0.2.1.tgz",
         "registry": [
           "Preview",
           "https://spirket.github.io/datewheel/#install"
