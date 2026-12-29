@@ -1447,7 +1447,7 @@
       "en": "https://spirket.github.io/toast-fly/",
       "fa": "https://spirket.github.io/toast-fly/"
     },
-    "guide": "installation/",
+    "guide": "",
     "sitemap": "https://spirket.github.io/toast-fly/sitemap.xml",
     "summary": {
       "en": "Show RTL and LTR notifications in React and Vue. Follow a promise, ask for confirmation, or update an existing message.",
@@ -1547,7 +1547,7 @@
       "en": "https://spirket.github.io/datewheel/",
       "fa": "https://spirket.github.io/datewheel/"
     },
-    "guide": "#docs",
+    "guide": "",
     "playground": "#play",
     "summary": {
       "en": "Pick dates, times and ranges in React and Vue. Display a Jalali date and send a Gregorian value to your API, with separate input and output time zones.",
