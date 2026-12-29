@@ -555,7 +555,10 @@ const one = (pkg, lang, pkgs) => {
   ].filter(Boolean);
   const others = ordered(pkgs).filter((other) => other !== pkg).slice(0, 3);
   return `
-  <main id="main">${panel(pkg, lang, true)}${pkg.docs && guides[pkg.name] ? `
+  <main id="main">${panel(pkg, lang, true)}${['datewheel','toast-fly'].includes(pkg.name) ? `
+    <div class="shell pb-20">
+      <img class="w-full rounded-3xl" loading="lazy" src="/package-media/${pkg.name}-variants.png" width="1470" height="${pkg.name === 'datewheel' ? 1098 : 792}" alt="${escape(pkg.name)} ${lang === 'fa' ? 'در حالت‌ها و تم‌های مختلف' : 'variants and themes'}">
+    </div>` : ''}${pkg.docs && guides[pkg.name] ? `
     <section class="shell pb-20">
       <div class="grid gap-x-16 gap-y-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end">
         <h2 class="poster text-[clamp(40px,5vw,68px)] text-pine">${escape(t.package.guide)}</h2>
