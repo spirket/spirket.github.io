@@ -1450,8 +1450,8 @@
     "guide": "",
     "sitemap": "https://spirket.github.io/toast-fly/sitemap.xml",
     "summary": {
-      "en": "Show RTL and LTR notifications in React and Vue. Follow a promise, ask for confirmation, or update an existing message.",
-      "fa": "نمایش اعلان راست‌به‌چپ و چپ‌به‌راست در React و Vue، پیگیری نتیجهٔ عملیات، دریافت تأیید و ویرایش پیام."
+      "en": "Show RTL and LTR notifications in React and Vue. Queue updates, prevent duplicates, swipe to dismiss or offer Undo.",
+      "fa": "نمایش اعلان راست‌به‌چپ و چپ‌به‌راست در React و Vue، همراه با صف، جلوگیری از تکرار، بستن با کشیدن و امکان بازگردانی عملیات."
     },
     "heading": {
       "en": "Toast notifications for React and Vue",
@@ -1550,8 +1550,8 @@
     "guide": "",
     "playground": "#play",
     "summary": {
-      "en": "Pick dates, times and ranges in React and Vue. Display a Jalali date and send a Gregorian value to your API, with separate input and output time zones.",
-      "fa": "تاریخ، ساعت و بازه را در React و Vue انتخاب کنید. تاریخ را شمسی نمایش دهید و مقدار میلادی به سرور بفرستید. منطقهٔ زمانی ورودی و خروجی هم جداگانه تنظیم می‌شود."
+      "en": "Pick dates, times and ranges in React and Vue. Use range shortcuts, jump to a month or year, and display Jalali dates with Gregorian output.",
+      "fa": "تاریخ، ساعت و بازه را در React و Vue انتخاب کنید. ماه و سال را سریع انتخاب کنید، از بازه‌های آماده استفاده کنید و تاریخ شمسی را با خروجی میلادی نمایش دهید."
     },
     "heading": {
       "en": "Date and time pickers for React and Vue",
