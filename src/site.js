@@ -280,7 +280,7 @@
         await navigator.clipboard.writeText(copy.dataset.copy);
       } catch {
         // Without clipboard access, select the command so that it can be copied by hand.
-        getSelection().selectAllChildren(copy.previousElementSibling);
+        getSelection().selectAllChildren(copy.parentElement.querySelector('code'));
         return;
       }
       copy.dataset.label = copy.textContent;
@@ -382,4 +382,20 @@ document.querySelectorAll('.range-demo').forEach(demo => {
         ? days[first].textContent + ' تا ' + label(last)
         : label(first) + ' – ' + label(last);
   }));
+});
+
+document.querySelectorAll('[data-managers]').forEach(group => {
+  group.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    const manager = button.textContent.toLowerCase();
+    group.parentElement.querySelectorAll('[data-copy]').forEach(copy => {
+      const current = copy.dataset.copy;
+      const command = manager + (manager === 'npm' ? ' install ' : ' add ') + current.split(' ').at(-1);
+      copy.dataset.copy = command;
+      copy.setAttribute('aria-label', copy.getAttribute('aria-label').replace(current, command));
+      copy.parentElement.querySelector('code').textContent = command;
+    });
+  });
 });

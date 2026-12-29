@@ -1542,7 +1542,7 @@
     "glyph": "calendar",
     "picture": "datewheel",
     "license": "MIT",
-    "issueRepo": "https://github.com/spirket/spirket.github.io",
+    "repo": "https://github.com/spirket/datewheel",
     "docs": {
       "en": "https://spirket.github.io/datewheel/",
       "fa": "https://spirket.github.io/datewheel/"

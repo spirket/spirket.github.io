@@ -1,3 +1,4 @@
+import { resolvePackage } from './src/npm.mjs';
 // Writes the site into dist/ from site.json and packages.json. Run it with: npm run build
 import { nav, packagist, toastDemo, ecosystems, discover, hubRoutes } from './src/hub.mjs';
 import { createHash } from 'node:crypto';
@@ -223,7 +224,10 @@ const install = (pkg, t) => {
           <div class="ink overflow-hidden rounded-xl bg-night text-white shadow-xl ring-1 ring-foam/20">
             <div class="flex border-b border-foam/20" role="tablist" aria-label="${escape(t.language)}">${each(entries, ([language], i) => `
               <button type="button" role="tab" id="${id(language, 'tab')}" aria-controls="${id(language, 'panel')}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}" class="min-h-13 flex-1 text-lg font-bold text-foam -outline-offset-4! transition-colors duration-150 hover:text-white aria-selected:bg-deep aria-selected:text-lamp">${escape(language)}</button>`)}
-            </div>${each(entries, ([language, { command, registry, code: lines }], i) => `
+            </div>${pkg.ecosystem === 'javascript' ? `
+            <div class="flex flex-wrap gap-1 border-b border-foam/20 px-4 py-2" dir="ltr" data-managers>
+              ${each(['npm','pnpm','Yarn','Bun'], (name,i) => `<button type="button" class="rounded-lg px-3 py-2 font-semibold text-foam hover:text-white aria-pressed:bg-deep aria-pressed:text-lamp" aria-pressed="${!i}">${name}</button>`)}
+            </div>` : ''}${each(entries, ([language, { command, registry, code: lines }], i) => `
             <div role="tabpanel" id="${id(language, 'panel')}" aria-labelledby="${id(language, 'tab')}"${i ? ' hidden' : ''}>
               <div class="flex items-center gap-3 border-b border-foam/20 pl-5 sm:pl-7" dir="ltr">
                 <code class="min-w-0 flex-1 py-4 font-mono text-[15px] max-sm:text-sm wrap-anywhere">${command.split(' ').map((word) => `<span class="inline-block max-w-full">${escape(word)}</span>`).join(' ')}</code>
@@ -693,6 +697,7 @@ const release = async (pkg) => {
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const published = await Promise.all(packages.map(pkg => resolvePackage(pkg)));
   await Promise.all(packages.map(release));
   const dist = new URL('dist/', root);
   const write = (path, text) => {
@@ -701,6 +706,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   };
   rmSync(dist, { recursive: true, force: true });
   mkdirSync(dist);
+  write('npm-packages.json', JSON.stringify(published.filter(Boolean)));
   cpSync(new URL('assets/', root), new URL('assets/', dist), { recursive: true });
   cpSync(new URL('src/site.js', root), new URL('assets/site.js', dist));
   // The Packages menu is one file for this site and for the docs of every package. It carries the list of packages.

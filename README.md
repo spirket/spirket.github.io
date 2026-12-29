@@ -61,3 +61,13 @@ A file in `public/` is copied to the root of the site unchanged. `googlef1c368d6
 ```
 
 The link inside is what shows if the file doesn't load. The menu lists the first eight packages, and a link to all of them.
+
+## npm availability
+
+Each site deployment checks the public npm registry for JavaScript packages.
+The package name, repository URL and maintainer must match the checks in
+`src/npm.mjs`. Unavailable packages keep their direct download commands.
+The two playgrounds read `/npm-packages.json` from the same deployment.
+After the first npm publish, run **Publish the site** from GitHub Actions
+to refresh all three install sections. Run `node --test src/npm.test.mjs`
+to check both the preview and registry paths.
