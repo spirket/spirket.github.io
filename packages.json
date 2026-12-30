@@ -1447,7 +1447,7 @@
       "en": "https://spirket.github.io/toast-fly/",
       "fa": "https://spirket.github.io/toast-fly/"
     },
-    "guide": "",
+    "guide": "installation/",
     "sitemap": "https://spirket.github.io/toast-fly/sitemap.xml",
     "summary": {
       "en": "Show RTL and LTR notifications in React and Vue. Queue updates, prevent duplicates, swipe to dismiss or offer Undo.",
@@ -1467,10 +1467,10 @@
     },
     "install": {
       "React": {
-        "command": "npm install https://spirket.github.io/toast-fly/preview.tgz",
+        "command": "npm install @spirket/toast-fly",
         "registry": [
-          "Preview",
-          "https://spirket.github.io/toast-fly/installation/"
+          "npm",
+          "https://www.npmjs.com/package/@spirket/toast-fly"
         ],
         "code": [
           [
@@ -1488,10 +1488,10 @@
         ]
       },
       "Vue": {
-        "command": "npm install https://spirket.github.io/toast-fly/preview.tgz",
+        "command": "npm install @spirket/toast-fly",
         "registry": [
-          "Preview",
-          "https://spirket.github.io/toast-fly/installation/"
+          "npm",
+          "https://www.npmjs.com/package/@spirket/toast-fly"
         ],
         "code": [
           [
@@ -1509,10 +1509,10 @@
         ]
       },
       "Core": {
-        "command": "npm install https://spirket.github.io/toast-fly/preview.tgz",
+        "command": "npm install @spirket/toast-fly",
         "registry": [
-          "Preview",
-          "https://spirket.github.io/toast-fly/installation/"
+          "npm",
+          "https://www.npmjs.com/package/@spirket/toast-fly"
         ],
         "code": [
           [
@@ -1529,6 +1529,112 @@
           ]
         ]
       }
+    },
+    "menu": {
+      "en": "Notifications for React and Vue",
+      "fa": "اعلان برای React و Vue"
+    },
+    "seo": {
+      "en": {
+        "title": "Toast Fly: toast notifications for React and Vue | Spirket",
+        "description": "TypeScript toast notifications for React 18 and 19 and Vue 3.5, in RTL and LTR: queues, confirmations, promise updates, Undo and swipe to dismiss. MIT licensed."
+      },
+      "fa": {
+        "title": "Toast Fly: اعلان (toast) برای React و Vue | اسپرکت",
+        "description": "اعلان‌های راست‌به‌چپ و چپ‌به‌راست برای React و Vue با TypeScript: صف، پرسش تایید، به‌روزرسانی با Promise، بازگردانی و بستن با کشیدن. رایگان، با مجوز MIT."
+      }
+    },
+    "features": {
+      "en": [
+        [
+          "Both directions",
+          "RTL and LTR layouts, with nine positions and an optional full width."
+        ],
+        [
+          "Confirmation",
+          "Ask a question and await the answer. Only the confirm button returns true."
+        ],
+        [
+          "Promises",
+          "One message goes from loading to success or error, and your code gets the original result."
+        ],
+        [
+          "Queue",
+          "Limit the visible messages of each position. The others wait in the order they arrived."
+        ],
+        [
+          "Undo",
+          "A button that runs your callback once. A repeated message with the same key isn’t shown twice."
+        ],
+        [
+          "Your design",
+          "Icons, components, CSS variables and four motions, for one message or for all."
+        ]
+      ],
+      "fa": [
+        [
+          "هر دو جهت",
+          "چیدمان راست‌به‌چپ و چپ‌به‌راست، با نُه جای نمایش و امکان تمام‌عرض."
+        ],
+        [
+          "پرسش تایید",
+          "سوال را بپرسید و منتظر پاسخ بمانید. فقط دکمه‌ی تایید مقدار true برمی‌گرداند."
+        ],
+        [
+          "Promise",
+          "یک پیام از حالت بارگذاری به موفق یا ناموفق می‌رسد و نتیجه‌ی اصلی به کد شما برمی‌گردد."
+        ],
+        [
+          "صف",
+          "تعداد پیام‌های هر جای صفحه را محدود کنید. بقیه به ترتیب رسیدن منتظر می‌مانند."
+        ],
+        [
+          "بازگردانی",
+          "دکمه‌ای که تابع شما را یک بار اجرا می‌کند. پیام تکراری با کلید یکسان دوباره نمایش داده نمی‌شود."
+        ],
+        [
+          "ظاهر دلخواه",
+          "آیکون، کامپوننت، متغیر CSS و چهار نوع حرکت، برای یک پیام یا همه‌ی پیام‌ها."
+        ]
+      ]
+    },
+    "reliability": {
+      "en": [
+        [
+          "Keyboard access",
+          "F8 moves the focus to the newest message, and Escape closes it. Timers stop on hover, on focus and in a hidden tab."
+        ],
+        [
+          "Safe HTML",
+          "A formatted body keeps ten simple tags. Every attribute and every other element is removed."
+        ],
+        [
+          "React and Vue behave the same",
+          "Both use one TypeScript core, and the browser tests run on both."
+        ],
+        [
+          "Reduced motion",
+          "The animations stop when the user has asked the system for less motion."
+        ]
+      ],
+      "fa": [
+        [
+          "کار با صفحه‌کلید",
+          "F8 فوکوس را به جدیدترین پیام می‌برد و Escape آن را می‌بندد. زمان پیام با hover، فوکوس و در تب پنهان متوقف می‌شود."
+        ],
+        [
+          "HTML امن",
+          "متن قالب‌دار فقط ده تگ ساده را نگه می‌دارد. همه‌ی attributeها و المان‌های دیگر حذف می‌شوند."
+        ],
+        [
+          "رفتار یکسان در React و Vue",
+          "هر دو از یک هسته‌ی TypeScript استفاده می‌کنند و تست‌های مرورگر روی هر دو اجرا می‌شوند."
+        ],
+        [
+          "حرکت کمتر",
+          "اگر کاربر در سیستم خود حرکت را کم کرده باشد، انیمیشن‌ها اجرا نمی‌شوند."
+        ]
+      ]
     }
   },
   {
@@ -1545,9 +1651,9 @@
     "repo": "https://github.com/spirket/datewheel",
     "docs": {
       "en": "https://spirket.github.io/datewheel/",
-      "fa": "https://spirket.github.io/datewheel/"
+      "fa": "https://spirket.github.io/datewheel/fa/"
     },
-    "guide": "",
+    "guide": "#install",
     "playground": "#play",
     "summary": {
       "en": "Pick dates, times and ranges in React and Vue. Use range shortcuts, jump to a month or year, and display Jalali dates with Gregorian output.",
@@ -1567,10 +1673,10 @@
     },
     "install": {
       "React": {
-        "command": "npm install https://spirket.github.io/datewheel/spirket-datewheel-0.2.1.tgz",
+        "command": "npm install @spirket/datewheel",
         "registry": [
-          "Preview",
-          "https://spirket.github.io/datewheel/#install"
+          "npm",
+          "https://www.npmjs.com/package/@spirket/datewheel"
         ],
         "code": [
           [
@@ -1604,10 +1710,10 @@
         ]
       },
       "Vue": {
-        "command": "npm install https://spirket.github.io/datewheel/spirket-datewheel-0.2.1.tgz",
+        "command": "npm install @spirket/datewheel",
         "registry": [
-          "Preview",
-          "https://spirket.github.io/datewheel/#install"
+          "npm",
+          "https://www.npmjs.com/package/@spirket/datewheel"
         ],
         "code": [
           [
@@ -1641,10 +1747,10 @@
         ]
       },
       "Core": {
-        "command": "npm install https://spirket.github.io/datewheel/spirket-datewheel-0.2.1.tgz",
+        "command": "npm install @spirket/datewheel",
         "registry": [
-          "Preview",
-          "https://spirket.github.io/datewheel/#install"
+          "npm",
+          "https://www.npmjs.com/package/@spirket/datewheel"
         ],
         "code": [
           [
@@ -1669,6 +1775,113 @@
           ]
         ]
       }
+    },
+    "sitemap": "https://spirket.github.io/datewheel/sitemap.xml",
+    "menu": {
+      "en": "Date and time pickers for React and Vue",
+      "fa": "انتخاب تاریخ و ساعت در React و Vue"
+    },
+    "seo": {
+      "en": {
+        "title": "Datewheel: Jalali and Gregorian date picker for React and Vue | Spirket",
+        "description": "Date, time and range pickers for React and Vue in TypeScript: a month grid or scrolling wheels, Jalali, Gregorian, Hijri and Buddhist calendars, time zones and RTL. MIT licensed."
+      },
+      "fa": {
+        "title": "Datewheel: تقویم شمسی و انتخاب تاریخ برای React و Vue | اسپرکت",
+        "description": "انتخاب تاریخ، ساعت و بازه در React و Vue با TypeScript: تقویم ماهانه یا چرخ اسکرولی، تاریخ شمسی، میلادی و قمری، منطقه‌ی زمانی و راست‌به‌چپ. رایگان، با مجوز MIT."
+      }
+    },
+    "features": {
+      "en": [
+        [
+          "Calendars",
+          "Show a Jalali, Gregorian, Hijri or Buddhist date, and send your API the calendar and format it expects."
+        ],
+        [
+          "Grid or wheels",
+          "Choose a month grid or scrolling wheels, for a date, a time or a range."
+        ],
+        [
+          "Time zones",
+          "Read, show and return a date and time in three separate zones."
+        ],
+        [
+          "Day rules",
+          "Mark holidays, block days and show a price under each day."
+        ],
+        [
+          "Forms",
+          "Helpers for React Hook Form and vee-validate."
+        ],
+        [
+          "Anywhere on the page",
+          "Inline, a popover, or a bottom sheet on a small screen."
+        ]
+      ],
+      "fa": [
+        [
+          "تقویم‌ها",
+          "تاریخ شمسی، میلادی، قمری یا بودایی را نمایش دهید و همان تقویم و قالبی را که API شما می‌خواهد بفرستید."
+        ],
+        [
+          "تقویم یا چرخ",
+          "برای تاریخ، ساعت یا بازه، جدول ماه یا چرخ‌های اسکرولی را انتخاب کنید."
+        ],
+        [
+          "منطقه‌ی زمانی",
+          "ورودی، نمایش و خروجی می‌توانند سه منطقه‌ی زمانی جدا داشته باشند."
+        ],
+        [
+          "قاعده‌ی روزها",
+          "تعطیلات را مشخص کنید، روزها را ببندید و زیر هر روز قیمت نمایش دهید."
+        ],
+        [
+          "فرم‌ها",
+          "تابع کمکی برای React Hook Form و vee-validate."
+        ],
+        [
+          "هر جای صفحه",
+          "داخل صفحه، به شکل popover یا در صفحه‌ی کوچک از پایین."
+        ]
+      ]
+    },
+    "reliability": {
+      "en": [
+        [
+          "The day never moves",
+          "A date without a time doesn’t pass through the browser’s midnight, so no time zone can shift it."
+        ],
+        [
+          "Nowruz from 1900 to 2100",
+          "The Jalali conversion is tested against the reference dates of laravel-jalali."
+        ],
+        [
+          "Daylight saving time",
+          "A local time that doesn’t exist or repeats isn’t accepted until you choose what it means."
+        ],
+        [
+          "A size limit in the tests",
+          "Each adapter stays under 15 KiB after gzip, without its framework and CSS."
+        ]
+      ],
+      "fa": [
+        [
+          "روز جابه‌جا نمی‌شود",
+          "تاریخ بدون ساعت از نیمه‌شب مرورگر عبور نمی‌کند، پس هیچ منطقه‌ی زمانی آن را تغییر نمی‌دهد."
+        ],
+        [
+          "نوروز از ۱۹۰۰ تا ۲۱۰۰",
+          "تبدیل شمسی با تاریخ‌های مرجع laravel-jalali تست می‌شود."
+        ],
+        [
+          "تغییر ساعت تابستانی",
+          "ساعت محلی‌ای که وجود ندارد یا تکرار می‌شود، تا وقتی معنی آن را تعیین نکنید پذیرفته نمی‌شود."
+        ],
+        [
+          "سقف حجم در تست‌ها",
+          "هر آداپتور بعد از gzip و بدون فریم‌ورک و CSS کمتر از 15 KiB می‌ماند."
+        ]
+      ]
     }
   },
   {
@@ -1684,7 +1897,7 @@
     "repo": "https://github.com/spirket/tour",
     "docs": {
       "en": "https://spirket.github.io/tour/",
-      "fa": "https://spirket.github.io/tour/"
+      "fa": "https://spirket.github.io/tour/fa/"
     },
     "guide": "docs/",
     "playground": "#play",
@@ -1845,6 +2058,112 @@
           ]
         ]
       }
+    },
+    "menu": {
+      "en": "Product tours for React, Vue and JavaScript",
+      "fa": "تور راهنما برای React، Vue و جاوااسکریپت"
+    },
+    "seo": {
+      "en": {
+        "title": "Tour: interactive product tours for React and Vue | Spirket",
+        "description": "Guide users through real actions in React, Vue and plain JavaScript: interactive steps, async targets, saved progress, keyboard navigation and RTL. No dependencies. MIT licensed."
+      },
+      "fa": {
+        "title": "Tour: تور راهنمای تعاملی برای React و Vue | اسپرکت",
+        "description": "آشنا کردن کاربر با برنامه در React، Vue و جاوااسکریپت خالص: قدم‌های تعاملی، المان‌های غیرهم‌زمان، ادامه از قدم قبلی، صفحه‌کلید و راست‌به‌چپ. رایگان، با مجوز MIT."
+      }
+    },
+    "features": {
+      "en": [
+        [
+          "Real clicks",
+          "A step can wait until the user clicks the highlighted control, and the click reaches your app."
+        ],
+        [
+          "Async targets",
+          "Prepare a view before its step. The tour waits for the target to appear."
+        ],
+        [
+          "Resume",
+          "A tour can continue from the same step after the user closes it or opens another page."
+        ],
+        [
+          "One definition",
+          "The same steps work in React, Vue and plain JavaScript."
+        ],
+        [
+          "Your theme",
+          "Colors, radius and overlay, with your own text on every button."
+        ],
+        [
+          "RTL",
+          "The layout and the arrow keys follow the direction of the text."
+        ]
+      ],
+      "fa": [
+        [
+          "کلیک واقعی",
+          "قدم می‌تواند منتظر بماند تا کاربر خود دکمه را بزند. کلیک به برنامه‌ی شما هم می‌رسد."
+        ],
+        [
+          "المان غیرهم‌زمان",
+          "پیش از هر قدم صفحه را آماده کنید. تور منتظر ظاهر شدن المان می‌ماند."
+        ],
+        [
+          "ادامه از همان قدم",
+          "بعد از بستن تور یا باز شدن صفحه‌ی دیگر، تور می‌تواند از همان قدم ادامه پیدا کند."
+        ],
+        [
+          "یک تعریف",
+          "همان قدم‌ها در React، Vue و جاوااسکریپت خالص کار می‌کنند."
+        ],
+        [
+          "ظاهر دلخواه",
+          "رنگ، گردی گوشه و پس‌زمینه، با متن دلخواه برای هر دکمه."
+        ],
+        [
+          "راست‌به‌چپ",
+          "چیدمان و کلیدهای جهت‌دار از جهت متن پیروی می‌کنند."
+        ]
+      ]
+    },
+    "reliability": {
+      "en": [
+        [
+          "No dependencies",
+          "Each entry is under 3.5 KB after gzip, without its framework, and the tests keep it there."
+        ],
+        [
+          "Keyboard and focus",
+          "Arrow keys and Escape work, and the focus goes back to where it was when the tour ends."
+        ],
+        [
+          "Text stays text",
+          "Titles and bodies are never read as HTML."
+        ],
+        [
+          "A clear end",
+          "Your app gets the reason a tour ended, such as finish, skip or a missing target."
+        ]
+      ],
+      "fa": [
+        [
+          "بدون وابستگی",
+          "هر ورودی بعد از gzip و بدون فریم‌ورک کمتر از 3.5 KB است و تست‌ها این سقف را کنترل می‌کنند."
+        ],
+        [
+          "صفحه‌کلید و فوکوس",
+          "کلیدهای جهت‌دار و Escape کار می‌کنند و بعد از پایان تور، فوکوس به جای قبلی برمی‌گردد."
+        ],
+        [
+          "متن فقط متن است",
+          "عنوان و توضیح هر قدم هیچ‌وقت به عنوان HTML خوانده نمی‌شود."
+        ],
+        [
+          "پایان مشخص",
+          "برنامه‌ی شما دلیل پایان تور را می‌گیرد، مانند کامل شدن، رد کردن یا پیدا نشدن المان."
+        ]
+      ]
     }
   }
 ]

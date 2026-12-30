@@ -56,6 +56,7 @@
       },
       "package": {
         "languages": "Languages",
+        "adapters": "Entry points",
         "license": "License",
         "requires": "Works with",
         "reliability": "Reliability",
@@ -310,6 +311,7 @@
       },
       "package": {
         "languages": "زبان‌ها",
+        "adapters": "ورودی‌ها",
         "license": "مجوز",
         "requires": "سازگار با",
         "reliability": "اطمینان‌پذیری",
