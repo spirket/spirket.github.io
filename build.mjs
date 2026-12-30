@@ -65,6 +65,15 @@ const cycle = '<svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" str
 
 // Pictures that a package can ask for by name with "picture" in packages.json.
 const pictures = {
+  tour: (t, pkg) => {
+    const fa = t === site.text.fa;
+    return `<a class="block rounded-3xl bg-white p-6 text-slate-900" href="${pkg.docs.en}#play">
+      <span class="flex items-center gap-4 text-sm font-bold"><span dir="ltr">2 / 3</span><span class="h-1 grow rounded-full bg-slate-200"><span class="block h-full w-2/3 rounded-full bg-blue-700"></span></span></span>
+      <strong class="mt-6 block text-2xl">${fa ? 'مسیر پیاده‌روی' : 'Follow the blue line'}</strong>
+      <span class="mt-2 block">${fa ? 'برای امتحان کردن راهنمای تعاملی، نقشه را باز کنید.' : 'Open the map and click Route to advance the tour.'}</span>
+      <span class="mt-6 inline-block rounded-xl bg-blue-700 px-5 py-3 font-bold text-white">${fa ? 'باز کردن نقشه ←' : 'Try the map →'}</span>
+    </a>`;
+  },
   datewheel: (t, pkg) => {
     const fa = t === site.text.fa;
     const lang = fa ? 'fa' : 'en';

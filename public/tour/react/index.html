@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · Spirket Tour</title><link rel="canonical" href="https://spirket.github.io/tour/react/"><meta name="description" content="Use the shared guide.ts from Getting started. Start after mounting. The adapter captures the initial options and cleans up on unmount."><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../page.css"></head>
+<body><header><a class="brand" href="../"><img src="../mark.svg" width="34" alt="">Spirket Tour</a><nav><a href="../#play">Playground</a><a href="../docs/">Docs</a><a href="../api/">API</a><a href="https://www.npmjs.com/package/@spirket/tour">npm</a><a href="https://github.com/spirket/tour">GitHub</a></nav></header>
+<main class="manual"><nav aria-label="Documentation"><b>Installation</b><a href="../docs/" >Getting started</a><b>Frameworks</b><a href="../react/" aria-current="page">React</a><a href="../vue/" >Vue</a><a href="../javascript/" >JavaScript</a><b>Guides</b><a href="../interactive/" >Interactive steps</a><a href="../customization/" >Theme and RTL</a><a href="../api/" >API reference</a></nav><div><h1>React</h1><p>Use the shared guide.ts from Getting started. Start after mounting. The adapter captures the initial options and cleans up on unmount.</p><pre><code>'use client'
+import { useTour } from '@spirket/tour/react'
+import { guide } from './guide'
+
+export function Guide() {
+  const tour = useTour(guide)
+  return &lt;&gt;
+    &lt;button onClick={() =&gt; tour.start()}&gt;Start tour&lt;/button&gt;
+    &lt;button id="save"&gt;Save&lt;/button&gt;
+  &lt;/&gt;
+}</code></pre><h2>Shared guide.ts</h2><pre><code>// guide.ts
+import type { TourOptions } from '@spirket/tour'
+import '@spirket/tour/style.css'
+
+export const guide: TourOptions = {
+  storageKey: 'onboarding-v1',
+  steps: [
+    { title: 'Welcome', body: 'Let’s save your first place.' },
+    { target: '#save', title: 'Save a place', advanceOnClick: true, side: 'top' }
+  ]
+}</code></pre><a class="continue" href="../vue/">Vue →</a></div></main></body></html>

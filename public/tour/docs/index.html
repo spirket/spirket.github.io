@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Getting started · Spirket Tour</title><link rel="canonical" href="https://spirket.github.io/tour/docs/"><meta name="description" content="Build your first guided product tour. Install the package and share a step definition across React, Vue and plain JavaScript."><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../page.css"></head>
+<body><header><a class="brand" href="../"><img src="../mark.svg" width="34" alt="">Spirket Tour</a><nav><a href="../#play">Playground</a><a href="../docs/">Docs</a><a href="../api/">API</a><a href="https://www.npmjs.com/package/@spirket/tour">npm</a><a href="https://github.com/spirket/tour">GitHub</a></nav></header>
+<main class="manual"><nav aria-label="Documentation"><b>Installation</b><a href="../docs/" aria-current="page">Getting started</a><b>Frameworks</b><a href="../react/" >React</a><a href="../vue/" >Vue</a><a href="../javascript/" >JavaScript</a><b>Guides</b><a href="../interactive/" >Interactive steps</a><a href="../customization/" >Theme and RTL</a><a href="../api/" >API reference</a></nav><div><h1>Getting started</h1><p>Build your first guided product tour. Install the package and share a step definition across React, Vue and plain JavaScript.</p><pre><code>npm install @spirket/tour
+pnpm add @spirket/tour
+yarn add @spirket/tour
+bun add @spirket/tour</code></pre><h2>Define the steps</h2><p>Create guide.ts next to your component. The first step introduces the task. The second waits for Save.</p><pre><code>// guide.ts
+import type { TourOptions } from '@spirket/tour'
+import '@spirket/tour/style.css'
+
+export const guide: TourOptions = {
+  storageKey: 'onboarding-v1',
+  steps: [
+    { title: 'Welcome', body: 'Let’s save your first place.' },
+    { target: '#save', title: 'Save a place', advanceOnClick: true, side: 'top' }
+  ]
+}</code></pre><a class="continue" href="../react/">React →</a></div></main></body></html>

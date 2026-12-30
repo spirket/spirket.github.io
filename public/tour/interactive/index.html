@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Interactive steps · Spirket Tour</title><link rel="canonical" href="https://spirket.github.io/tour/interactive/"><meta name="description" content="Mix guided explanations with real actions. In the playground, check Route and leave Search unchecked to try both behaviors."><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../page.css"></head>
+<body><header><a class="brand" href="../"><img src="../mark.svg" width="34" alt="">Spirket Tour</a><nav><a href="../#play">Playground</a><a href="../docs/">Docs</a><a href="../api/">API</a><a href="https://www.npmjs.com/package/@spirket/tour">npm</a><a href="https://github.com/spirket/tour">GitHub</a></nav></header>
+<main class="manual"><nav aria-label="Documentation"><b>Installation</b><a href="../docs/" >Getting started</a><b>Frameworks</b><a href="../react/" >React</a><a href="../vue/" >Vue</a><a href="../javascript/" >JavaScript</a><b>Guides</b><a href="../interactive/" aria-current="page">Interactive steps</a><a href="../customization/" >Theme and RTL</a><a href="../api/" >API reference</a></nav><div><h1>Interactive steps</h1><p>Mix guided explanations with real actions. In the playground, check Route and leave Search unchecked to try both behaviors.</p><pre><code>// guide.ts
+import type { TourOptions } from '@spirket/tour'
+import '@spirket/tour/style.css'
+
+export const guide: TourOptions = {
+  storageKey: 'onboarding-v1',
+  steps: [
+    { title: 'Welcome', body: 'Let’s save your first place.' },
+    { target: '#save', title: 'Save a place', advanceOnClick: true, side: 'top' }
+  ]
+}</code></pre><p>Set <code>advanceOnClick: true</code> on any step with a target. Use an enabled button or link so keyboard users can activate it. The target receives its real click, including taps and clicks on nested icons. The tour advances once after the event or finishes on the last step. Next and the arrow shortcuts are unavailable on that step. Code can still call <code>next()</code>. Use <code>labels.interact</code> for the hint. A missing target ends the tour with <code>missing</code>.</p><p>Other steps use a native modal dialog and focus Next or Finish. Escape or an outside click dismisses the tour and restores focus. Reduced motion is respected. Use modern browsers with HTMLDialogElement and inert support. For links that load a new document, use storageKey and resume on the destination page with explicit step routing.</p><h2>Wait for new content</h2><p>If a click opens a menu, put the menu item in the next step. Tour waits for that target to appear. Use before for async preparation and honor its abort signal.</p><pre>{ target: '#members', title: 'Choose a member',
+  before: async signal =&gt; { await loadMembers(signal) } }</pre><a class="continue" href="../customization/">Theme and RTL →</a></div></main></body></html>

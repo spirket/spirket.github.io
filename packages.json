@@ -1670,5 +1670,181 @@
         ]
       }
     }
+  },
+  {
+    "name": "tour",
+    "sitemap": "https://spirket.github.io/tour/sitemap.xml",
+    "ecosystem": "javascript",
+    "short": {
+      "en": "Tour",
+      "fa": "تور"
+    },
+    "featured": true,
+    "license": "MIT",
+    "repo": "https://github.com/spirket/tour",
+    "docs": {
+      "en": "https://spirket.github.io/tour/",
+      "fa": "https://spirket.github.io/tour/"
+    },
+    "guide": "docs/",
+    "playground": "#play",
+    "picture": "tour",
+    "heading": {
+      "en": "Interactive product tours for React and Vue",
+      "fa": "راهنمای تعاملی محصول برای React و Vue"
+    },
+    "summary": {
+      "en": "Guide users through real actions. Highlight a control and advance when they click it, or use Next for an explanation. Supports async targets, keyboard navigation and RTL.",
+      "fa": "کاربر را مرحله‌به‌مرحله راهنمایی کنید. برای هر مرحله مشخص کنید که با کلیک روی عنصر برجسته یا با دکمهٔ بعدی ادامه پیدا کند. از عناصر پویا، صفحه‌کلید و راست‌به‌چپ پشتیبانی می‌کند."
+    },
+    "keywords": {
+      "en": "onboarding TypeScript guided tour spotlight walkthrough RTL",
+      "fa": "آموزش تعاملی تور محصول تایپ اسکریپت راهنمای مرحله‌ای"
+    },
+    "requires": {
+      "en": "JavaScript, React 18+ or Vue 3.5+",
+      "fa": "جاوااسکریپت، React 18 به بالا یا Vue 3.5 به بالا"
+    },
+    "install": {
+      "React": {
+        "command": "npm install @spirket/tour",
+        "registry": [
+          "npm",
+          "https://www.npmjs.com/package/@spirket/tour"
+        ],
+        "code": [
+          [
+            "import { useTour } from '@spirket/tour/react'",
+            ""
+          ],
+          [
+            "import '@spirket/tour/style.css'",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "export function Help() {",
+            ""
+          ],
+          [
+            "  const tour = useTour({",
+            ""
+          ],
+          [
+            "    steps: [{ target: '#save', title: 'Save',",
+            ""
+          ],
+          [
+            "      advanceOnClick: true }]",
+            ""
+          ],
+          [
+            "  })",
+            ""
+          ],
+          [
+            "  return <button onClick={() => tour.start()}>Help</button>",
+            ""
+          ],
+          [
+            "}",
+            ""
+          ]
+        ]
+      },
+      "Vue": {
+        "command": "npm install @spirket/tour",
+        "registry": [
+          "npm",
+          "https://www.npmjs.com/package/@spirket/tour"
+        ],
+        "code": [
+          [
+            "<script setup lang=\"ts\">",
+            ""
+          ],
+          [
+            "import { useTour } from '@spirket/tour/vue'",
+            ""
+          ],
+          [
+            "import '@spirket/tour/style.css'",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "const tour = useTour({",
+            ""
+          ],
+          [
+            "  steps: [{ target: '#save', title: 'Save',",
+            ""
+          ],
+          [
+            "    advanceOnClick: true }]",
+            ""
+          ],
+          [
+            "})",
+            ""
+          ],
+          [
+            "</script>",
+            ""
+          ],
+          [
+            "<template><button @click=\"tour.start()\">Help</button></template>",
+            ""
+          ]
+        ]
+      },
+      "Core": {
+        "command": "npm install @spirket/tour",
+        "registry": [
+          "npm",
+          "https://www.npmjs.com/package/@spirket/tour"
+        ],
+        "code": [
+          [
+            "import { createTour } from '@spirket/tour'",
+            ""
+          ],
+          [
+            "import '@spirket/tour/style.css'",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "const tour = createTour({",
+            ""
+          ],
+          [
+            "  steps: [{ target: '#save', title: 'Save',",
+            ""
+          ],
+          [
+            "    advanceOnClick: true }]",
+            ""
+          ],
+          [
+            "})",
+            ""
+          ],
+          [
+            "document.querySelector('#help').onclick = () => tour.start()",
+            ""
+          ]
+        ]
+      }
+    }
   }
 ]

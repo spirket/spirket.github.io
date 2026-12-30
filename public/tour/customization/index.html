@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Theme and RTL · Spirket Tour</title><link rel="canonical" href="https://spirket.github.io/tour/customization/"><meta name="description" content="Choose contrasting text and backgrounds. Set dir to rtl to reverse navigation shortcuts and supply translated labels, including the interaction hint."><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../page.css"></head>
+<body><header><a class="brand" href="../"><img src="../mark.svg" width="34" alt="">Spirket Tour</a><nav><a href="../#play">Playground</a><a href="../docs/">Docs</a><a href="../api/">API</a><a href="https://www.npmjs.com/package/@spirket/tour">npm</a><a href="https://github.com/spirket/tour">GitHub</a></nav></header>
+<main class="manual"><nav aria-label="Documentation"><b>Installation</b><a href="../docs/" >Getting started</a><b>Frameworks</b><a href="../react/" >React</a><a href="../vue/" >Vue</a><a href="../javascript/" >JavaScript</a><b>Guides</b><a href="../interactive/" >Interactive steps</a><a href="../customization/" aria-current="page">Theme and RTL</a><a href="../api/" >API reference</a></nav><div><h1>Theme and RTL</h1><p>Choose contrasting text and backgrounds. Set dir to rtl to reverse navigation shortcuts and supply translated labels, including the interaction hint.</p><pre><code>const translated: TourOptions = {
+  ...guide,
+  dir: 'rtl',
+  labels: { next: 'بعدی', back: 'قبلی', skip: 'رد کردن', finish: 'پایان', close: 'بستن', interact: 'برای ادامه روی بخش مشخص‌شده بزن.' },
+  theme: { accent: '#214f62', radius: '12px', overlay: 'rgb(9 20 40 / 60%)' },
+  steps: [
+    {
+      title: 'تنظیمات تیم',
+      target: () =&gt; document.querySelector('#members'),
+      before: async (signal) =&gt; { await loadMembers(signal) }
+    }
+  ]
+}</code></pre><a class="continue" href="../api/">API reference →</a></div></main></body></html>
