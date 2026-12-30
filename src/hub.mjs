@@ -6,7 +6,7 @@ const labels = {
   about: ['About', 'درباره'],
   contributing: ['Contributing', 'مشارکت'],
 }
-const categories = {
+export const categories = {
   laravel: ['Laravel', 'لاراول', 'Dates, URL slugs, SMS and payments for PHP, Go and Rust.', 'تاریخ، نامک، پیامک و پرداخت برای PHP و Go و Rust.'],
   javascript: ['JavaScript', 'جاوااسکریپت', 'TypeScript libraries for React, Vue and browser applications.', 'کتابخانه‌های تایپ‌اسکریپت برای React و Vue و مرورگر.'],
   ai: ['AI', 'هوش مصنوعی', 'AI SDKs and integrations.', 'ابزارها و رابط‌های هوش مصنوعی.'],

@@ -1,6 +1,6 @@
 import { resolvePackage } from './src/npm.mjs';
 // Writes the site into dist/ from site.json and packages.json. Run it with: npm run build
-import { nav, packagist, toastDemo, ecosystems, discover, hubRoutes } from './src/hub.mjs';
+import { categories, nav, packagist, toastDemo, ecosystems, discover, hubRoutes } from './src/hub.mjs';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +27,7 @@ const count = (n, t, lang) => (n === 1 ? t.catalog.one : t.catalog.many).replace
 // The pages of each package's documentation, in the groups of its own menu.
 const guides = JSON.parse(read('guides.json'));
 const glyphs = {
+  tour: '<path d="m5 3 15 11-7 1-3 6L5 3Z"/><path d="M15 5V2m3 5 3-3m-2 6h3"/>',
   toast: '<path d="M3 10 21 3l-7 18-4-7-7-4zm7 4L21 3"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   slug: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',
@@ -67,11 +68,13 @@ const cycle = '<svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" str
 const pictures = {
   tour: (t, pkg) => {
     const fa = t === site.text.fa;
-    return `<a class="block rounded-3xl bg-white p-6 text-slate-900" href="${pkg.docs.en}#play">
-      <span class="flex items-center gap-4 text-sm font-bold"><span dir="ltr">2 / 3</span><span class="h-1 grow rounded-full bg-slate-200"><span class="block h-full w-2/3 rounded-full bg-blue-700"></span></span></span>
-      <strong class="mt-6 block text-2xl">${fa ? 'مسیر پیاده‌روی' : 'Follow the blue line'}</strong>
-      <span class="mt-2 block">${fa ? 'برای امتحان کردن راهنمای تعاملی، نقشه را باز کنید.' : 'Open the map and click Route to advance the tour.'}</span>
-      <span class="mt-6 inline-block rounded-xl bg-blue-700 px-5 py-3 font-bold text-white">${fa ? 'باز کردن نقشه ←' : 'Try the map →'}</span>
+    const preview = 'https://raw.githubusercontent.com/spirket/tour/main/site/tour';
+    return `<a class="block overflow-hidden rounded-2xl bg-night" href="${pkg.docs.en}#play">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="${preview}.png">
+        <img class="block w-full" src="${preview}.gif" loading="lazy" width="660" height="522" alt="${fa ? 'تور تعاملی روی نقشه با انتخاب مسیر و ذخیرهٔ مقصد' : 'Map tour with interactive route and save controls'}">
+      </picture>
+      <span class="block px-5 py-4 font-bold text-lamp">${fa ? 'باز کردن نقشه ←' : 'Try the map →'}</span>
     </a>`;
   },
   datewheel: (t, pkg) => {
@@ -732,7 +735,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     seeAll: site.text[lang].catalog.seeAll,
     count: count(packages.length, site.text[lang], lang),
     all: `${origin}${prefix[lang]}/packages/`,
-    items: ordered(packages).slice(0, 8).map((pkg) => ({ name: pkg.name, title: pkg.short?.[lang], summary: pkg.menu?.[lang] ?? pkg.summary[lang], glyph: drawing(pkg), href: `${origin}${packagePath(pkg, lang)}` })),
+    search: lang === 'fa' ? 'جست‌وجوی پکیج‌ها' : 'Search packages',
+    empty: lang === 'fa' ? 'پکیجی پیدا نشد' : 'No packages found',
+    items: ordered(packages).map((pkg) => ({ group: categories[pkg.ecosystem]?.[lang === 'fa' ? 1 : 0] ?? pkg.ecosystem, ecosystem: pkg.ecosystem, name: pkg.name, title: pkg.short?.[lang], summary: pkg.menu?.[lang] ?? pkg.summary[lang], glyph: drawing(pkg), href: `${origin}${packagePath(pkg, lang)}` })),
   }]));
   writeFileSync(new URL('assets/packages-menu.js', dist), readFileSync(new URL('src/packages-menu.js', root), 'utf8').replace('__DATA__', () => JSON.stringify(menu)));
   // Files in public/ are served from the root as they are, such as the file that proves the site to Google.
