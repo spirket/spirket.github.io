@@ -17,7 +17,7 @@
     button svg { inline-size: .75em; block-size: .75em; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .15s; }
     button[aria-expanded="true"] svg { transform: rotate(180deg); }
     :focus-visible { outline: 2px solid var(--sp-accent, #ff9d45); outline-offset: 3px; border-radius: 4px; }
-    .panel { position: absolute; inset-block-start: calc(100% + .5rem); z-index: 50; inline-size: min(35rem, 100vw - 1.5rem); max-block-size: min(25rem, 100dvh - 6rem); display: flex; flex-direction: column; border: 1px solid var(--sp-line, #2c3037); border-radius: .75rem; background: var(--sp-panel, #15171b); color: var(--sp-ink, #f6e3c5); box-shadow: 0 1.5rem 3rem -1rem #000c; overflow: hidden; text-align: start; font-size: 1rem; font-weight: 400; line-height: 1.5; animation: open .14s ease-out; }
+    .panel { position: absolute; inset-block-start: calc(100% + .5rem); z-index: 50; inline-size: min(62rem, 100vw - 1.5rem); max-block-size: calc(100dvh - 6rem); display: flex; flex-direction: column; border: 1px solid var(--sp-line, #2c3037); border-radius: .75rem; background: var(--sp-panel, #15171b); color: var(--sp-ink, #f6e3c5); box-shadow: 0 1.5rem 3rem -1rem #000c; overflow: hidden; text-align: start; font-size: 1rem; font-weight: 400; line-height: 1.5; animation: open .14s ease-out; }
     .panel[hidden] { display: none; }
     @keyframes open { from { opacity: 0; transform: translateY(-.35rem); } }
     [hidden] {display:none!important}
@@ -25,13 +25,19 @@
     .search:focus-within {box-shadow:inset 0 -2px var(--sp-accent,#ff9d45)}
     input {flex:1;min-width:0;background:none;color:var(--sp-ink,#f6e3c5);padding:0;border:0;font:inherit;line-height:2;outline:none!important}
     input::placeholder {color:inherit;opacity:.65}
-    .groups {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));align-content:start;min-height:0;gap:1rem;padding:.75rem;overflow:auto;overscroll-behavior:contain}
-    section {min-width:0}
-    h3 {display:flex;align-items:center;gap:.5rem;color:var(--sp-accent,#ff9d45);margin:0;padding:.3rem .6rem .5rem;font-size:.88rem;font-weight:700}
+    .groups {min-height:0;padding:0 .75rem .75rem;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--sp-line,#2c3037) transparent}
+    .groups.more {mask-image:linear-gradient(#000 calc(100% - 3rem),transparent)}
+    section + section {margin-block-start:.35rem}
+    h3 {position:sticky;inset-block-start:0;z-index:1;display:flex;align-items:baseline;gap:.5rem;background:var(--sp-panel,#15171b);color:var(--sp-accent,#ff9d45);margin:0;padding:.85rem .65rem .4rem;font-size:.88rem;font-weight:700}
     h3 span {color:var(--sp-quiet,#a4a9b2);font-size:.8rem;font-weight:500}
-    ul {margin:0;padding:0;list-style:none}
-    li a {display:flex;align-items:center;gap:.75rem;min-height:2.75rem;padding:.4rem .6rem;color:inherit;text-decoration:none;border-radius:.5rem;font-weight:600;overflow-wrap:anywhere}
-    .empty {grid-column:1/-1;text-align:center;padding:1rem;color:var(--sp-quiet,#a4a9b2)}
+    ul {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr));gap:.15rem .25rem;margin:0;padding:0;list-style:none}
+    li {min-width:0}
+    li a {display:flex;align-items:flex-start;gap:.75rem;height:100%;padding:.5rem .65rem;color:inherit;text-decoration:none;border-radius:.5rem;scroll-margin-block:3.25rem}
+    li a > span {min-width:0}
+    li svg {margin-block-start:.15rem}
+    .title {display:block;font-weight:600;overflow-wrap:anywhere}
+    .summary {display:block;color:var(--sp-quiet,#a4a9b2);font-size:.84rem;line-height:1.45}
+    .empty {text-align:center;padding:1.75rem 1rem;color:var(--sp-quiet,#a4a9b2)}
     .search svg, li svg { flex:none;inline-size: 1.25rem; block-size: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--sp-quiet, #a4a9b2); transition: color .12s; }
     li a:hover, li a:focus-visible { background: var(--sp-hover, #2c3037); }
     li a:focus-visible { outline-offset: -2px; }
@@ -42,6 +48,9 @@
     .all span { font-weight: 400; opacity: .8; }
     @media (prefers-reduced-motion: reduce) { .panel { animation: none; } button, svg, li a { transition: none; } }
   `;
+
+  // Arabic letters, half-spaces, and spaces must not hide a Persian name from the search.
+  const plain = (text) => String(text).toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\s\u200c-]+/g, '');
 
   const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -72,10 +81,10 @@
               <section>
                 <h3>${escape(group)} <span>${items.length.toLocaleString(lang)}</span></h3>
                 <ul>${items.map(item => `
-                  <li data-query="${escape([group,item.ecosystem,item.name,item.title,item.summary].join(' ').toLowerCase())}">
+                  <li data-query="${escape(plain([group, item.ecosystem, item.name, item.title, item.summary].join('|')))}">
                     <a href="${escape(item.href)}" title="${escape(item.name)}"${item.name === current ? ' aria-current="page"' : ''}>
                       <svg viewBox="0 0 24 24" aria-hidden="true">${item.glyph}</svg>
-                      <span class="title">${escape(item.title ?? item.name)}</span>
+                      <span><span class="title">${escape(item.title ?? item.name)}</span><span class="summary">${escape(item.summary)}</span></span>
                     </a>
                   </li>`).join('')}</ul>
               </section>`).join('')}
@@ -88,8 +97,12 @@
       const panel = root.querySelector('.panel');
       const input = panel.querySelector('input');
       const links = () => [...panel.querySelectorAll('li:not([hidden]) a, .all')];
+      const groupList = panel.querySelector('.groups');
+      // The last rows fade while there is more below them.
+      const fade = () => groupList.classList.toggle('more', groupList.scrollHeight - groupList.scrollTop - groupList.clientHeight > 4);
+      groupList.addEventListener('scroll', fade, { passive: true });
       const filter = () => {
-        const query = input.value.toLowerCase().trim();
+        const query = plain(input.value);
         for (const row of panel.querySelectorAll('li')) row.hidden = !row.dataset.query.includes(query);
         for (const section of panel.querySelectorAll('section')) {
           const n = section.querySelectorAll('li:not([hidden])').length;
@@ -97,19 +110,25 @@
           section.querySelector('h3 span').textContent = n.toLocaleString(lang);
         }
         panel.querySelector('.empty').hidden = links().length > 1;
-        panel.querySelector('.groups').scrollTop = 0;
+        groupList.scrollTop = 0;
+        fade();
       };
       input.addEventListener('input', filter);
 
       const place = () => {
-        // The panel starts under the word, and moves only as far as it must to stay on the screen.
+        // The panel starts under the word, moves only as far as it must to stay on the screen, and ends above the bottom of it.
         panel.style.left = '0px';
         const host = this.getBoundingClientRect();
         const width = panel.offsetWidth;
         const edge = 12;
-        const wanted = t.dir === 'rtl' ? host.right - width : host.left;
-        const left = Math.max(edge, Math.min(wanted, document.documentElement.clientWidth - width - edge));
+        const screen = document.documentElement.clientWidth;
+        // It lines up with the end of the navigation when there is room for that.
+        const nav = (this.closest('nav') ?? this).getBoundingClientRect();
+        const wanted = t.dir === 'rtl' ? Math.max(host.right - width, nav.left) : Math.min(host.left, nav.right - width);
+        const left = Math.max(edge, Math.min(wanted, screen - width - edge));
         panel.style.left = `${left - host.left}px`;
+        panel.style.maxHeight = `${Math.max(240, innerHeight - host.bottom - 8 - edge)}px`;
+        fade();
       };
       const close = (focus) => {
         if (panel.hidden) return;
@@ -125,13 +144,33 @@
         place();
       };
 
-      button.addEventListener('click', () => (panel.hidden ? open() : close()));
+      button.addEventListener('click', () => {
+        if (!panel.hidden) return close();
+        open();
+        // On a touch screen this would open the keyboard over the list.
+        if (matchMedia('(hover: hover) and (pointer: fine)').matches) input.focus({ preventScroll: true });
+      });
       button.addEventListener('keydown', (event) => {
         if (event.key !== 'ArrowDown') return;
         event.preventDefault();
         open();
         links()[0].focus();
       });
+      // The link above or below in the grid: the nearest row first, then the nearest column. -1 is the search box.
+      const beside = (all, at, step) => {
+        if (at < 0) return step > 0 ? 0 : -1;
+        const from = all[at].getBoundingClientRect();
+        let best = step > 0 ? at : -1;
+        let least = Infinity;
+        const start = t.dir === 'rtl' ? 'right' : 'left';
+        all.forEach((item, i) => {
+          const box = item.getBoundingClientRect();
+          const down = (box.top - from.top) * step;
+          const far = down * 1000 + Math.abs(box[start] - from[start]);
+          if (down > 1 && far < least) [best, least] = [i, far];
+        });
+        return best;
+      };
       panel.addEventListener('keydown', (event) => {
         const all = links();
         if (root.activeElement === input) {
@@ -139,10 +178,11 @@
           if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
         }
         const at = all.indexOf(root.activeElement);
-        const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: all.length - 1 }[event.key];
+        const forward = t.dir === 'rtl' ? -1 : 1;
+        const to = { ArrowDown: beside(all, at, 1), ArrowUp: beside(all, at, -1), ArrowRight: at + forward, ArrowLeft: at - forward, Home: 0, End: all.length - 1 }[event.key];
         if (to === undefined) return;
         event.preventDefault();
-        if (to < 0) (at === 0 ? input : button).focus();
+        if (to < 0) (at < 0 ? button : input).focus();
         else all[Math.min(to, all.length - 1)].focus();
       });
       this.addEventListener('keydown', (event) => {
