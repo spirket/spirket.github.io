@@ -399,3 +399,19 @@ document.querySelectorAll('[data-managers]').forEach(group => {
     });
   });
 });
+
+// In a post, one choice of language holds for all its examples.
+document.querySelectorAll('.post').forEach(post => {
+  const tabs = [...post.querySelectorAll('.post-tabs [role=tab]')];
+  let busy = false;
+  post.addEventListener('click', ({ target }) => {
+    const tab = target.closest('.post-tabs [role=tab]');
+    if (!tab || busy) return;
+    const top = tab.getBoundingClientRect().top;
+    busy = true;
+    tabs.filter(other => other !== tab && other.textContent === tab.textContent).forEach(other => other.click());
+    busy = false;
+    // The examples above can change their height, and the chosen one must stay under the pointer.
+    scrollBy({ top: tab.getBoundingClientRect().top - top, behavior: 'instant' });
+  });
+});

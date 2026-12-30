@@ -30,6 +30,15 @@ Add an entry to `packages.json` and push to `main`. The site publishes itself, a
 - `"featured": true` also shows the package's panel on the home page.
 - `picture` is optional. `"calendar"` shows the tear-off Jalali calendar. The pictures are in `build.mjs`.
 
+## Add a blog post
+
+A post that introduces a package is two Markdown files, `src/blog/introducing-<package>.en.md` and `.fa.md`, with the same sections and examples. The build finds them by the package's name and adds them to the blog and the sitemap.
+
+- The lines between the two `---` are the package, the date, the title and the lead.
+- Code blocks that follow each other are one example in several languages, and become tabs.
+- `{{demo}}` shows the package's picture, and `{{supports}}` the logos of the services that it works with.
+- `docs:install/` links to a page of the package's docs in the same language, and `post:<slug>` to another post.
+
 ## Build it on your computer
 
 Node 22 or newer:

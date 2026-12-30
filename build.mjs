@@ -252,6 +252,18 @@ const install = (pkg, t) => {
           </div>`;
 };
 
+// The picture of a package on its stage: in its panel, and in the post that introduces it.
+const stage = (pkg, lang, place = '') => {
+  const t = site.text[lang];
+  return `
+        <div class="${place} ${pkg.picture === 'datewheel' ? '' : 'stage rounded-3xl px-5 py-7 ring-1 ring-foam/12 sm:px-7 sm:py-8'}">${pictures[pkg.picture](t, pkg)}${pkg.picture === 'calendar' ? `
+          <dl class="mx-auto mt-7 grid max-w-[340px] grid-cols-2 gap-6 border-t border-foam/15 pt-6" aria-live="polite">
+            <div><dt class="text-sm text-foam">${escape(t.calendar.page)}</dt><dd class="mt-1 text-lg font-bold"><bdi data-page lang="fa"></bdi></dd></div>
+            <div><dt class="text-sm text-foam">${escape(t.calendar.database)}</dt><dd class="mt-1 font-mono text-lg font-bold tabular-nums rtl:text-right" data-database dir="ltr"></dd></div>
+          </dl>` : ''}
+        </div>`;
+};
+
 // The panel of one package: on the home page for a featured package, and at the top of its own page.
 const panel = (pkg, lang, own) => {
   const t = site.text[lang];
@@ -284,13 +296,7 @@ const panel = (pkg, lang, own) => {
             <a class="${ghost} max-sm:flex-1" href="${escape(registry)}" dir="ltr">npm ↗</a>` : ''}${pkg.app && pkg.docs ? `
             <a class="${ghost} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.app)}">${escape(t.app)}</a>` : ''}
           </p>
-        </div>${pkg.picture ? `
-        <div class="max-lg:order-4 max-lg:mt-10 ${pkg.picture === 'datewheel' ? '' : 'stage rounded-3xl px-5 py-7 ring-1 ring-foam/12 sm:px-7 sm:py-8'}">${pictures[pkg.picture](t, pkg)}${pkg.picture === 'calendar' ? `
-          <dl class="mx-auto mt-7 grid max-w-[340px] grid-cols-2 gap-6 border-t border-foam/15 pt-6" aria-live="polite">
-            <div><dt class="text-sm text-foam">${escape(t.calendar.page)}</dt><dd class="mt-1 text-lg font-bold"><bdi data-page lang="fa"></bdi></dd></div>
-            <div><dt class="text-sm text-foam">${escape(t.calendar.database)}</dt><dd class="mt-1 font-mono text-lg font-bold tabular-nums rtl:text-right" data-database dir="ltr"></dd></div>
-          </dl>` : ''}
-        </div>` : ''}
+        </div>${pkg.picture ? stage(pkg, lang, 'max-lg:order-4 max-lg:mt-10') : ''}
       </div>${pkg.features ? `
       <dl class="shell grid gap-3 pb-20 sm:grid-cols-2 ${pkg.features[lang].length > 4 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'} lg:pb-24">${each(pkg.features[lang], ([term, text]) => `
         <div class="${facet}"><dt class="poster text-[28px] text-pine">${escape(term)}</dt><dd class="mt-3 leading-relaxed text-[#b9bdc5]">${escape(text).replace(/(^|\s)(-\d+)/g, '$1<bdi dir="ltr">$2</bdi>')}</dd></div>`)}
@@ -637,7 +643,7 @@ export const routes = (pkgs = packages) => [
       { '@type': 'ItemList', numberOfItems: pkgs.length, itemListElement: ordered(pkgs).map((pkg, i) => ({ '@type': 'ListItem', position: i + 1, name: pkg.name, url: origin + packagePath(pkg, lang) })) },
     ],
   },
-  ...hubRoutes(pkgs,{cards,escape,site}),
+  ...hubRoutes(pkgs,{cards,escape,site,glyph,stage}),
   ...pkgs.map((pkg) => ({
     path: `/packages/${pkg.name}/`,
     pkg,
