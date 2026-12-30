@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: m-negahi/toast-fly
-          ref: 631900ef98936fa6fbb73d3412246ebb19e2e5e5
+          ref: fd52f06846763d4e5e99726a795023a5e46dd140
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:

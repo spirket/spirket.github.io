@@ -244,6 +244,8 @@ const install = (pkg, t) => {
 const panel = (pkg, lang, own) => {
   const t = site.text[lang];
   const h = own ? 'h1' : 'h2';
+  const js = pkg.ecosystem === 'javascript';
+  const registry = js && Object.values(pkg.install).find(entry => entry.registry[0] === 'npm')?.registry[1];
   return `
     <article class="relative overflow-hidden ${glow}" data-package${own ? '' : ` id="${escape(pkg.name)}" data-shown`}>${own ? `
       <nav class="shell pt-8" aria-label="${escape(t.package.breadcrumb)}">
@@ -265,7 +267,9 @@ const panel = (pkg, lang, own) => {
           <p class="mt-8 flex flex-wrap items-center gap-3 max-lg:order-3">${pkg.docs ? `
             <a class="${primary} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.guide ?? 'install/')}">${escape(t.docs)}</a>` : ''}${own ? '' : `
             <a class="${ghost} max-sm:flex-1" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
-            <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo ?? pkg.docs[lang])}">${escape(pkg.repo ? t.source : pkg.short[lang])}</a>${pkg.app && pkg.docs ? `
+            ${js ? `<a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs[lang])}#play">${lang === 'fa' ? 'آزمایشگاه' : 'Playground'}</a>` : ''}
+            <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo ?? pkg.docs[lang])}">${js ? 'GitHub' : escape(pkg.repo ? t.source : pkg.short[lang])}</a>${registry ? `
+            <a class="${ghost} max-sm:flex-1" href="${escape(registry)}" dir="ltr">npm ↗</a>` : ''}${pkg.app && pkg.docs ? `
             <a class="${ghost} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.app)}">${escape(t.app)}</a>` : ''}
           </p>
         </div>${pkg.picture ? `
