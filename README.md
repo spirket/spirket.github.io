@@ -25,7 +25,7 @@ Add an entry to `packages.json` and push to `main`. The site publishes itself, a
 - `sitemap` is optional: the address of the sitemap of the package's own docs. It is listed in `robots.txt`.
 - `keywords` are extra words that the catalog search finds, in each language.
 - `seo` is the page's title and description for search engines, in each language. Without it, the name and the summary are used.
-- `menu` is the short line under the package in the Packages menu, in each language. Keep it under about 45 characters. Without it, the summary is used and cut to one line.
+- `menu` is the short line under the package in the Packages menu, in each language. Keep it under about 40 characters, so that it fits on one line. Without it, the summary is used.
 - `license`, `requires`, `features` and `reliability` fill the package's page.
 - `"featured": true` also shows the package's panel on the home page.
 - `picture` is optional. `"calendar"` shows the tear-off Jalali calendar. The pictures are in `build.mjs`.
@@ -64,7 +64,7 @@ A file in `public/` is copied to the root of the site unchanged. `googlef1c368d6
 <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
 ```
 
-The link inside is what shows if the file doesn't load. The menu groups the packages by ecosystem, has a search box, and links to all of them.
+The link inside is what shows if the file doesn't load. The menu groups the packages by ecosystem in up to three columns, with the `menu` line under each name and a search box. It never gets taller than the screen: when there are more packages than fit, the list scrolls inside it.
 
 ## npm availability
 

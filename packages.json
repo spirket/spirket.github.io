@@ -207,7 +207,7 @@
       "fa": "تاریخ شمسی در لاراول"
     },
     "menu": {
-      "en": "Persian calendar in models, forms, and queries",
+      "en": "Persian calendar in models and forms",
       "fa": "تاریخ شمسی در مدل، فرم و کوئری"
     },
     "short": {
@@ -733,7 +733,7 @@
       ]
     },
     "menu": {
-      "en": "SMS through Iranian providers, with failover",
+      "en": "Iranian SMS providers, with failover",
       "fa": "سرویس‌های ایرانی، با جایگزین خودکار"
     },
     "short": {
@@ -2060,7 +2060,7 @@
       }
     },
     "menu": {
-      "en": "Product tours for React, Vue and JavaScript",
+      "en": "Tours for React, Vue and JavaScript",
       "fa": "تور راهنما برای React، Vue و جاوااسکریپت"
     },
     "seo": {
