@@ -747,15 +747,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const route of pages) for (const lang of languages) write(`${prefix[lang].slice(1)}${route.path}index.html`.replace(/^\//, ''), page(route, lang));
   write('404.html', head({ lang: 'en', title: `${site.text.en.notFound.title} | ${site.text.en.brand}`, description: site.text.en.notFound.text, url: `${origin}/404.html`, index: false }) + header('en', '/') + missing() + footer('en', packages) + foot);
 
-  const today = new Date().toISOString().slice(0, 10);
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${pages.flatMap((route) => languages.map((lang) => `  <url>
     <loc>${origin}${prefix[lang]}${route.path}</loc>
-    <lastmod>${today}</lastmod>
 ${[...languages.map((l) => [l, l]), ['x-default', 'en']].map(([code, l]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${origin}${prefix[l]}${route.path}"/>`).join('\n')}
   </url>`)).join('\n')}
-${packages.filter(pkg => pkg.playground && pkg.docs.en.startsWith(origin + '/')).map(pkg => `  <url><loc>${escape(pkg.docs.en)}</loc></url>`).join('\n')}
+${packages.filter(pkg => pkg.playground && !pkg.sitemap && pkg.docs.en.startsWith(origin + '/')).map(pkg => `  <url><loc>${escape(pkg.docs.en)}</loc></url>`).join('\n')}
 </urlset>
 `);
   write('robots.txt', `User-agent: *\nAllow: /\n\n${[`${origin}/sitemap.xml`, ...packages.map((pkg) => pkg.sitemap).filter(Boolean)].map((url) => `Sitemap: ${url}`).join('\n')}\n`);

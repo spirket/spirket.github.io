@@ -1,8 +1,11 @@
-# Spirket website
+# Spirket — Open-source packages for Laravel, React and Vue
 
-The source of [spirket.github.io](https://spirket.github.io), which lists our open-source Laravel and JavaScript packages in English and Persian.
+Browse the [Spirket package catalog](https://spirket.github.io/packages/) in English or [Persian](https://spirket.github.io/fa/packages/). Find installation commands, documentation and interactive examples.
 
-It has a home page, a catalog at `/packages/` with search and a language filter, and a page for each package. Every page exists in both languages, with its own title, description and structured data for search engines.
+- **Laravel** — [Payment gateways and BNPL](https://spirket.github.io/laravel-pardakht/), [card-to-card payments](https://spirket.github.io/laravel-card-to-card/), [SMS delivery](https://spirket.github.io/laravel-payamak/), [Jalali dates](https://spirket.github.io/laravel-jalali/) and [Persian slugs](https://spirket.github.io/laravel-sluggable-fa/).
+- **TypeScript** — [Date and range pickers](https://spirket.github.io/datewheel/), [toast notifications](https://spirket.github.io/toast-fly/) and [guided product tours](https://spirket.github.io/tour/).
+
+The website has a home page, a catalog at `/packages/` with search and a language filter, and a page for each package. Every page exists in both languages, with its own title, description and structured data for search engines.
 
 [Documentation](https://spirket.github.io/docs/) · [Playground](https://spirket.github.io/playground/) · [Blog](https://spirket.github.io/blog/) · [Releases](https://spirket.github.io/releases/)
 
@@ -10,7 +13,7 @@ The catalog uses the `ecosystem` field to build categories. Laravel and JavaScri
 
 The central deployment builds a pinned Toast Fly revision in a separate read-only job. Update the revision after verifying a release. When the repository moves to Spirket and project Pages is live, remove the toast job and the artifact download to avoid overlapping paths.
 
-The [Datewheel site](https://spirket.github.io/datewheel/) ships from `public/datewheel/`. After publishing [Datewheel on npm](https://www.npmjs.com/package/@spirket/datewheel), copy the built playground from the [source repository](https://github.com/spirket/datewheel). Keep previous archives available for existing links. Check the [playground](https://spirket.github.io/datewheel/#play) and [docs](https://spirket.github.io/datewheel/#docs) after deployment.
+The [Datewheel site](https://spirket.github.io/datewheel/) ships from `public/datewheel/`. After publishing [Datewheel on npm](https://www.npmjs.com/package/@spirket/datewheel), copy the built playground and its `sitemap.xml` from the [source repository](https://github.com/spirket/datewheel). Keep previous archives available for existing links. Check the [playground](https://spirket.github.io/datewheel/#play) and [docs](https://spirket.github.io/datewheel/#docs) after deployment.
 
 ## Add a package
 
