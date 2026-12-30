@@ -156,12 +156,12 @@
     },
     "seo": {
       "en": {
-        "title": "laravel-jalali: Jalali (Shamsi) dates for Laravel | Spirket",
-        "description": "A Jalali (Shamsi, Persian) date package for Laravel in PHP, Go, and Rust: model fields, 19 validation rules, queries by Jalali month, and Iran’s official holidays. MIT licensed."
+        "title": "Jalali dates and Persian calendar queries for Laravel | Spirket",
+        "description": "Explore Laravel Jalali with a Shamsi calendar demo. Validate Persian dates, cast model fields and query Gregorian records by a Jalali date range."
       },
       "fa": {
-        "title": "laravel-jalali: پکیج تاریخ شمسی (جلالی) لاراول | اسپرکت",
-        "description": "پکیج تاریخ شمسی (جلالی) برای لاراول در PHP، Go و Rust: فیلد مدل، ۱۹ قانون اعتبارسنجی، کوئری بر اساس ماه شمسی و تعطیلات رسمی ایران. با مجوز MIT."
+        "title": "تقویم شمسی و جست‌وجو با تاریخ جلالی در لاراول | اسپرکت",
+        "description": "تقویم شمسی را امتحان کنید و ببینید چطور با Laravel Jalali تاریخ فرم را اعتبارسنجی کنید و روی تاریخ میلادی دیتابیس کوئری شمسی بزنید."
       }
     },
     "reliability": {
@@ -360,12 +360,12 @@
     },
     "seo": {
       "en": {
-        "title": "laravel-sluggable-fa: Persian slugs for Laravel | Spirket",
-        "description": "URL slugs from Persian (Farsi) text for Laravel in PHP, Go, and Rust: the same slug for every keyboard, Persian letters or Finglish, and unique slugs for models. MIT licensed."
+        "title": "Persian and Finglish slug generator for Laravel | Spirket",
+        "description": "Try Persian titles in the slug generator and compare Persian and Finglish URLs. Learn how Laravel Sluggable FA handles duplicate model slugs."
       },
       "fa": {
-        "title": "laravel-sluggable-fa: پکیج اسلاگ فارسی لاراول | اسپرکت",
-        "description": "ساخت اسلاگ از متن فارسی برای لاراول در PHP، Go و Rust: اسلاگ یکسان برای همه‌ی کیبوردها، حروف فارسی یا فینگلیش و اسلاگ یکتا برای مدل‌ها. با مجوز MIT."
+        "title": "تبدیل عنوان فارسی به اسلاگ فارسی یا فینگلیش | اسپرکت",
+        "description": "عنوان محصول یا مقاله را وارد کنید و خروجی فارسی و فینگلیش را ببینید. با Laravel Sluggable FA برای مدل‌های لاراول اسلاگ یکتا بسازید."
       }
     },
     "reliability": {
@@ -565,12 +565,12 @@
     },
     "seo": {
       "en": {
-        "title": "laravel-payamak: Iranian SMS for Laravel | Spirket",
-        "description": "Text messages through Kavenegar, sms.ir, Melipayamak, and 13 more Iranian providers for Laravel in PHP, Go, and Rust, with failover, templates, and a fake provider. MIT licensed."
+        "title": "Iranian SMS and OTP delivery for Laravel | Spirket",
+        "description": "Try a login code with SMS failover. See how Laravel Payamak switches between Iranian providers and how to test messages without sending a real SMS."
       },
       "fa": {
-        "title": "laravel-payamak: پکیج پیامک لاراول | اسپرکت",
-        "description": "ارسال پیامک از طریق کاوه‌نگار، sms.ir، ملی‌پیامک و ۱۳ سرویس ایرانی دیگر برای لاراول در PHP، Go و Rust، با جایگزین خودکار، پترن و سرویس fake. با مجوز MIT."
+        "title": "ارسال کد تأیید و پیامک با سرویس جایگزین در لاراول | اسپرکت",
+        "description": "در دموی Laravel Payamak ارسال کد ورود را بدون پیامک واقعی تست کنید و ببینید اگر سرویس اول خطا بدهد، سرویس جایگزین چطور وارد عمل می‌شود."
       }
     },
     "reliability": {
@@ -910,12 +910,12 @@
     },
     "seo": {
       "en": {
-        "title": "laravel-pardakht: Iranian payment gateways for Laravel | Spirket",
-        "description": "Payments through Saman, Zarinpal, Zibal, Jibit, and 20 more Iranian gateways, and buy now, pay later with Digipay, TorobPay, SnappPay, and 5 more services, for Laravel in PHP, Go, and Rust. MIT licensed."
+        "title": "Iranian payment gateways and BNPL for Laravel | Spirket",
+        "description": "Compare 24 gateways and 8 installment payment services. See how Laravel Pardakht handles redirects and verifies transactions in PHP, Go and Rust."
       },
       "fa": {
-        "title": "laravel-pardakht: پکیج درگاه پرداخت لاراول | اسپرکت",
-        "description": "پرداخت از طریق سامان، زرین‌پال، زیبال، جیبیت و ۲۰ درگاه ایرانی دیگر، و خرید اقساطی با دیجی‌پی، ترب‌پی، اسنپ‌پی و ۵ سرویس دیگر، برای لاراول در PHP، Go و Rust. با مجوز MIT."
+        "title": "مقایسه درگاه‌های پرداخت و خرید اقساطی لاراول | اسپرکت",
+        "description": "نمونه کد اتصال به ۲۴ درگاه و ۸ سرویس خرید اقساطی را ببینید و جریان پرداخت را از ثبت سفارش تا تأیید تراکنش با Laravel Pardakht دنبال کنید."
       }
     },
     "reliability": {
@@ -1369,12 +1369,12 @@
     },
     "seo": {
       "en": {
-        "title": "laravel-card-to-card: card to card payments for Laravel | Spirket",
-        "description": "Card to card payments for Laravel, confirmed automatically from the bank’s deposit SMS on the shop’s own Android phone or iPhone. A gateway for laravel-pardakht. With a JSON API, and confirmation in your own panel. MIT licensed."
+        "title": "Card-to-card payments for Laravel | Spirket",
+        "description": "Explore how Laravel Card to Card pairs an order with a deposit reported by the merchant’s phone. See the integration with Laravel Pardakht."
       },
       "fa": {
-        "title": "laravel-card-to-card: پرداخت کارت به کارت در لاراول | اسپرکت",
-        "description": "پرداخت کارت به کارت برای لاراول که بر اساس پیامک واریز بانک روی گوشی اندروید یا آیفون فروشنده، خودکار تایید می‌شود. یک درگاه برای laravel-pardakht. با API و تایید در پنل خودتان. با مجوز MIT."
+        "title": "پرداخت کارت‌به‌کارت برای فروشگاه لاراولی | اسپرکت",
+        "description": "ببینید چطور پکیج Laravel Card to Card از روی پیامک واریز بانک روی گوشی فروشنده، سفارش مربوط به پرداخت را پیدا و تأیید می‌کند."
       }
     },
     "reliability": {
@@ -1536,12 +1536,12 @@
     },
     "seo": {
       "en": {
-        "title": "Toast Fly: toast notifications for React and Vue | Spirket",
-        "description": "TypeScript toast notifications for React 18 and 19 and Vue 3.5, in RTL and LTR: queues, confirmations, promise updates, Undo and swipe to dismiss. MIT licensed."
+        "title": "Toast Fly for React and Vue — RTL toast notifications",
+        "description": "Install @spirket/toast-fly and try RTL notifications, promise updates and confirmations. Compare React and Vue examples for the same interaction."
       },
       "fa": {
-        "title": "Toast Fly: اعلان (toast) برای React و Vue | اسپرکت",
-        "description": "اعلان‌های راست‌به‌چپ و چپ‌به‌راست برای React و Vue با TypeScript: صف، پرسش تایید، به‌روزرسانی با Promise، بازگردانی و بستن با کشیدن. رایگان، با مجوز MIT."
+        "title": "نمایش اعلان راست‌به‌چپ در React و Vue | Toast Fly",
+        "description": "با Toast Fly اعلان فارسی نمایش دهید، وضعیت درخواست را در همان اعلان به‌روز کنید و از کاربر تأیید بگیرید. نمونه کد React و Vue را امتحان کنید."
       }
     },
     "features": {
@@ -1783,12 +1783,12 @@
     },
     "seo": {
       "en": {
-        "title": "Datewheel: Jalali and Gregorian date picker for React and Vue | Spirket",
-        "description": "Date, time and range pickers for React and Vue in TypeScript: a month grid or scrolling wheels, Jalali, Gregorian, Hijri and Buddhist calendars, time zones and RTL. MIT licensed."
+        "title": "Datewheel for React and Vue — Jalali date and range picker",
+        "description": "Install @spirket/datewheel and try a Persian calendar or wheel picker. Select a range in Jalali dates and send Gregorian values to your API."
       },
       "fa": {
-        "title": "Datewheel: تقویم شمسی و انتخاب تاریخ برای React و Vue | اسپرکت",
-        "description": "انتخاب تاریخ، ساعت و بازه در React و Vue با TypeScript: تقویم ماهانه یا چرخ اسکرولی، تاریخ شمسی، میلادی و قمری، منطقه‌ی زمانی و راست‌به‌چپ. رایگان، با مجوز MIT."
+        "title": "انتخابگر تاریخ شمسی و میلادی برای React و Vue | Datewheel",
+        "description": "با Datewheel در React و Vue تقویم یا انتخابگر چرخشی بسازید، تاریخ و بازه را به شمسی بگیرید و مقدار میلادی را به API بفرستید."
       }
     },
     "features": {
@@ -2065,12 +2065,12 @@
     },
     "seo": {
       "en": {
-        "title": "Tour: interactive product tours for React and Vue | Spirket",
-        "description": "Guide users through real actions in React, Vue and plain JavaScript: interactive steps, async targets, saved progress, keyboard navigation and RTL. No dependencies. MIT licensed."
+        "title": "Spirket Tour — Product onboarding for React, Vue and JS",
+        "description": "Install @spirket/tour and walk through an interactive map. Learn to highlight controls and advance a product tour when users complete a step."
       },
       "fa": {
-        "title": "Tour: تور راهنمای تعاملی برای React و Vue | اسپرکت",
-        "description": "آشنا کردن کاربر با برنامه در React، Vue و جاوااسکریپت خالص: قدم‌های تعاملی، المان‌های غیرهم‌زمان، ادامه از قدم قبلی، صفحه‌کلید و راست‌به‌چپ. رایگان، با مجوز MIT."
+        "title": "راهنمای تعاملی محصول برای React، Vue و جاوااسکریپت | Spirket Tour",
+        "description": "با Spirket Tour راهنمای مرحله‌به‌مرحله بسازید و بعد از کلیک کاربر روی هر بخش، مرحله بعد را نمایش دهید. نمونهٔ تعاملی روی نقشه را امتحان کنید."
       }
     },
     "features": {

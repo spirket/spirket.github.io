@@ -15,7 +15,7 @@
         "main": "Main"
       },
       "title": "Open-source tools for developers",
-      "intro": "Handle payments and Persian dates in Laravel. Build notifications in React and Vue. Try the examples here.",
+      "intro": "Add payments, SMS and Persian dates to Laravel. Try date pickers, toast notifications and product tours for React and Vue.",
       "see": "See the packages",
       "hull": "The wooden frame of a ship on a dark shipyard floor, lit by lamps from inside.",
       "docs": "Read the docs",
@@ -36,7 +36,7 @@
       "authorName": "Morteza Negahi",
       "seo": {
         "title": "Spirket | Open-source Laravel and JavaScript packages",
-        "description": "Handle payments and Persian dates in Laravel. Build notifications in React and Vue. Try the examples here."
+        "description": "Explore Spirket’s open-source Laravel packages and TypeScript components for React and Vue. Try live demos, read the docs and get installation commands."
       },
       "details": "Package details",
       "catalog": {
@@ -270,7 +270,7 @@
         "main": "اصلی"
       },
       "title": "ابزارهای متن‌باز برای توسعه‌دهندگان",
-      "intro": "از پرداخت و تاریخ شمسی در لاراول تا اعلان‌های React و Vue. با مثال‌های زنده شروع کنید.",
+      "intro": "به لاراول درگاه پرداخت، پیامک و تاریخ شمسی اضافه کنید. انتخابگر تاریخ، اعلان و راهنمای تعاملی را برای React و Vue امتحان کنید.",
       "see": "دیدن پکیج‌ها",
       "hull": "اسکلت چوبی یک کشتی در کارگاهی تاریک که چراغ‌ها از درون روشنش کرده‌اند.",
       "docs": "خواندن مستندات",
@@ -290,8 +290,8 @@
       "issues": "ثبت issue برای",
       "authorName": "مرتضی نگهی",
       "seo": {
-        "title": "اسپرکت | ابزارهای متن‌باز لاراول و جاوااسکریپت",
-        "description": "از پرداخت و تاریخ شمسی در لاراول تا اعلان‌های React و Vue. با مثال‌های زنده شروع کنید."
+        "title": "پکیج‌های متن‌باز لاراول، React و Vue | اسپرکت",
+        "description": "پکیج‌های اسپرکت برای پرداخت، پیامک و تاریخ شمسی در لاراول و کامپوننت‌های React و Vue را با دموی تعاملی، راهنمای نصب و نمونه کد ببینید."
       },
       "details": "جزئیات پکیج",
       "catalog": {
