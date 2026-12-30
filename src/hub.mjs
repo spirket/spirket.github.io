@@ -82,7 +82,7 @@ export function hubRoutes(pkgs,{cards,escape,site}){
   })
   const directory=(lang,mode)=>grid(pkgs.map(p=>{
     const demo = p.playground ?? (p.picture==='toast' ? 'playground/' : null)
-    const url = mode==='play' ? (demo ? p.docs[lang]+demo : base(lang)+'/#'+p.name) : p.docs[lang]+(p.guide??'install/')
+    const url = mode==='play' ? (demo ? p.docs.en+demo : base(lang)+'/#'+p.name) : p.docs[lang]+(p.guide??'install/')
     return tile(url,p.name,p.summary[lang])
   }).join(''))
   return [

@@ -1,0 +1,25 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · Spirket Tour</title><link rel="canonical" href="https://spirket.github.io/tour/fa/react/"><link rel="alternate" hreflang="en" href="https://spirket.github.io/tour/react/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/tour/fa/react/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/tour/react/"><meta name="description" content="از فایل مشترک guide.ts در صفحه‌ی «شروع کار» استفاده کنید. تور را با useTour در React و بعد از mount شروع کنید. آداپتور گزینه‌ها را یک بار در شروع می‌خواند و هنگام unmount تور را پاک می‌کند."><link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../page.css"><script src="https://spirket.github.io/assets/packages-menu.js" defer></script></head>
+<body><header><div class="names"><a class="by" href="https://spirket.github.io/fa/">Spirket</a><a class="brand" href="../../"><img src="../../mark.svg" width="34" alt="">Tour</a></div><nav><a href="../../#play">آزمایشگاه</a><a href="../docs/">مستندات</a><a href="../api/">API</a><a href="https://www.npmjs.com/package/@spirket/tour">npm</a><a href="https://github.com/spirket/tour">GitHub</a><spirket-packages lang="fa" current="tour"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a lang="en" hreflang="en" href="../../react/">English</a></nav></header>
+<main class="manual"><nav aria-label="مستندات"><b>نصب</b><a href="../docs/">شروع کار</a><b>فریم‌ورک‌ها</b><a href="../react/" aria-current="page">React</a><a href="../vue/">Vue</a><a href="../javascript/">JavaScript</a><b>راهنماها</b><a href="../interactive/">قدم‌های تعاملی</a><a href="../customization/">ظاهر و راست‌به‌چپ</a><a href="../api/">مرجع API</a></nav><div><h1>React</h1><p>از فایل مشترک guide.ts در صفحه‌ی «شروع کار» استفاده کنید. تور را با useTour در React و بعد از mount شروع کنید. آداپتور گزینه‌ها را یک بار در شروع می‌خواند و هنگام unmount تور را پاک می‌کند.</p><pre dir="ltr"><code>'use client'
+import { useTour } from '@spirket/tour/react'
+import { guide } from './guide'
+
+export function Guide() {
+  const tour = useTour(guide)
+  return &lt;&gt;
+    &lt;button onClick={() =&gt; tour.start()}&gt;شروع راهنما&lt;/button&gt;
+    &lt;button id="save"&gt;ذخیره&lt;/button&gt;
+  &lt;/&gt;
+}</code></pre><h2>فایل مشترک guide.ts</h2><pre dir="ltr"><code>// guide.ts
+import type { TourOptions } from '@spirket/tour'
+import '@spirket/tour/style.css'
+
+export const guide: TourOptions = {
+  dir: 'rtl',
+  storageKey: 'onboarding-v1',
+  labels: { next: 'بعدی', back: 'قبلی', skip: 'رد کردن', finish: 'پایان', close: 'بستن', interact: 'برای ادامه، بخش مشخص‌شده را بزنید.' },
+  steps: [
+    { title: 'خوش آمدید', body: 'اولین مکان خود را ذخیره کنید.' },
+    { target: '#save', title: 'ذخیره‌ی مکان', advanceOnClick: true, side: 'top' }
+  ]
+}</code></pre><a class="continue" href="../vue/">Vue ←</a></div></main></body></html>

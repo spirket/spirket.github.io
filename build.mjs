@@ -106,7 +106,7 @@ const pictures = {
         ${'<i></i>'.repeat(offset)}
         ${each(days, d => `<button type="button" aria-label="${fa ? number(d, lang) + ' دی' : 'Dec ' + d}" aria-pressed="${d >= 8 && d <= 14}" ${d === 8 ? 'data-start' : d === 14 ? 'data-end' : ''}><b>${number(d, lang)}</b></button>`)}
       </div>
-      <a href="${pkg.docs[lang]}${pkg.playground}">${fa ? 'باز کردن آزمایشگاه' : 'Open playground'} <span aria-hidden="true">${fa ? '←' : '→'}</span></a>
+      <a href="${pkg.docs.en}${pkg.playground}">${fa ? 'باز کردن آزمایشگاه' : 'Open playground'} <span aria-hidden="true">${fa ? '←' : '→'}</span></a>
     </section>`;
   },
   toast: t => toastDemo(t === site.text.fa ? 'fa' : 'en'),
@@ -271,7 +271,7 @@ const panel = (pkg, lang, own) => {
         <div class="max-lg:contents">
           <${h} class="text-pine max-lg:order-1">
             <span class="poster block ${pkg.name.length > 16 ? 'text-[clamp(38px,5.2vw,78px)]' : 'text-[clamp(44px,6.6vw,96px)]'} wrap-anywhere sm:whitespace-nowrap rtl:text-right" lang="en" dir="ltr">${escape(pkg.name)}</span>${pkg.heading?.[lang] ? `
-            <span class="mt-3 block text-lamp ltr:text-[clamp(20px,2.1vw,28px)] ltr:leading-snug ltr:font-bold rtl:font-[Lalezar] rtl:text-[clamp(28px,3.4vw,44px)] rtl:leading-[1.4]">${escape(pkg.heading[lang])}</span>` : ''}
+            <span class="mt-3 block text-lamp ltr:text-[clamp(20px,2.1vw,28px)] ltr:leading-snug ltr:font-bold rtl:font-[Lalezar,Vazirmatn,sans-serif] rtl:text-[clamp(28px,3.4vw,44px)] rtl:leading-[1.4]">${escape(pkg.heading[lang])}</span>` : ''}
           </${h}>
           <p class="mt-5 max-w-[34em] text-xl leading-relaxed text-white max-lg:order-2">${escape(pkg.summary[lang])}</p>
           <div class="mt-8 max-lg:order-5 max-lg:mt-10">${install(pkg, t)}
@@ -279,7 +279,7 @@ const panel = (pkg, lang, own) => {
           <p class="mt-8 flex flex-wrap items-center gap-3 max-lg:order-3">${pkg.docs ? `
             <a class="${primary} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.guide ?? 'install/')}">${escape(t.docs)}</a>` : ''}${own ? '' : `
             <a class="${ghost} max-sm:flex-1" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
-            ${js ? `<a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs[lang])}#play">${lang === 'fa' ? 'آزمایشگاه' : 'Playground'}</a>` : ''}
+            ${js ? `<a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs.en)}#play">${lang === 'fa' ? 'آزمایشگاه' : 'Playground'}</a>` : ''}
             <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo ?? pkg.docs[lang])}">${js ? 'GitHub' : escape(pkg.repo ? t.source : pkg.short[lang])}</a>${registry ? `
             <a class="${ghost} max-sm:flex-1" href="${escape(registry)}" dir="ltr">npm ↗</a>` : ''}${pkg.app && pkg.docs ? `
             <a class="${ghost} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.app)}">${escape(t.app)}</a>` : ''}
@@ -564,12 +564,12 @@ const all = (lang, pkgs) => {
 const one = (pkg, lang, pkgs) => {
   const t = site.text[lang];
   const facts = [
-    [t.package.languages, Object.keys(pkg.install).join(', '), 'ltr'],
+    [pkg.ecosystem === 'javascript' ? t.package.adapters : t.package.languages, Object.keys(pkg.install).join(', '), 'ltr'],
     pkg.license && [t.package.license, pkg.license, 'ltr'],
     pkg.release && [t.package.release, pkg.release.tag, 'ltr', pkg.release.url, pkg.release.at],
     pkg.requires && [t.package.requires, pkg.requires[lang]],
   ].filter(Boolean);
-  const others = ordered(pkgs).filter((other) => other !== pkg).slice(0, 3);
+  const others = ordered(pkgs).filter((other) => other !== pkg).sort((a, b) => (b.ecosystem === pkg.ecosystem) - (a.ecosystem === pkg.ecosystem)).slice(0, 3);
   return `
   <main id="main">${panel(pkg, lang, true)}${['datewheel','toast-fly'].includes(pkg.name) ? `
     <div class="shell pb-20">
@@ -584,7 +584,7 @@ const one = (pkg, lang, pkgs) => {
         <div>
           <h3 class="border-b border-foam/20 pb-3 text-[15px] font-bold text-lamp">${escape(group.title[lang])}</h3>
           <ul class="mt-2">${each(group.pages, ([page, en, fa]) => `
-            <li><a class="flex min-h-11 items-center py-1.5 leading-snug text-foam transition-colors duration-150 hover:text-white" href="${escape(pkg.docs[lang])}${escape(page)}/">${escape(lang === 'fa' ? fa : en)}</a></li>`)}
+            <li><a class="flex min-h-11 items-center py-1.5 leading-snug text-foam transition-colors duration-150 hover:text-white" href="${escape(pkg.docs[lang])}${escape(page)}${page.startsWith('#') ? '' : '/'}">${escape(lang === 'fa' ? fa : en)}</a></li>`)}
           </ul>
         </div>`)}
       </div>

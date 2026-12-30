@@ -191,5 +191,84 @@
     ["notes", "Roadmap and contributing", "برنامه‌های آینده و مشارکت"]
    ]
   }
+ ],
+ "toast-fly": [
+  {
+   "title": { "en": "Get started", "fa": "شروع" },
+   "pages": [
+    ["installation", "Installation", "نصب"],
+    ["react", "React", "React"],
+    ["vue", "Vue", "Vue"],
+    ["core", "Without a framework", "بدون فریم‌ورک"]
+   ]
+  },
+  {
+   "title": { "en": "Examples", "fa": "نمونه‌ها" },
+   "pages": [
+    ["examples/confirm", "Confirmation", "پرسش تایید"],
+    ["examples/promise", "Promises", "Promise"],
+    ["examples/custom-icons", "Custom icons", "آیکون دلخواه"],
+    ["examples/custom-content", "Title and body", "عنوان و متن"],
+    ["examples/animations", "Motion and progress", "حرکت و پیشرفت"]
+   ]
+  },
+  {
+   "title": { "en": "Reference", "fa": "مرجع" },
+   "pages": [
+    ["api", "API reference", "مرجع API"],
+    ["customization", "Themes and styles", "ظاهر"],
+    ["migration", "Migration from 0.x", "مهاجرت از 0.x"],
+    ["changelog", "Changelog", "تغییرات"]
+   ]
+  }
+ ],
+ "datewheel": [
+  {
+   "title": { "en": "Get started", "fa": "شروع" },
+   "pages": [
+    ["#install", "Installation", "نصب"],
+    ["#modes", "Selection modes and values", "حالت‌ها و مقدار"]
+   ]
+  },
+  {
+   "title": { "en": "Usage", "fa": "استفاده" },
+   "pages": [
+    ["#views", "Layouts and controls", "حالت‌های نمایش"],
+    ["#shortcuts", "Range shortcuts", "بازه‌های آماده"],
+    ["#forms", "Form bindings", "اتصال به فرم"],
+    ["#customization", "Icons and day rules", "آیکون و قاعده‌ی روزها"]
+   ]
+  },
+  {
+   "title": { "en": "Reference", "fa": "مرجع" },
+   "pages": [
+    ["#conversion", "Calendar conversion", "تبدیل تاریخ"],
+    ["#style", "Themes", "ظاهر"]
+   ]
+  }
+ ],
+ "tour": [
+  {
+   "title": { "en": "Get started", "fa": "شروع" },
+   "pages": [
+    ["docs", "Getting started", "شروع کار"]
+   ]
+  },
+  {
+   "title": { "en": "Frameworks", "fa": "فریم‌ورک‌ها" },
+   "pages": [
+    ["react", "React", "React"],
+    ["vue", "Vue", "Vue"],
+    ["javascript", "JavaScript", "JavaScript"]
+   ]
+  },
+  {
+   "title": { "en": "Guides", "fa": "راهنماها" },
+   "pages": [
+    ["interactive", "Interactive steps", "قدم‌های تعاملی"],
+    ["customization", "Theme and RTL", "ظاهر و راست‌به‌چپ"],
+    ["api", "API reference", "مرجع API"]
+   ]
+  }
  ]
 }

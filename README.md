@@ -13,14 +13,15 @@ The catalog uses the `ecosystem` field to build categories. Laravel and JavaScri
 
 The central deployment builds a pinned Toast Fly revision in a separate read-only job. Update the revision after verifying a release. When the repository moves to Spirket and project Pages is live, remove the toast job and the artifact download to avoid overlapping paths.
 
-The [Datewheel site](https://spirket.github.io/datewheel/) ships from `public/datewheel/`. After publishing [Datewheel on npm](https://www.npmjs.com/package/@spirket/datewheel), copy the built playground and its `sitemap.xml` from the [source repository](https://github.com/spirket/datewheel). Keep previous archives available for existing links. Check the [playground](https://spirket.github.io/datewheel/#play) and [docs](https://spirket.github.io/datewheel/#docs) after deployment.
+The [Datewheel](https://spirket.github.io/datewheel/) and [Tour](https://spirket.github.io/tour/) sites ship from `public/datewheel/` and `public/tour/`. Run `npm run site` in the [Datewheel](https://github.com/spirket/datewheel) or [Tour](https://github.com/spirket/tour) repository, and copy its `site-dist/` here without the `.tgz`. Keep previous archives available for existing links. Check the [playground](https://spirket.github.io/datewheel/#play) and [docs](https://spirket.github.io/datewheel/#docs) after deployment.
 
 ## Add a package
 
 Add an entry to `packages.json` and push to `main`. The site publishes itself, and the package gets its own page, a card in the catalog and a line in the sitemap.
 
 - `name`, `summary` and `install` are required. Include `repo` when the source repository is public. `install` holds, for each language, the `command`, the `registry` link and a few lines of `code` with their results.
-- `docs` is the documentation link in each language.
+- `docs` is the documentation link in each language, and `guide` is the page or `#anchor` that "Read the docs" opens there. Without it, that is `install/`. The pages listed on the package's page are in `guides.json`.
+- `playground` is the address of the demo, after the English `docs` link.
 - `sitemap` is optional: the address of the sitemap of the package's own docs. It is listed in `robots.txt`.
 - `keywords` are extra words that the catalog search finds, in each language.
 - `seo` is the page's title and description for search engines, in each language. Without it, the name and the summary are used.
@@ -63,13 +64,13 @@ A file in `public/` is copied to the root of the site unchanged. `googlef1c368d6
 <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
 ```
 
-The link inside is what shows if the file doesn't load. The menu lists the first eight packages, and a link to all of them.
+The link inside is what shows if the file doesn't load. The menu groups the packages by ecosystem, has a search box, and links to all of them.
 
 ## npm availability
 
 Each site deployment checks the public npm registry for JavaScript packages.
 The package name, repository URL and maintainer must match the checks in
-`src/npm.mjs`. Unavailable packages keep their direct download commands.
+`src/npm.mjs`. A package that npm does not have, or that fails the check, gets no npm button.
 The two playgrounds read `/npm-packages.json` from the same deployment.
 After the first npm publish, run **Publish the site** from GitHub Actions
 to refresh all three install sections. Run `node --test src/npm.test.mjs`

@@ -1,0 +1,18 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>شروع کار · Spirket Tour</title><link rel="canonical" href="https://spirket.github.io/tour/fa/docs/"><link rel="alternate" hreflang="en" href="https://spirket.github.io/tour/docs/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/tour/fa/docs/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/tour/docs/"><meta name="description" content="اولین تور راهنمای خود را بسازید. پکیج را نصب کنید و یک تعریف مشترک از قدم‌ها را در React، Vue و جاوااسکریپت خالص به کار ببرید."><link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../page.css"><script src="https://spirket.github.io/assets/packages-menu.js" defer></script></head>
+<body><header><div class="names"><a class="by" href="https://spirket.github.io/fa/">Spirket</a><a class="brand" href="../../"><img src="../../mark.svg" width="34" alt="">Tour</a></div><nav><a href="../../#play">آزمایشگاه</a><a href="../docs/">مستندات</a><a href="../api/">API</a><a href="https://www.npmjs.com/package/@spirket/tour">npm</a><a href="https://github.com/spirket/tour">GitHub</a><spirket-packages lang="fa" current="tour"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a lang="en" hreflang="en" href="../../docs/">English</a></nav></header>
+<main class="manual"><nav aria-label="مستندات"><b>نصب</b><a href="../docs/" aria-current="page">شروع کار</a><b>فریم‌ورک‌ها</b><a href="../react/">React</a><a href="../vue/">Vue</a><a href="../javascript/">JavaScript</a><b>راهنماها</b><a href="../interactive/">قدم‌های تعاملی</a><a href="../customization/">ظاهر و راست‌به‌چپ</a><a href="../api/">مرجع API</a></nav><div><h1>شروع کار</h1><p>اولین تور راهنمای خود را بسازید. پکیج را نصب کنید و یک تعریف مشترک از قدم‌ها را در React، Vue و جاوااسکریپت خالص به کار ببرید.</p><pre dir="ltr"><code>npm install @spirket/tour
+pnpm add @spirket/tour
+yarn add @spirket/tour
+bun add @spirket/tour</code></pre><h2>تعریف قدم‌ها</h2><p>فایل guide.ts را کنار کامپوننت خود بسازید. قدم اول کار را معرفی می‌کند و قدم دوم منتظر می‌ماند تا کاربر دکمه‌ی «ذخیره» را بزند.</p><pre dir="ltr"><code>// guide.ts
+import type { TourOptions } from '@spirket/tour'
+import '@spirket/tour/style.css'
+
+export const guide: TourOptions = {
+  dir: 'rtl',
+  storageKey: 'onboarding-v1',
+  labels: { next: 'بعدی', back: 'قبلی', skip: 'رد کردن', finish: 'پایان', close: 'بستن', interact: 'برای ادامه، بخش مشخص‌شده را بزنید.' },
+  steps: [
+    { title: 'خوش آمدید', body: 'اولین مکان خود را ذخیره کنید.' },
+    { target: '#save', title: 'ذخیره‌ی مکان', advanceOnClick: true, side: 'top' }
+  ]
+}</code></pre><a class="continue" href="../react/">React ←</a></div></main></body></html>
