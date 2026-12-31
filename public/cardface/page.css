@@ -208,6 +208,14 @@ pre {
   gap: 12px;
   --cardface-width: 480px;
 }
+/* The card stays in sight while the user goes through the form. */
+#card {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 10px;
+  background: var(--paper);
+}
 .demo b {
   margin-top: 12px;
   font-size: 14px;
@@ -251,8 +259,20 @@ dd {
 .demo .name {
   grid-column: 1 / -1;
 }
-.language {
+.language,
+.demo .iban,
+.demo .mask {
   grid-column: 1 / -1;
+}
+.demo .mask {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.demo .mask input {
+  width: 20px;
+  min-height: 20px;
+  height: 20px;
 }
 label {
   font-size: 14px;
@@ -680,14 +700,6 @@ dialog p {
   .demo,
   .written {
     max-width: 480px;
-  }
-  /* The card stays in sight above the keyboard while the user types. */
-  #card {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    padding-block: 10px;
-    background: var(--paper);
   }
   #cards,
   #writing,
