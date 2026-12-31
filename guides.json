@@ -289,7 +289,9 @@
   {
    "title": { "en": "Usage", "fa": "استفاده" },
    "pages": [
+    ["banks", "All the banks", "همه‌ی بانک‌ها"],
     ["docs/#banks", "The bank of a card", "بانک کارت"],
+    ["docs/#number-formats", "Ways to write a number", "شکل‌های نوشتن شماره"],
     ["docs/#saved-cards", "Saved cards", "کارت‌های ذخیره‌شده"],
     ["docs/#languages", "Languages and digits", "زبان و رقم‌ها"],
     ["docs/#your-own-card", "Your own card", "کارت اختصاصی شما"],

@@ -220,7 +220,8 @@ button:hover,
 .try {
   grid-column: 1 / -1;
 }
-#samples {
+#samples,
+#formats {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -395,4 +396,102 @@ td {
   #grid button {
     transition: none;
   }
+}
+.banks {
+  padding-block: 40px 80px;
+}
+.banks .tools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin: 26px 0 0;
+  padding-block: 12px;
+  background: var(--paper);
+}
+.banks .tools input[type="search"] {
+  flex: 1 1 300px;
+  width: auto;
+}
+.banks .tools select {
+  flex: 0 1 240px;
+  min-width: 0;
+}
+.own {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.own input {
+  display: inline;
+  width: 20px;
+  min-height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.banks #grid button {
+  color: inherit;
+  text-align: start;
+  contain-intrinsic-size: 210px 190px;
+}
+.banks #grid > button > span {
+  display: block;
+  aspect-ratio: 1.586;
+  margin-bottom: 10px;
+  border-radius: 11px;
+  background: #e7e5de;
+}
+.banks #grid > button > :is(b, small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.banks #grid > button > small {
+  color: var(--quiet);
+  font-weight: 500;
+  font-size: 13px;
+}
+dialog {
+  width: min(480px, 100% - 32px);
+  padding: 28px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--paper);
+  color: inherit;
+}
+dialog::backdrop {
+  background: rgb(10 10 14 / 0.6);
+}
+dialog h2 {
+  margin-top: 22px;
+  font-size: 24px;
+}
+dialog p {
+  margin: 8px 0 16px;
+}
+#close {
+  display: block;
+  width: 44px;
+  margin: -12px -12px 8px auto;
+  margin-inline: auto -12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 26px;
+}
+#ways {
+  display: block;
+  margin-top: 24px;
+}
+#formats button {
+  font-variant-numeric: tabular-nums;
+}
+[dir="rtl"] #formats {
+  justify-content: flex-end;
 }

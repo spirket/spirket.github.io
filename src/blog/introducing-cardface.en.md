@@ -6,7 +6,7 @@ lead: The card takes the colors, logo and layout of its bank while the user type
 ---
 A card number is long, and people type it from a small piece of plastic. When the form shows the same card on the screen, they see at once that they took the right one from their wallet.
 
-Cardface draws that card from the number. The first digits give the network, such as Visa or UnionPay, and the first six give the bank. The package knows 17,326 banks in 217 countries. 169 of them, such as Chase, Nubank and SBI, have a card in their own colors, and the others get their name and a steady look.
+Cardface draws that card from the number. The first digits give the network, such as Visa or UnionPay, and the first six give the bank. The package knows 17,363 banks in 217 countries. 169 of them, such as Chase, Nubank and SBI, have a card in their own colors, and the others get their name and a steady look.
 
 {{demo}}
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مستندات · Cardface</title>
-<meta name="description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۲۶ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
+<meta name="description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۶۳ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
 <link rel="canonical" href="https://spirket.github.io/cardface/fa/docs/">
 <link rel="alternate" hreflang="en" href="https://spirket.github.io/cardface/docs/">
 <link rel="alternate" hreflang="fa" href="https://spirket.github.io/cardface/fa/docs/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spirket.github.io/cardface/fa/docs/">
 <meta property="og:title" content="مستندات · Cardface">
-<meta property="og:description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۲۶ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
+<meta property="og:description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۶۳ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
 <meta property="og:image" content="https://spirket.github.io/cardface/cards.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Cardface","url":"https://spirket.github.io/cardface/","codeRepository":"https://github.com/spirket/cardface","programmingLanguage":"TypeScript","runtimePlatform":["React","Vue","JavaScript"]}</script>
@@ -25,12 +25,12 @@
 <body>
 <header>
 <div class="names"><a class="by" href="https://spirket.github.io/fa/">Spirket</a><a class="brand" href="../../fa/"><img src="../../mark.svg" width="34" height="34" alt="">Cardface</a></div>
-<nav><a href="../../fa/#cards">کارت‌ها</a><a href="../../fa/docs/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="fa" current="cardface"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../../docs/" lang="en" hreflang="en">English</a></nav>
+<nav><a href="../../fa/banks/">همه‌ی بانک‌ها</a><a href="../../fa/docs/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="fa" current="cardface"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../../docs/" lang="en" hreflang="en">English</a></nav>
 </header>
-<main class="manual"><nav aria-label="مستندات"><a href="#installation">نصب</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#javascript">جاوااسکریپت خالص</a><a href="#banks">بانک کارت</a><a href="#saved-cards">کارت‌های ذخیره‌شده</a><a href="#languages">زبان و رقم‌ها</a><a href="#your-own-card">کارت اختصاصی شما</a><a href="#checking-a-number">بررسی شماره</a><a href="#options">گزینه‌ها</a><a href="#styling">استایل</a><a href="#server-rendering">رندر در سرور</a><a href="#security">امنیت و دسترس‌پذیری</a><a href="#networks">شبکه‌ها</a><a href="#sources">منابع</a></nav><article><h1>Cardface</h1>
+<main class="manual"><nav aria-label="مستندات"><a href="../banks/"><b>همه‌ی بانک‌ها</b></a><a href="#installation">نصب</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#javascript">جاوااسکریپت خالص</a><a href="#banks">بانک کارت</a><a href="#saved-cards">کارت‌های ذخیره‌شده</a><a href="#languages">زبان و رقم‌ها</a><a href="#your-own-card">کارت اختصاصی شما</a><a href="#number-formats">شکل‌های نوشتن شماره</a><a href="#checking-a-number">بررسی شماره</a><a href="#options">گزینه‌ها</a><a href="#styling">استایل</a><a href="#server-rendering">رندر در سرور</a><a href="#security">امنیت و دسترس‌پذیری</a><a href="#networks">شبکه‌ها</a><a href="#sources">منابع</a></nav><article><h1>Cardface</h1>
 <p>پکیج Cardface از روی شماره‌ی کارت، خود کارت را می‌کشد. هم‌زمان با تایپ کاربر، شبکه و بانک کارت را پیدا می‌کند و کارت رنگ، لوگو و چیدمان همان بانک را می‌گیرد. متن کارت به ۳۷ زبان آماده است، چه راست‌به‌چپ و چه چپ‌به‌راست، و پکیج هیچ وابستگی دیگری ندارد. <a href="https://github.com/spirket/cardface/blob/main/README.md">English</a></p>
 <p>آن را کنار فرم پرداخت بگذارید تا کاربر ببیند کارت درست را وارد کرده است، یا در فهرست کارت‌های ذخیره‌شده از آن استفاده کنید.</p>
-<ul><li>۲۵ شبکه، مانند Visa، Mastercard، UnionPay، RuPay، Mir، Troy، mada و شتاب.</li><li>۱۷٬۳۲۶ بانک در ۲۱۷ کشور. ۱۶۹ بانک، مانند Chase، Monzo، Nubank، ICBC، SBI و بانک ملی، کارتی با رنگ خودشان دارند. بقیه نام خود و یک ظاهر ثابت می‌گیرند.</li><li>عدد به هر خطی، مانند <code dir="ltr">4111</code>، <code dir="ltr">۴۱۱۱</code>، <code dir="ltr">٤١١١</code> و <code dir="ltr">४१११</code>، هم در ورودی و هم روی کارت.</li><li>شماره‌ی کارت از صفحه بیرون نمی‌رود. فهرست بانک‌ها داخل پکیج است و فقط بخشی که کارت لازم دارد بارگذاری می‌شود.</li></ul>
+<ul><li>۲۵ شبکه، مانند Visa، Mastercard، UnionPay، RuPay، Mir، Troy، mada و شتاب.</li><li>۱۷٬۳۶۳ بانک در ۲۱۷ کشور. ۱۶۹ بانک، مانند Chase، Monzo، Nubank، ICBC، SBI و بانک ملی، کارتی با رنگ خودشان دارند. بقیه نام خود و یک ظاهر ثابت می‌گیرند.</li><li>عدد به هر خطی، مانند <code dir="ltr">4111</code>، <code dir="ltr">۴۱۱۱</code>، <code dir="ltr">٤١١١</code> و <code dir="ltr">४१११</code>، هم در ورودی و هم روی کارت.</li><li>شماره‌ی کارت از صفحه بیرون نمی‌رود. فهرست بانک‌ها داخل پکیج است و فقط بخشی که کارت لازم دارد بارگذاری می‌شود.</li></ul>
 <h2 id="installation">نصب</h2>
 <p>یکی از این دستورها را اجرا کنید.</p>
 <pre dir="ltr" tabindex="0">npm install @spirket/cardface
@@ -129,7 +129,7 @@ bank?.country // 'IR'
 
 await loadBankById('mellat') // وقتی بانک را از داده‌ی خودتان می‌دانید
 await loadBankIds() // ۱۶۹ بانکی که کارتی با رنگ خودشان دارند</pre>
-<p>فهرست در ۸۱ فایل است، یکی برای هر دو رقم اول، و باندلر شما فقط فایل لازم را بارگذاری می‌کند. بزرگ‌ترین فایل بعد از gzip حدود ۵۰ کیلوبایت است. پکیج از هیچ سرویسی چیزی نمی‌پرسد.</p>
+<p>فهرست در ۸۱ فایل است، یکی برای هر دو رقم اول، و باندلر شما فقط فایل لازم را بارگذاری می‌کند. بزرگ‌ترین فایل بعد از gzip حدود ۵۰ کیلوبایت است. پکیج از هیچ سرویسی چیزی نمی‌پرسد. صفحه‌ی <a href="https://spirket.github.io/cardface/fa/banks/">همه‌ی بانک‌ها</a> کارت هر بانک را نشان می‌دهد و می‌توانید با نام بانک، کشور یا رقم‌های اول در آن جست‌وجو کنید.</p>
 <p>بازه‌ی شماره‌ی بانک‌ها مدام عوض می‌شود و هیچ فهرست عمومی کاملی وجود ندارد. از بانک برای ظاهر کارت استفاده کنید، نه برای تصمیم درباره‌ی پرداخت.</p>
 <h2 id="saved-cards">کارت‌های ذخیره‌شده</h2>
 <p>به جای رقم‌های پنهان <code dir="ltr">*</code> یا <code dir="ltr">•</code> بگذارید، همان شکلی که سرویس‌های پرداخت می‌دهند. رقم‌های اول برای پیدا کردن شبکه و بانک کافی است.</p>
@@ -168,7 +168,15 @@ const acme = defineBank({
 
 createCard('#card', { number: '4111111111111111', bank: acme, locale: 'fa' })</pre>
 <p>گزینه‌ی <code dir="ltr">logo</code> یک SVG به صورت متن می‌گیرد و <code dir="ltr">currentColor</code> در آن به رنگ متن کارت تبدیل می‌شود. با <code dir="ltr">face</code> روی خود کارت می‌توانید فقط بخشی از ظاهر را عوض کنید، مانند <code dir="ltr">face={{ colors: ['#222', '#000'] }}</code>.</p>
-<div class="table"><table><tr><th>بخش <code dir="ltr">face</code></th><th>توضیح</th></tr><tr><td><code dir="ltr">colors</code></td><td>یک رنگ، یا رنگ‌های یک گرادیان از بالا چپ تا پایین راست.</td></tr><tr><td><code dir="ltr">ink</code></td><td>رنگ متن. پیش‌فرض سفید است.</td></tr><tr><td><code dir="ltr">art</code></td><td>طرح زمینه: <code dir="ltr">arcs</code>، <code dir="ltr">bands</code>، <code dir="ltr">chevrons</code>، <code dir="ltr">discs</code>، <code dir="ltr">dots</code>، <code dir="ltr">facets</code>، <code dir="ltr">globe</code>، <code dir="ltr">glow</code>، <code dir="ltr">guilloche</code>، <code dir="ltr">hexagons</code>، <code dir="ltr">leaves</code>، <code dir="ltr">lines</code>، <code dir="ltr">peaks</code>، <code dir="ltr">rays</code>، <code dir="ltr">rosette</code>، <code dir="ltr">sails</code>، <code dir="ltr">skyline</code>، <code dir="ltr">stars</code> یا <code dir="ltr">waves</code>.</td></tr><tr><td><code dir="ltr">accents</code></td><td>رنگ‌های طرح زمینه.</td></tr><tr><td><code dir="ltr">band</code>، <code dir="ltr">bandInk</code></td><td>نوار پشت نام بانک و رنگ متن روی آن.</td></tr></table></div>
+<div class="table"><table><tr><th>بخش <code dir="ltr">face</code></th><th>توضیح</th></tr><tr><td><code dir="ltr">colors</code></td><td>یک رنگ، یا رنگ‌های یک گرادیان از بالا چپ تا پایین راست.</td></tr><tr><td><code dir="ltr">ink</code></td><td>رنگ متن. پیش‌فرض سفید است.</td></tr><tr><td><code dir="ltr">art</code></td><td>طرح زمینه: <code dir="ltr">arcs</code>، <code dir="ltr">bands</code>، <code dir="ltr">chevrons</code>، <code dir="ltr">discs</code>، <code dir="ltr">dots</code>، <code dir="ltr">facets</code>، <code dir="ltr">globe</code>، <code dir="ltr">glow</code>، <code dir="ltr">guilloche</code>، <code dir="ltr">hexagons</code>، <code dir="ltr">leaves</code>، <code dir="ltr">lines</code>، <code dir="ltr">peaks</code>، <code dir="ltr">rays</code>، <code dir="ltr">rosette</code>، <code dir="ltr">sails</code>، <code dir="ltr">skyline</code>، <code dir="ltr">stars</code>، <code dir="ltr">waves</code>، <code dir="ltr">stripes</code>، <code dir="ltr">curves</code>، <code dir="ltr">ribbons</code>، <code dir="ltr">patches</code>، <code dir="ltr">bars</code> یا <code dir="ltr">forward</code>.</td></tr><tr><td><code dir="ltr">accents</code></td><td>رنگ‌های طرح زمینه.</td></tr><tr><td><code dir="ltr">band</code>، <code dir="ltr">bandInk</code></td><td>نوار پشت نام بانک و رنگ متن روی آن.</td></tr></table></div>
+<h2 id="number-formats">شکل‌های نوشتن شماره</h2>
+<p>کاربر می‌تواند شماره را به هر کدام از این شکل‌ها تایپ یا پیست کند و کارت، شبکه و بانک یکی است. فاصله، خط تیره، زیرخط، نقطه، اسلش و نویسه‌های نامرئی بین رقم‌ها اثری ندارند.</p>
+<div class="table"><table><tr><th>شکل نوشتن</th><th>روی کارت</th></tr><tr><td><code dir="ltr">4111-1111-1111-1111</code></td><td><code dir="ltr">4111 1111 1111 1111</code></td></tr><tr><td><code dir="ltr">4111_1111_1111_1111</code></td><td><code dir="ltr">4111 1111 1111 1111</code></td></tr><tr><td><code dir="ltr">4111.1111.1111.1111</code> یا <code dir="ltr">4111/1111/1111/1111</code></td><td><code dir="ltr">4111 1111 1111 1111</code></td></tr><tr><td><code dir="ltr">4111111111111111</code> یا <code dir="ltr">41 11 1111-1111_1111</code></td><td><code dir="ltr">4111 1111 1111 1111</code></td></tr><tr><td><code dir="ltr">۴۱۱۱-۱۱۱۱-۱۱۱۱-۱۱۱۱</code></td><td><code dir="ltr">4111 1111 1111 1111</code></td></tr><tr><td><code dir="ltr">Visa: 4111 1111 1111 1111 exp 12/29</code></td><td><code dir="ltr">4111 1111 1111 1111</code></td></tr><tr><td><code dir="ltr">3782-822463-10005</code></td><td><code dir="ltr">3782 822463 10005</code></td></tr><tr><td><code dir="ltr">5355-22**-****-1234</code>، <code dir="ltr">5355 22XX XXXX 1234</code> یا <code dir="ltr">5355 22__ ____ 1234</code></td><td><code dir="ltr">5355 22•• •••• 1234</code></td></tr></table></div>
+<p>تابع <code dir="ltr">cleanNumber</code> فقط رقم‌ها را می‌دهد و برای هر رقم پنهان <code dir="ltr">*</code> می‌گذارد. می‌توانید از آن در فرم خود هم استفاده کنید.</p>
+<pre dir="ltr" tabindex="0">import { cleanNumber } from '@spirket/cardface'
+
+cleanNumber('4111-1111_1111 1111') // '4111111111111111'
+cleanNumber('5355-22**-****-1234') // '535522******1234'</pre>
 <h2 id="checking-a-number">بررسی شماره</h2>
 <p>تابع <code dir="ltr">detect</code> بدون کشیدن کارت، شبکه‌ی شماره را می‌گوید و عدد را به هر خطی می‌خواند.</p>
 <pre dir="ltr" tabindex="0">import { detect } from '@spirket/cardface'

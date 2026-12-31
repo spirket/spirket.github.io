@@ -2190,8 +2190,8 @@
       "fa": "کارت بانکی برای React و Vue"
     },
     "summary": {
-      "en": "Draw the bank card of a card number. The network and the bank are found while the user types, with 17,326 banks in 217 countries, 37 languages and RTL.",
-      "fa": "کارت بانکی را از روی شماره‌ی آن نشان دهید. شبکه و بانک هم‌زمان با تایپ پیدا می‌شوند؛ با ۱۷٬۳۲۶ بانک در ۲۱۷ کشور، ۳۷ زبان و راست‌به‌چپ."
+      "en": "Draw the bank card of a card number. The network and the bank are found while the user types, with 17,363 banks in 217 countries, 37 languages and RTL.",
+      "fa": "کارت بانکی را از روی شماره‌ی آن نشان دهید. شبکه و بانک هم‌زمان با تایپ پیدا می‌شوند؛ با ۱۷٬۳۶۳ بانک در ۲۱۷ کشور، ۳۷ زبان و راست‌به‌چپ."
     },
     "keywords": {
       "en": "credit card debit card Visa Mastercard BIN bank payment form TypeScript RTL",
@@ -2336,7 +2336,7 @@
       "en": [
         [
           "Banks of the world",
-          "17,326 banks in 217 countries, found from the first six digits."
+          "17,363 banks in 217 countries, found from the first six digits."
         ],
         [
           "Each network’s layout",
@@ -2347,8 +2347,8 @@
           "The words, the direction and the digits follow the language of the card."
         ],
         [
-          "Numbers in any script",
-          "Latin, Persian, Arabic, Hindi and other digits, both typed and shown."
+          "Numbers in any form",
+          "Dashes, underscores, spaces and digits of any script are read, such as 4111-1111_1111 1111."
         ],
         [
           "Saved cards",
@@ -2362,7 +2362,7 @@
       "fa": [
         [
           "بانک‌های دنیا",
-          "۱۷٬۳۲۶ بانک در ۲۱۷ کشور، از روی شش رقم اول شماره."
+          "۱۷٬۳۶۳ بانک در ۲۱۷ کشور، از روی شش رقم اول شماره."
         ],
         [
           "چیدمان هر شبکه",
@@ -2373,8 +2373,8 @@
           "متن، جهت و رقم‌های کارت از زبان آن پیروی می‌کنند."
         ],
         [
-          "عدد به هر خطی",
-          "رقم‌های لاتین، فارسی، عربی، هندی و خط‌های دیگر، در ورودی و روی کارت."
+          "شماره با هر شکل نوشتن",
+          "خط تیره، زیرخط، فاصله و رقم‌های هر خطی خوانده می‌شوند، مانند 4111-1111_1111 1111."
         ],
         [
           "کارت ذخیره‌شده",
