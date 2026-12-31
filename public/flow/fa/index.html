@@ -23,19 +23,27 @@
 <script type="module" src="../docs.js"></script>
 <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
 </head>
-<body>
+<body class="home">
 <header>
 <div class="names"><a class="by" href="https://spirket.github.io/fa/">Spirket</a><a class="brand" href="../fa/"><img src="../mark.svg" width="34" height="34" alt="">Flow</a></div>
-<nav><a href="../fa/#play">آزمایشگاه</a><a href="../fa/docs/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/flow">npm</a><a href="https://github.com/spirket/flow">GitHub</a><spirket-packages lang="fa" current="flow"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../" lang="en" hreflang="en">English</a></nav>
+<nav><a class="wide" href="../fa/#play">آزمایشگاه</a><a href="../fa/docs/">مستندات</a><a class="wide" href="https://www.npmjs.com/package/@spirket/flow">npm</a><a class="wide" href="https://github.com/spirket/flow">GitHub</a><spirket-packages lang="fa" current="flow"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../" lang="en" hreflang="en">English</a></nav>
 </header>
-<main><h1>مسیر یک تصمیم، نقشه‌ی یک تیم.</h1><p>داده را به Flow بدهید تا کارت‌ها را بچیند و خط‌ها را بکشد. در حالت «داستان» حلقه‌ی بازبینی را قدم‌به‌قدم ببینید، یا در «چارت سازمانی» یک مدیر را انتخاب کنید تا تیم او بسته شود.</p>
-<div id="play"><div id="settings"><label>نما<select id="mode"><option value="Flowchart">فلوچارت</option><option value="OrgChart">چارت سازمانی</option><option value="Story">داستان</option></select></label><label>فریم‌ورک<select id="framework"><option value="React">React</option><option value="Vue">Vue</option><option value="JavaScript">JavaScript</option></select></label><label>چیدمان<select id="direction"><option value="vertical">عمودی</option><option value="horizontal">افقی</option></select></label><label>تم<select id="theme"><option value="light">روشن</option><option value="dark">تیره</option></select></label><label>جهت متن<select id="dir"><option value="rtl">راست‌به‌چپ</option><option value="ltr">چپ‌به‌راست</option></select></label><label><input id="mini" type="checkbox" checked>نقشه‌ی کوچک</label></div>
-<div id="canvas"></div><p role="alert" id="err"></p>
-<details><summary>ویرایش داده</summary><div><textarea id="input" aria-label="داده‌ی نمودار به شکل JSON" spellcheck="false" dir="ltr"></textarea><button id="apply">اعمال</button> <button id="reset">بازگشت به نمونه</button></div></details></div>
-<p class="facts">مجوز MIT · <bdi>3.8</bdi> کیلوبایت بعد از gzip · بدون وابستگی</p>
-<h2>استفاده از همین نمودار</h2><p>پکیج را نصب کنید و کد نمودار بالا را کپی کنید. <a href="docs/">خواندن مستندات</a></p>
+<main>
+<section class="hero"><div class="intro"><h1>مسیر را بکشید، بعد قدم‌به‌قدم بروید.</h1><p>پکیج Flow از فهرست مرحله‌ها فلوچارت و از فهرست آدم‌ها چارت سازمانی می‌سازد. کارت‌ها را می‌چیند، خط‌ها را می‌کشد و می‌تواند مسیر را مرحله‌به‌مرحله نشان بدهد.</p>
+<button type="button" id="walk">مسیر یک بازپرداخت را ببینید</button>
+<p class="facts"><bdi>3.8</bdi> کیلوبایت بعد از gzip · بدون وابستگی · مجوز MIT</p></div>
+<div class="stage"><div id="refund"></div><p id="caption" aria-live="polite"></p></div></section>
+<section class="team"><div class="intro"><h2>کل شرکت را ببینید، یا فقط یک تیم را.</h2><p>برای هر نفر مدیر او را مشخص کنید تا Flow چارت را بسازد. اینجا یک مدیر را انتخاب کنید تا تیم او بسته یا باز شود، یا یک نام را جست‌وجو کنید.</p></div><div id="company"></div></section>
+<section class="play" id="play"><h2>داده را تغییر دهید و نتیجه را ببینید.</h2><p>از یک نمونه شروع کنید و آن را ویرایش کنید. بعد کد فریم‌ورک خود را بردارید؛ همین نمودار را می‌کشد.</p>
+<div class="bench"><form id="settings"><fieldset class="choice"><legend>نمونه</legend><label><input type="radio" name="mode" value="Flowchart" checked><span>فلوچارت</span></label><label><input type="radio" name="mode" value="OrgChart"><span>چارت سازمانی</span></label><label><input type="radio" name="mode" value="Story"><span>داستان</span></label></fieldset><fieldset class="choice"><legend>چیدمان</legend><label><input type="radio" name="direction" value="vertical" checked><span>عمودی</span></label><label><input type="radio" name="direction" value="horizontal"><span>افقی</span></label></fieldset><fieldset class="choice"><legend>تم</legend><label><input type="radio" name="theme" value="light" checked><span>روشن</span></label><label><input type="radio" name="theme" value="dark"><span>تیره</span></label></fieldset><fieldset class="choice"><legend>جهت متن</legend><label><input type="radio" name="dir" value="rtl" checked><span>راست‌به‌چپ</span></label><label><input type="radio" name="dir" value="ltr"><span>چپ‌به‌راست</span></label></fieldset><label class="check"><input id="mini" type="checkbox" checked>نقشه‌ی کوچک</label></form>
+<div class="view"><div id="canvas"></div><p>برای جابه‌جایی بکشید. برای بزرگ‌نمایی، Ctrl یا ⌘ را نگه دارید و اسکرول کنید.</p></div>
+<div class="panel"><fieldset class="choice"><legend>داده و کد</legend><label><input type="radio" name="panel" value="Data" checked><span>داده</span></label><label><input type="radio" name="panel" value="React"><span>React</span></label><label><input type="radio" name="panel" value="Vue"><span>Vue</span></label><label><input type="radio" name="panel" value="JavaScript"><span>JavaScript</span></label></fieldset>
+<div id="data"><textarea id="input" aria-label="داده‌ی نمودار به شکل JSON" spellcheck="false" dir="ltr"></textarea><p role="alert" id="err"></p><button type="button" id="reset">بازگشت به نمونه</button></div>
+<div class="code" dir="ltr" id="output" hidden><div class="block"><pre id="source" tabindex="0"></pre><button type="button" class="copy">کپی</button></div></div></div></div></section>
+<section class="start"><div><h2>استفاده در پروژه</h2><p>پکیج را نصب کنید و راهنمای فریم‌ورک خود را باز کنید.</p></div><div>
 <div class="code" dir="ltr"><div class="tabs" role="group"><button type="button" aria-pressed="true">npm</button><button type="button" aria-pressed="false">pnpm</button><button type="button" aria-pressed="false">yarn</button><button type="button" aria-pressed="false">bun</button></div><div class="block"><pre tabindex="0">npm install @spirket/flow</pre><pre tabindex="0" hidden>pnpm add @spirket/flow</pre><pre tabindex="0" hidden>yarn add @spirket/flow</pre><pre tabindex="0" hidden>bun add @spirket/flow</pre><button type="button" class="copy">کپی</button></div></div>
-<div class="code" dir="ltr"><div class="block"><pre id="source" tabindex="0"></pre><button type="button" id="copy" class="copy">کپی</button></div></div></main>
-<footer><a href="https://spirket.github.io/fa/packages/flow/">Spirket</a><a href="https://github.com/spirket/flow/issues">گزارش مشکل</a><span>MIT · <bdi>Flow 0.2.0</bdi></span></footer>
+<ul><li><a href="docs/#react"><bdi>React</bdi></a></li><li><a href="docs/#vue"><bdi>Vue</bdi></a></li><li><a href="docs/#nextjs"><bdi>Next.js</bdi></a></li><li><a href="docs/#nuxt"><bdi>Nuxt</bdi></a></li><li><a href="docs/#javascript"><bdi>JavaScript</bdi></a></li></ul></div></section>
+</main>
+<footer><div><a href="https://spirket.github.io/fa/packages/flow/">Spirket</a><a href="../fa/#play">آزمایشگاه</a><a href="../fa/docs/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/flow">npm</a><a href="https://github.com/spirket/flow">GitHub</a><a href="https://github.com/spirket/flow/issues">گزارش مشکل</a><span>MIT · <bdi>Flow 0.2.1</bdi></span></div></footer>
 </body>
 </html>

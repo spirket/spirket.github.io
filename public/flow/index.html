@@ -23,19 +23,27 @@
 <script type="module" src="./docs.js"></script>
 <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
 </head>
-<body>
+<body class="home">
 <header>
 <div class="names"><a class="by" href="https://spirket.github.io/">Spirket</a><a class="brand" href="./"><img src="./mark.svg" width="34" height="34" alt="">Flow</a></div>
-<nav><a href="./#play">Playground</a><a href="./docs/">Documentation</a><a href="https://www.npmjs.com/package/@spirket/flow">npm</a><a href="https://github.com/spirket/flow">GitHub</a><spirket-packages lang="en" current="flow"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="./fa/" lang="fa" hreflang="fa">فارسی</a></nav>
+<nav><a class="wide" href="./#play">Playground</a><a href="./docs/">Docs</a><a class="wide" href="https://www.npmjs.com/package/@spirket/flow">npm</a><a class="wide" href="https://github.com/spirket/flow">GitHub</a><spirket-packages lang="en" current="flow"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="./fa/" lang="fa" hreflang="fa">فارسی</a></nav>
 </header>
-<main><h1>Follow a decision. Map a team.</h1><p>Give Flow your data, and it places the cards and draws the lines. Try Story to walk through the review loop, or OrgChart and select a manager to fold a team.</p>
-<div id="play"><div id="settings"><label>View<select id="mode"><option value="Flowchart">Flowchart</option><option value="OrgChart">OrgChart</option><option value="Story">Story</option></select></label><label>Framework<select id="framework"><option value="React">React</option><option value="Vue">Vue</option><option value="JavaScript">JavaScript</option></select></label><label>Layout<select id="direction"><option value="vertical">Vertical</option><option value="horizontal">Horizontal</option></select></label><label>Theme<select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Text<select id="dir"><option value="ltr">Left to right</option><option value="rtl">Right to left</option></select></label><label><input id="mini" type="checkbox" checked>Mini map</label></div>
-<div id="canvas"></div><p role="alert" id="err"></p>
-<details><summary>Edit the data</summary><div><textarea id="input" aria-label="Diagram data in JSON" spellcheck="false" dir="ltr"></textarea><button id="apply">Apply</button> <button id="reset">Reset the example</button></div></details></div>
-<p class="facts">MIT licensed · <bdi>3.8</bdi> KB after gzip · No dependencies</p>
-<h2>Use this diagram</h2><p>Install the package, then copy the code of the diagram above. <a href="docs/">Read the documentation</a></p>
+<main>
+<section class="hero"><div class="intro"><h1>Draw the path. Then walk it.</h1><p>Flow turns a list of steps into a flowchart, and a list of people into an org chart. It places the cards, draws the lines and can lead someone through, one step at a time.</p>
+<button type="button" id="walk">Walk through a refund</button>
+<p class="facts"><bdi>3.8</bdi> KB after gzip · No dependencies · MIT licensed</p></div>
+<div class="stage"><div id="refund"></div><p id="caption" aria-live="polite"></p></div></section>
+<section class="team"><div class="intro"><h2>Fold a company down to one team.</h2><p>Give each person a manager, and Flow builds the tree. Select a manager here to fold or open their team, or search for a name.</p></div><div id="company"></div></section>
+<section class="play" id="play"><h2>Change the data. Watch it move.</h2><p>Start from an example and edit it. Then take the code for your framework: it draws the diagram you see.</p>
+<div class="bench"><form id="settings"><fieldset class="choice"><legend>Example</legend><label><input type="radio" name="mode" value="Flowchart" checked><span>Flowchart</span></label><label><input type="radio" name="mode" value="OrgChart"><span>Org chart</span></label><label><input type="radio" name="mode" value="Story"><span>Story</span></label></fieldset><fieldset class="choice"><legend>Layout</legend><label><input type="radio" name="direction" value="vertical" checked><span>Vertical</span></label><label><input type="radio" name="direction" value="horizontal"><span>Horizontal</span></label></fieldset><fieldset class="choice"><legend>Theme</legend><label><input type="radio" name="theme" value="light" checked><span>Light</span></label><label><input type="radio" name="theme" value="dark"><span>Dark</span></label></fieldset><fieldset class="choice"><legend>Text</legend><label><input type="radio" name="dir" value="ltr" checked><span>LTR</span></label><label><input type="radio" name="dir" value="rtl"><span>RTL</span></label></fieldset><label class="check"><input id="mini" type="checkbox" checked>Mini map</label></form>
+<div class="view"><div id="canvas"></div><p>Drag to move. Hold Ctrl or ⌘ and scroll to zoom.</p></div>
+<div class="panel"><fieldset class="choice"><legend>Data and code</legend><label><input type="radio" name="panel" value="Data" checked><span>Data</span></label><label><input type="radio" name="panel" value="React"><span>React</span></label><label><input type="radio" name="panel" value="Vue"><span>Vue</span></label><label><input type="radio" name="panel" value="JavaScript"><span>JavaScript</span></label></fieldset>
+<div id="data"><textarea id="input" aria-label="Diagram data in JSON" spellcheck="false" dir="ltr"></textarea><p role="alert" id="err"></p><button type="button" id="reset">Reset the example</button></div>
+<div class="code" dir="ltr" id="output" hidden><div class="block"><pre id="source" tabindex="0"></pre><button type="button" class="copy">Copy</button></div></div></div></div></section>
+<section class="start"><div><h2>Put it in your project</h2><p>Install the package, then open the guide for your framework.</p></div><div>
 <div class="code" dir="ltr"><div class="tabs" role="group"><button type="button" aria-pressed="true">npm</button><button type="button" aria-pressed="false">pnpm</button><button type="button" aria-pressed="false">yarn</button><button type="button" aria-pressed="false">bun</button></div><div class="block"><pre tabindex="0">npm install @spirket/flow</pre><pre tabindex="0" hidden>pnpm add @spirket/flow</pre><pre tabindex="0" hidden>yarn add @spirket/flow</pre><pre tabindex="0" hidden>bun add @spirket/flow</pre><button type="button" class="copy">Copy</button></div></div>
-<div class="code" dir="ltr"><div class="block"><pre id="source" tabindex="0"></pre><button type="button" id="copy" class="copy">Copy</button></div></div></main>
-<footer><a href="https://spirket.github.io/packages/flow/">Spirket</a><a href="https://github.com/spirket/flow/issues">Report an issue</a><span>MIT · <bdi>Flow 0.2.0</bdi></span></footer>
+<ul><li><a href="docs/#react"><bdi>React</bdi></a></li><li><a href="docs/#vue"><bdi>Vue</bdi></a></li><li><a href="docs/#nextjs"><bdi>Next.js</bdi></a></li><li><a href="docs/#nuxt"><bdi>Nuxt</bdi></a></li><li><a href="docs/#javascript"><bdi>JavaScript</bdi></a></li></ul></div></section>
+</main>
+<footer><div><a href="https://spirket.github.io/packages/flow/">Spirket</a><a href="./#play">Playground</a><a href="./docs/">Docs</a><a href="https://www.npmjs.com/package/@spirket/flow">npm</a><a href="https://github.com/spirket/flow">GitHub</a><a href="https://github.com/spirket/flow/issues">Report an issue</a><span>MIT · <bdi>Flow 0.2.1</bdi></span></div></footer>
 </body>
 </html>
