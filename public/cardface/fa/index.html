@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cardface — کامپوننت کارت بانکی برای React، Vue و جاوااسکریپت</title>
-<meta name="description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۲۶ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
+<meta name="description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۶۳ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
 <link rel="canonical" href="https://spirket.github.io/cardface/fa/">
 <link rel="alternate" hreflang="en" href="https://spirket.github.io/cardface/">
 <link rel="alternate" hreflang="fa" href="https://spirket.github.io/cardface/fa/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spirket.github.io/cardface/fa/">
 <meta property="og:title" content="Cardface — کامپوننت کارت بانکی برای React، Vue و جاوااسکریپت">
-<meta property="og:description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۲۶ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
+<meta property="og:description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۶۳ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
 <meta property="og:image" content="https://spirket.github.io/cardface/cards.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Cardface","url":"https://spirket.github.io/cardface/","codeRepository":"https://github.com/spirket/cardface","programmingLanguage":"TypeScript","runtimePlatform":["React","Vue","JavaScript"]}</script>
@@ -25,11 +25,11 @@
 <body>
 <header>
 <div class="names"><a class="by" href="https://spirket.github.io/fa/">Spirket</a><a class="brand" href="../fa/"><img src="../mark.svg" width="34" height="34" alt="">Cardface</a></div>
-<nav><a href="../fa/#cards">کارت‌ها</a><a href="../fa/docs/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="fa" current="cardface"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../" lang="en" hreflang="en">English</a></nav>
+<nav><a href="../fa/banks/">همه‌ی بانک‌ها</a><a href="../fa/docs/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="fa" current="cardface"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../" lang="en" hreflang="en">English</a></nav>
 </header>
 <main>
 <section class="hero">
-<div class="intro"><h1>کارتی که پشت شماره است.</h1><p>شماره‌ی کارت را بنویسید تا Cardface خود کارت را بکشد: شبکه، بانک و رنگ‌هایش. برای React، Vue و جاوااسکریپت خالص.</p><pre class="install" dir="ltr">npm install @spirket/cardface</pre><p class="facts">مجوز MIT · ۱۵٫۷ کیلوبایت بعد از gzip · بدون وابستگی · شماره از صفحه بیرون نمی‌رود</p></div>
+<div class="intro"><h1>کارتی که پشت شماره است.</h1><p>شماره‌ی کارت را بنویسید تا Cardface خود کارت را بکشد: شبکه، بانک و رنگ‌هایش. برای React، Vue و جاوااسکریپت خالص.</p><pre class="install" dir="ltr">npm install @spirket/cardface</pre><p class="facts">مجوز MIT · ۱۶٫۱ کیلوبایت بعد از gzip · بدون وابستگی · شماره از صفحه بیرون نمی‌رود</p></div>
 <div class="demo">
 <div id="card"></div>
 <form onsubmit="return false">
@@ -40,12 +40,14 @@
 <label class="language">زبان کارت<select id="locale"></select></label>
 </form>
 </div>
-<div class="try"><b id="try">یک کارت را امتحان کنید</b><div id="samples" role="group" aria-labelledby="try"></div></div>
+<div class="try"><b id="try">یک کارت را امتحان کنید</b><div id="samples" role="group" aria-labelledby="try"></div>
+<b id="ways">یک شماره، با هر شکل نوشتن</b><div id="formats" role="group" aria-labelledby="ways" dir="ltr"></div></div>
 </section>
 <section id="cards">
-<h2>۱۷٬۳۲۶ بانک در ۲۱۷ کشور</h2><p>۱۶۹ بانک کارتی با رنگ خودشان دارند. بقیه نام خود و یک ظاهر ثابت می‌گیرند. برای دیدن هر کارت در اندازه‌ی بزرگ، آن را انتخاب کنید.</p>
+<h2>۱۷٬۳۶۳ بانک در ۲۱۷ کشور</h2><p>۱۶۹ بانک کارتی با رنگ خودشان دارند. بقیه نام خود و یک ظاهر ثابت می‌گیرند. برای دیدن هر کارت در اندازه‌ی بزرگ، آن را انتخاب کنید.</p>
 <div class="tools"><div id="tabs" role="group" aria-label="کارت‌ها"><button type="button" aria-pressed="false">شبکه‌ها</button><button type="button" aria-pressed="true">بانک‌ها</button></div><input id="search" type="search" placeholder="جست‌وجوی بانک" aria-label="جست‌وجوی بانک"></div>
 <div id="grid"></div><p id="none" hidden>کارتی با این نام اینجا نیست. شاید بانک از روی شماره‌ی کارت شناخته شود.</p>
+<p><a class="button" href="banks/">جست‌وجو در همه‌ی بانک‌ها</a></p>
 </section>
 <section id="code">
 <div><h2>دو خط در فرم شما</h2><p>کامپوننت Card کارت را می‌کشد و useBank بانک شماره را پیدا می‌کند. وقتی کاربر به کد امنیتی می‌رسد، کارت برمی‌گردد.</p><a class="button" href="docs/">همه‌ی گزینه‌ها</a></div>

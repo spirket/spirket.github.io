@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank cards of 17,363 banks in 217 countries · Cardface</title>
+<meta name="description" content="Search the cards of 17,363 banks by name, country or the first digits of a card, and see how Cardface draws each one.">
+<link rel="canonical" href="https://spirket.github.io/cardface/banks/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/cardface/banks/">
+<link rel="alternate" hreflang="fa" href="https://spirket.github.io/cardface/fa/banks/">
+<link rel="alternate" hreflang="x-default" href="https://spirket.github.io/cardface/banks/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spirket.github.io/cardface/banks/">
+<meta property="og:title" content="Bank cards of 17,363 banks in 217 countries · Cardface">
+<meta property="og:description" content="Search the cards of 17,363 banks by name, country or the first digits of a card, and see how Cardface draws each one.">
+<meta property="og:image" content="https://spirket.github.io/cardface/cards.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Cardface","url":"https://spirket.github.io/cardface/","codeRepository":"https://github.com/spirket/cardface","programmingLanguage":"TypeScript","runtimePlatform":["React","Vue","JavaScript"]}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../page.css">
+<script type="module" src="../banks.js"></script>
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+</head>
+<body>
+<header>
+<div class="names"><a class="by" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="34" height="34" alt="">Cardface</a></div>
+<nav><a href="../banks/">All the banks</a><a href="../docs/">Docs</a><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="en" current="cardface"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/banks/" lang="fa" hreflang="fa">فارسی</a></nav>
+</header>
+<main class="banks">
+<h1>All the banks</h1><p>Search by the name of a bank or a country, or by the first six digits of a card. Banks with a card in their own colors come first. The others get their name and a steady look.</p>
+<form class="tools" role="search" onsubmit="return false"><input id="search" type="search" placeholder="Bank, country or first digits" aria-label="Bank, country or first digits" autocomplete="off" spellcheck="false" dir="auto"><select id="country" aria-label="Country"><option value="">All countries</option></select><label class="own"><input id="own" type="checkbox"> Only cards in their own colors</label></form>
+<p id="count" role="status"></p>
+<div id="grid"></div><div id="more"></div>
+<dialog id="bank" aria-labelledby="bank-name"><button type="button" id="close" aria-label="Close">×</button><div id="large"></div><h2 id="bank-name"></h2><p id="bank-about"></p><pre dir="ltr"></pre></dialog>
+</main>
+<footer><span>The cards are drawings in the colors of each bank, not copies. Names and logos belong to their owners.</span><span dir="ltr">Cardface 0.1.0</span></footer>
+</body>
+</html>
