@@ -196,29 +196,29 @@
   {
    "title": { "en": "Get started", "fa": "شروع" },
    "pages": [
-    ["installation", "Installation", "نصب"],
-    ["react", "React", "React"],
-    ["vue", "Vue", "Vue"],
-    ["core", "Without a framework", "بدون فریم‌ورک"]
+    ["installation", "Installation", "نصب", "#install"],
+    ["react", "React", "React", "#react"],
+    ["vue", "Vue", "Vue", "#vue"],
+    ["core", "Without a framework", "بدون فریم‌ورک", "#core"]
    ]
   },
   {
    "title": { "en": "Examples", "fa": "نمونه‌ها" },
    "pages": [
-    ["examples/confirm", "Confirmation", "پرسش تایید"],
-    ["examples/promise", "Promises", "Promise"],
-    ["examples/custom-icons", "Custom icons", "آیکون دلخواه"],
-    ["examples/custom-content", "Title and body", "عنوان و متن"],
-    ["examples/animations", "Motion and progress", "حرکت و پیشرفت"]
+    ["examples/confirm", "Confirmation", "پرسش تایید", "#confirm"],
+    ["examples/promise", "Promises", "Promise", "#api"],
+    ["examples/custom-icons", "Custom icons", "آیکون دلخواه", "#content"],
+    ["examples/custom-content", "Title and body", "عنوان و متن", "#content"],
+    ["examples/animations", "Motion and progress", "حرکت و پیشرفت", "#style"]
    ]
   },
   {
    "title": { "en": "Reference", "fa": "مرجع" },
    "pages": [
-    ["api", "API reference", "مرجع API"],
-    ["customization", "Themes and styles", "ظاهر"],
-    ["migration", "Migration from 0.x", "مهاجرت از 0.x"],
-    ["changelog", "Changelog", "تغییرات"]
+    ["api", "API reference", "مرجع API", "#api"],
+    ["customization", "Themes and styles", "ظاهر", "#style"],
+    ["migration", "Migration from 0.x", "مهاجرت از 0.x", "#migration"],
+    ["changelog", "Changelog", "تغییرات", "../changelog/"]
    ]
   }
  ],

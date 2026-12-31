@@ -1,3 +1,4 @@
+import { guideUrl } from './guide.mjs';
 import { blogRoutes } from './blog.mjs'
 
 const labels = {
@@ -60,7 +61,7 @@ export function hubRoutes(pkgs,{cards,escape,site,glyph,stage}){
   })
   const directory=(lang,mode)=>grid(pkgs.map(p=>{
     const demo = p.playground ?? (p.picture==='toast' ? 'playground/' : null)
-    const url = mode==='play' ? (demo ? p.docs.en+demo : base(lang)+'/#'+p.name) : p.docs[lang]+(p.guide??'install/')
+    const url = mode==='play' ? (demo ? p.docs.en+demo : base(lang)+'/#'+p.name) : guideUrl(p,lang)
     return tile(url,p.name,p.summary[lang])
   }).join(''))
   return [
