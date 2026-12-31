@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardface — Bank card component for React, Vue and JavaScript</title>
+<meta name="description" content="Draw the bank card behind a card number while the user types. 25 networks, 17,326 banks in 217 countries, 37 languages and RTL. No dependencies.">
+<link rel="canonical" href="https://spirket.github.io/cardface/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/cardface/">
+<link rel="alternate" hreflang="fa" href="https://spirket.github.io/cardface/fa/">
+<link rel="alternate" hreflang="x-default" href="https://spirket.github.io/cardface/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spirket.github.io/cardface/">
+<meta property="og:title" content="Cardface — Bank card component for React, Vue and JavaScript">
+<meta property="og:description" content="Draw the bank card behind a card number while the user types. 25 networks, 17,326 banks in 217 countries, 37 languages and RTL. No dependencies.">
+<meta property="og:image" content="https://spirket.github.io/cardface/cards.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Cardface","url":"https://spirket.github.io/cardface/","codeRepository":"https://github.com/spirket/cardface","programmingLanguage":"TypeScript","runtimePlatform":["React","Vue","JavaScript"]}</script>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./page.css">
+<script type="module" src="./main.js"></script>
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+</head>
+<body>
+<header>
+<div class="names"><a class="by" href="https://spirket.github.io/">Spirket</a><a class="brand" href="./"><img src="./mark.svg" width="34" height="34" alt="">Cardface</a></div>
+<nav><a href="./#cards">Cards</a><a href="./docs/">Docs</a><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="en" current="cardface"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="./fa/" lang="fa" hreflang="fa">فارسی</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="intro"><h1>The card behind the number.</h1><p>Type a card number, and Cardface draws the card: its network, its bank, its colors. For React, Vue and plain JavaScript.</p><pre class="install" dir="ltr">npm install @spirket/cardface</pre><p class="facts">MIT licensed · 15.7 KB after gzip · No dependencies · The number never leaves the page</p></div>
+<div class="demo">
+<div id="card"></div>
+<form onsubmit="return false">
+<label class="number">Card number<input id="number" autocomplete="off" spellcheck="false" inputmode="numeric" maxlength="30" dir="ltr"></label>
+<label class="name">Name on card<input id="name" autocomplete="off" spellcheck="false" maxlength="40" dir="auto"></label>
+<label class="expiry">Expiry<input id="expiry" autocomplete="off" spellcheck="false" maxlength="9" dir="ltr"></label>
+<label class="cvc">Security code<input id="cvc" autocomplete="off" spellcheck="false" inputmode="numeric" maxlength="4" dir="ltr"></label>
+<label class="language">Language of the card<select id="locale"></select></label>
+</form>
+</div>
+<div class="try"><b id="try">Try a card</b><div id="samples" role="group" aria-labelledby="try"></div></div>
+</section>
+<section id="cards">
+<h2>17,326 banks in 217 countries</h2><p>169 of them have a card in their own colors. The others get their name and a steady look. Choose a card to see it large.</p>
+<div class="tools"><div id="tabs" role="group" aria-label="Cards"><button type="button" aria-pressed="false">Networks</button><button type="button" aria-pressed="true">Banks</button></div><input id="search" type="search" placeholder="Search banks" aria-label="Search banks"></div>
+<div id="grid"></div><p id="none" hidden>No card has this name here. The bank may still be recognized by its number.</p>
+</section>
+<section id="code">
+<div><h2>Two lines in your form</h2><p>Card draws the card, and useBank finds the bank of the number. Focus on the security code turns the card.</p><a class="button" href="docs/">All the options</a></div>
+<div class="code"><div class="picker" dir="ltr"><div role="group" aria-label="Two lines in your form"><button type="button" data-code="code-0" aria-pressed="true">React</button><button type="button" data-code="code-1" aria-pressed="false">Vue</button><button type="button" data-code="code-2" aria-pressed="false">JavaScript</button></div><button type="button" id="copy">Copy</button></div><pre id="code-0" dir="ltr">'use client'
+import { useState } from 'react'
+import { Card, useBank, type Field } from '@spirket/cardface/react'
+import '@spirket/cardface/style.css'
+
+export function CardForm() {
+  const [number, setNumber] = useState('')
+  const [name, setName] = useState('')
+  const [expiry, setExpiry] = useState('')
+  const [cvc, setCvc] = useState('')
+  const [focused, setFocused] = useState&lt;Field | null&gt;(null)
+  const bank = useBank(number)
+
+  return (
+    &lt;form onBlur={() =&gt; setFocused(null)}&gt;
+      &lt;Card {...{ number, name, expiry, cvc, focused, bank }} /&gt;
+      &lt;input aria-label="Card number" autoComplete="cc-number" inputMode="numeric"
+        value={number} onChange={(e) =&gt; setNumber(e.target.value)}
+        onFocus={() =&gt; setFocused('number')} /&gt;
+      &lt;input aria-label="Name on card" autoComplete="cc-name"
+        value={name} onChange={(e) =&gt; setName(e.target.value)}
+        onFocus={() =&gt; setFocused('name')} /&gt;
+      &lt;input aria-label="Expiry" autoComplete="cc-exp" placeholder="MM/YY"
+        value={expiry} onChange={(e) =&gt; setExpiry(e.target.value)}
+        onFocus={() =&gt; setFocused('expiry')} /&gt;
+      &lt;input aria-label="Security code" autoComplete="cc-csc" inputMode="numeric"
+        value={cvc} onChange={(e) =&gt; setCvc(e.target.value)}
+        onFocus={() =&gt; setFocused('cvc')} /&gt;
+    &lt;/form&gt;
+  )
+}</pre><pre id="code-1" dir="ltr" hidden>&lt;script setup lang="ts"&gt;
+import { ref } from 'vue'
+import { Card, useBank, type Field } from '@spirket/cardface/vue'
+import '@spirket/cardface/style.css'
+
+const number = ref('')
+const name = ref('')
+const expiry = ref('')
+const cvc = ref('')
+const focused = ref&lt;Field | null&gt;(null)
+const bank = useBank(number)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;form @focusout="focused = null"&gt;
+    &lt;Card :number :name :expiry :cvc :focused :bank /&gt;
+    &lt;input v-model="number" aria-label="Card number" autocomplete="cc-number"
+      inputmode="numeric" @focus="focused = 'number'" /&gt;
+    &lt;input v-model="name" aria-label="Name on card" autocomplete="cc-name"
+      @focus="focused = 'name'" /&gt;
+    &lt;input v-model="expiry" aria-label="Expiry" autocomplete="cc-exp" placeholder="MM/YY"
+      @focus="focused = 'expiry'" /&gt;
+    &lt;input v-model="cvc" aria-label="Security code" autocomplete="cc-csc"
+      inputmode="numeric" @focus="focused = 'cvc'" /&gt;
+  &lt;/form&gt;
+&lt;/template&gt;</pre><pre id="code-2" dir="ltr" hidden>import { createCard } from '@spirket/cardface'
+import { loadBank } from '@spirket/cardface/banks'
+import '@spirket/cardface/style.css'
+
+const card = createCard('#card')
+const input = document.querySelector('#number')
+
+input.addEventListener('input', async () =&gt; {
+  const number = input.value
+  card.update({ number })
+  const bank = await loadBank(number)
+  if (input.value === number) card.update({ bank })
+})
+
+// card.destroy() takes it off the page.</pre></div>
+</section>
+</main>
+<footer><span>The cards are drawings in the colors of each bank, not copies. Names and logos belong to their owners.</span><span dir="ltr">Cardface 0.1.0</span></footer>
+</body>
+</html>

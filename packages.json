@@ -2165,5 +2165,264 @@
         ]
       ]
     }
+  },
+  {
+    "name": "cardface",
+    "sitemap": "https://spirket.github.io/cardface/sitemap.xml",
+    "ecosystem": "javascript",
+    "short": {
+      "en": "Cardface",
+      "fa": "کارت بانکی"
+    },
+    "featured": true,
+    "license": "MIT",
+    "repo": "https://github.com/spirket/cardface",
+    "docs": {
+      "en": "https://spirket.github.io/cardface/",
+      "fa": "https://spirket.github.io/cardface/fa/"
+    },
+    "guide": "docs/",
+    "playground": "#try",
+    "picture": "cardface",
+    "glyph": "receipt",
+    "heading": {
+      "en": "Bank cards for React and Vue",
+      "fa": "کارت بانکی برای React و Vue"
+    },
+    "summary": {
+      "en": "Draw the bank card of a card number. The network and the bank are found while the user types, with 17,326 banks in 217 countries, 37 languages and RTL.",
+      "fa": "کارت بانکی را از روی شماره‌ی آن نشان دهید. شبکه و بانک هم‌زمان با تایپ پیدا می‌شوند؛ با ۱۷٬۳۲۶ بانک در ۲۱۷ کشور، ۳۷ زبان و راست‌به‌چپ."
+    },
+    "keywords": {
+      "en": "credit card debit card Visa Mastercard BIN bank payment form TypeScript RTL",
+      "fa": "کارت بانکی کارت اعتباری ویزا مسترکارت شتاب شماره کارت فرم پرداخت تایپ اسکریپت"
+    },
+    "requires": {
+      "en": "JavaScript, React 18+ or Vue 3.5+",
+      "fa": "جاوااسکریپت، React 18 به بالا یا Vue 3.5 به بالا"
+    },
+    "install": {
+      "React": {
+        "command": "npm install @spirket/cardface",
+        "registry": [
+          "npm",
+          "https://www.npmjs.com/package/@spirket/cardface"
+        ],
+        "code": [
+          [
+            "import { Card, useBank } from '@spirket/cardface/react'",
+            ""
+          ],
+          [
+            "import '@spirket/cardface/style.css'",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "export function Preview({ number }: { number: string }) {",
+            ""
+          ],
+          [
+            "  const bank = useBank(number)",
+            ""
+          ],
+          [
+            "  return <Card number={number} bank={bank} />",
+            ""
+          ],
+          [
+            "}",
+            ""
+          ]
+        ]
+      },
+      "Vue": {
+        "command": "npm install @spirket/cardface",
+        "registry": [
+          "npm",
+          "https://www.npmjs.com/package/@spirket/cardface"
+        ],
+        "code": [
+          [
+            "<script setup lang=\"ts\">",
+            ""
+          ],
+          [
+            "import { ref } from 'vue'",
+            ""
+          ],
+          [
+            "import { Card, useBank } from '@spirket/cardface/vue'",
+            ""
+          ],
+          [
+            "import '@spirket/cardface/style.css'",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "const number = ref('')",
+            ""
+          ],
+          [
+            "const bank = useBank(number)",
+            ""
+          ],
+          [
+            "</script>",
+            ""
+          ],
+          [
+            "<template><Card :number :bank /></template>",
+            ""
+          ]
+        ]
+      },
+      "Core": {
+        "command": "npm install @spirket/cardface",
+        "registry": [
+          "npm",
+          "https://www.npmjs.com/package/@spirket/cardface"
+        ],
+        "code": [
+          [
+            "import { createCard } from '@spirket/cardface'",
+            ""
+          ],
+          [
+            "import { loadBank } from '@spirket/cardface/banks'",
+            ""
+          ],
+          [
+            "import '@spirket/cardface/style.css'",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "const number = '535522******1234'",
+            ""
+          ],
+          [
+            "createCard('#card', { number, bank: await loadBank(number) })",
+            ""
+          ]
+        ]
+      }
+    },
+    "menu": {
+      "en": "Bank cards for React, Vue and JS",
+      "fa": "کارت بانکی برای React، Vue و JS"
+    },
+    "seo": {
+      "en": {
+        "title": "Cardface — Bank card component for React, Vue and JS",
+        "description": "Install @spirket/cardface and show the bank card behind a card number. 25 networks, banks in 217 countries, 37 languages and right-to-left cards."
+      },
+      "fa": {
+        "title": "کامپوننت کارت بانکی برای React، Vue و جاوااسکریپت | Cardface",
+        "description": "با Cardface کارت بانکی را از روی شماره‌ی آن نشان دهید. ۲۵ شبکه، بانک‌های ۲۱۷ کشور، ۳۷ زبان و کارت راست‌به‌چپ. نمونه‌ی زنده را امتحان کنید."
+      }
+    },
+    "features": {
+      "en": [
+        [
+          "Banks of the world",
+          "17,326 banks in 217 countries, found from the first six digits."
+        ],
+        [
+          "Each network’s layout",
+          "Digit groups, lengths and the place of the security code for 25 networks."
+        ],
+        [
+          "37 languages",
+          "The words, the direction and the digits follow the language of the card."
+        ],
+        [
+          "Numbers in any script",
+          "Latin, Persian, Arabic, Hindi and other digits, both typed and shown."
+        ],
+        [
+          "Saved cards",
+          "Hidden digits work too, so the first digits are enough for the bank."
+        ],
+        [
+          "Your own card",
+          "Give your company’s card its colors, drawing and logo."
+        ]
+      ],
+      "fa": [
+        [
+          "بانک‌های دنیا",
+          "۱۷٬۳۲۶ بانک در ۲۱۷ کشور، از روی شش رقم اول شماره."
+        ],
+        [
+          "چیدمان هر شبکه",
+          "گروه‌بندی رقم‌ها، طول شماره و جای کد امنیتی برای ۲۵ شبکه."
+        ],
+        [
+          "۳۷ زبان",
+          "متن، جهت و رقم‌های کارت از زبان آن پیروی می‌کنند."
+        ],
+        [
+          "عدد به هر خطی",
+          "رقم‌های لاتین، فارسی، عربی، هندی و خط‌های دیگر، در ورودی و روی کارت."
+        ],
+        [
+          "کارت ذخیره‌شده",
+          "رقم‌های پنهان هم پذیرفته می‌شوند و رقم‌های اول برای پیدا کردن بانک کافی است."
+        ],
+        [
+          "کارت اختصاصی شما",
+          "رنگ، طرح و لوگوی کارت شرکت خود را تعیین کنید."
+        ]
+      ]
+    },
+    "reliability": {
+      "en": [
+        [
+          "The number stays on the page",
+          "Cardface sends, stores and logs nothing. The list of banks is in the package."
+        ],
+        [
+          "No dependencies",
+          "The core is under 17 KB after gzip, and only the banks of the first two digits are loaded."
+        ],
+        [
+          "Private for screen readers",
+          "They hear the bank, the network and the last four digits, never the whole number."
+        ],
+        [
+          "Server rendering",
+          "The server and the browser draw the same card."
+        ]
+      ],
+      "fa": [
+        [
+          "شماره در صفحه می‌ماند",
+          "پکیج هیچ چیزی را نمی‌فرستد، ذخیره یا لاگ نمی‌کند. فهرست بانک‌ها داخل پکیج است."
+        ],
+        [
+          "بدون وابستگی",
+          "هسته بعد از gzip کمتر از 17 KB است و فقط بانک‌های همان دو رقم اول بارگذاری می‌شوند."
+        ],
+        [
+          "حفظ شماره در صفحه‌خوان",
+          "صفحه‌خوان نام بانک، شبکه و چهار رقم آخر را می‌خواند، نه کل شماره را."
+        ],
+        [
+          "رندر در سرور",
+          "سرور و مرورگر یک کارت یکسان می‌کشند."
+        ]
+      ]
+    }
   }
 ]

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardface — کامپوننت کارت بانکی برای React، Vue و جاوااسکریپت</title>
+<meta name="description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۲۶ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
+<link rel="canonical" href="https://spirket.github.io/cardface/fa/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/cardface/">
+<link rel="alternate" hreflang="fa" href="https://spirket.github.io/cardface/fa/">
+<link rel="alternate" hreflang="x-default" href="https://spirket.github.io/cardface/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spirket.github.io/cardface/fa/">
+<meta property="og:title" content="Cardface — کامپوننت کارت بانکی برای React، Vue و جاوااسکریپت">
+<meta property="og:description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۲۶ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
+<meta property="og:image" content="https://spirket.github.io/cardface/cards.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Cardface","url":"https://spirket.github.io/cardface/","codeRepository":"https://github.com/spirket/cardface","programmingLanguage":"TypeScript","runtimePlatform":["React","Vue","JavaScript"]}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../page.css">
+<script type="module" src="../main.js"></script>
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+</head>
+<body>
+<header>
+<div class="names"><a class="by" href="https://spirket.github.io/fa/">Spirket</a><a class="brand" href="../fa/"><img src="../mark.svg" width="34" height="34" alt="">Cardface</a></div>
+<nav><a href="../fa/#cards">کارت‌ها</a><a href="../fa/docs/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="fa" current="cardface"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../" lang="en" hreflang="en">English</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="intro"><h1>کارتی که پشت شماره است.</h1><p>شماره‌ی کارت را بنویسید تا Cardface خود کارت را بکشد: شبکه، بانک و رنگ‌هایش. برای React، Vue و جاوااسکریپت خالص.</p><pre class="install" dir="ltr">npm install @spirket/cardface</pre><p class="facts">مجوز MIT · ۱۵٫۷ کیلوبایت بعد از gzip · بدون وابستگی · شماره از صفحه بیرون نمی‌رود</p></div>
+<div class="demo">
+<div id="card"></div>
+<form onsubmit="return false">
+<label class="number">شماره‌ی کارت<input id="number" autocomplete="off" spellcheck="false" inputmode="numeric" maxlength="30" dir="ltr"></label>
+<label class="name">نام روی کارت<input id="name" autocomplete="off" spellcheck="false" maxlength="40" dir="auto"></label>
+<label class="expiry">تاریخ انقضا<input id="expiry" autocomplete="off" spellcheck="false" maxlength="9" dir="ltr"></label>
+<label class="cvc">کد امنیتی<input id="cvc" autocomplete="off" spellcheck="false" inputmode="numeric" maxlength="4" dir="ltr"></label>
+<label class="language">زبان کارت<select id="locale"></select></label>
+</form>
+</div>
+<div class="try"><b id="try">یک کارت را امتحان کنید</b><div id="samples" role="group" aria-labelledby="try"></div></div>
+</section>
+<section id="cards">
+<h2>۱۷٬۳۲۶ بانک در ۲۱۷ کشور</h2><p>۱۶۹ بانک کارتی با رنگ خودشان دارند. بقیه نام خود و یک ظاهر ثابت می‌گیرند. برای دیدن هر کارت در اندازه‌ی بزرگ، آن را انتخاب کنید.</p>
+<div class="tools"><div id="tabs" role="group" aria-label="کارت‌ها"><button type="button" aria-pressed="false">شبکه‌ها</button><button type="button" aria-pressed="true">بانک‌ها</button></div><input id="search" type="search" placeholder="جست‌وجوی بانک" aria-label="جست‌وجوی بانک"></div>
+<div id="grid"></div><p id="none" hidden>کارتی با این نام اینجا نیست. شاید بانک از روی شماره‌ی کارت شناخته شود.</p>
+</section>
+<section id="code">
+<div><h2>دو خط در فرم شما</h2><p>کامپوننت Card کارت را می‌کشد و useBank بانک شماره را پیدا می‌کند. وقتی کاربر به کد امنیتی می‌رسد، کارت برمی‌گردد.</p><a class="button" href="docs/">همه‌ی گزینه‌ها</a></div>
+<div class="code"><div class="picker" dir="ltr"><div role="group" aria-label="دو خط در فرم شما"><button type="button" data-code="code-0" aria-pressed="true">React</button><button type="button" data-code="code-1" aria-pressed="false">Vue</button><button type="button" data-code="code-2" aria-pressed="false">JavaScript</button></div><button type="button" id="copy">کپی</button></div><pre id="code-0" dir="ltr">'use client'
+import { useState } from 'react'
+import { Card, useBank, type Field } from '@spirket/cardface/react'
+import '@spirket/cardface/style.css'
+
+export function CardForm() {
+  const [number, setNumber] = useState('')
+  const [name, setName] = useState('')
+  const [expiry, setExpiry] = useState('')
+  const [cvc, setCvc] = useState('')
+  const [focused, setFocused] = useState&lt;Field | null&gt;(null)
+  const bank = useBank(number)
+
+  return (
+    &lt;form onBlur={() =&gt; setFocused(null)}&gt;
+      &lt;Card {...{ number, name, expiry, cvc, focused, bank }} locale="fa" /&gt;
+      &lt;input aria-label="شماره‌ی کارت" autoComplete="cc-number" inputMode="numeric"
+        value={number} onChange={(e) =&gt; setNumber(e.target.value)}
+        onFocus={() =&gt; setFocused('number')} /&gt;
+      &lt;input aria-label="نام روی کارت" autoComplete="cc-name"
+        value={name} onChange={(e) =&gt; setName(e.target.value)}
+        onFocus={() =&gt; setFocused('name')} /&gt;
+      &lt;input aria-label="تاریخ انقضا" autoComplete="cc-exp" placeholder="1408/06"
+        value={expiry} onChange={(e) =&gt; setExpiry(e.target.value)}
+        onFocus={() =&gt; setFocused('expiry')} /&gt;
+      &lt;input aria-label="کد CVV2" autoComplete="cc-csc" inputMode="numeric"
+        value={cvc} onChange={(e) =&gt; setCvc(e.target.value)}
+        onFocus={() =&gt; setFocused('cvc')} /&gt;
+    &lt;/form&gt;
+  )
+}</pre><pre id="code-1" dir="ltr" hidden>&lt;script setup lang="ts"&gt;
+import { ref } from 'vue'
+import { Card, useBank, type Field } from '@spirket/cardface/vue'
+import '@spirket/cardface/style.css'
+
+const number = ref('')
+const name = ref('')
+const expiry = ref('')
+const cvc = ref('')
+const focused = ref&lt;Field | null&gt;(null)
+const bank = useBank(number)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;form @focusout="focused = null"&gt;
+    &lt;Card :number :name :expiry :cvc :focused :bank locale="fa" /&gt;
+    &lt;input v-model="number" aria-label="شماره‌ی کارت" autocomplete="cc-number"
+      inputmode="numeric" @focus="focused = 'number'" /&gt;
+    &lt;input v-model="name" aria-label="نام روی کارت" autocomplete="cc-name"
+      @focus="focused = 'name'" /&gt;
+    &lt;input v-model="expiry" aria-label="تاریخ انقضا" autocomplete="cc-exp" placeholder="1408/06"
+      @focus="focused = 'expiry'" /&gt;
+    &lt;input v-model="cvc" aria-label="کد CVV2" autocomplete="cc-csc"
+      inputmode="numeric" @focus="focused = 'cvc'" /&gt;
+  &lt;/form&gt;
+&lt;/template&gt;</pre><pre id="code-2" dir="ltr" hidden>import { createCard } from '@spirket/cardface'
+import { loadBank } from '@spirket/cardface/banks'
+import '@spirket/cardface/style.css'
+
+const card = createCard('#card', { locale: 'fa' })
+const input = document.querySelector('#number')
+
+input.addEventListener('input', async () =&gt; {
+  const number = input.value
+  card.update({ number })
+  const bank = await loadBank(number)
+  if (input.value === number) card.update({ bank })
+})
+
+// متد card.destroy() کارت را از صفحه برمی‌دارد.</pre></div>
+</section>
+</main>
+<footer><span>کارت‌ها طرح‌هایی با رنگ هر بانک هستند، نه کپی آن‌ها. نام‌ها و لوگوها متعلق به صاحبانشان است.</span><span dir="ltr">Cardface 0.1.0</span></footer>
+</body>
+</html>

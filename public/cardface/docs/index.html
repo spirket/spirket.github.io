@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · Cardface</title>
+<meta name="description" content="Draw the bank card behind a card number while the user types. 25 networks, 17,326 banks in 217 countries, 37 languages and RTL. No dependencies.">
+<link rel="canonical" href="https://spirket.github.io/cardface/docs/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/cardface/docs/">
+<link rel="alternate" hreflang="fa" href="https://spirket.github.io/cardface/fa/docs/">
+<link rel="alternate" hreflang="x-default" href="https://spirket.github.io/cardface/docs/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spirket.github.io/cardface/docs/">
+<meta property="og:title" content="Docs · Cardface">
+<meta property="og:description" content="Draw the bank card behind a card number while the user types. 25 networks, 17,326 banks in 217 countries, 37 languages and RTL. No dependencies.">
+<meta property="og:image" content="https://spirket.github.io/cardface/cards.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Cardface","url":"https://spirket.github.io/cardface/","codeRepository":"https://github.com/spirket/cardface","programmingLanguage":"TypeScript","runtimePlatform":["React","Vue","JavaScript"]}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../page.css">
+
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+</head>
+<body>
+<header>
+<div class="names"><a class="by" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="34" height="34" alt="">Cardface</a></div>
+<nav><a href="../#cards">Cards</a><a href="../docs/">Docs</a><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="en" current="cardface"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/docs/" lang="fa" hreflang="fa">فارسی</a></nav>
+</header>
+<main class="manual"><nav aria-label="Docs"><a href="#installation">Installation</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#javascript">Plain JavaScript</a><a href="#banks">The bank of a card</a><a href="#saved-cards">Saved cards</a><a href="#languages">Languages and digits</a><a href="#your-own-card">Your own card</a><a href="#checking-a-number">Checking a number</a><a href="#options">Options</a><a href="#styling">Styling</a><a href="#server-rendering">Server rendering</a><a href="#security">Security and accessibility</a><a href="#networks">Networks</a><a href="#sources">Sources</a></nav><article><h1>Cardface</h1>
+<p>Cardface draws the bank card behind a card number. It finds the network and the bank while the user types, and the card takes their colors, logo and layout. It works in 37 languages, from left to right and from right to left, and has no runtime dependencies. <a href="https://github.com/spirket/cardface/blob/main/README.fa.md">راهنمای فارسی</a></p>
+<p>Use it next to a payment form, so that people see that they typed the right card, or in a list of saved cards.</p>
+<ul><li>25 networks, such as Visa, Mastercard, UnionPay, RuPay, Mir, Troy, mada and Shetab.</li><li>17,326 banks in 217 countries. 169 of them, such as Chase, Monzo, Nubank, ICBC, SBI and Bank Melli, have a card in their own colors. The others get their name and a steady look.</li><li>Numbers in any script, such as <code dir="ltr">4111</code>, <code dir="ltr">۴۱۱۱</code>, <code dir="ltr">٤١١١</code> and <code dir="ltr">४१११</code>, both typed and shown.</li><li>The number never leaves the page. The list of banks is in the package, and only the part that a card needs is loaded.</li></ul>
+<h2 id="installation">Installation</h2>
+<p>Choose one package manager.</p>
+<pre dir="ltr" tabindex="0">npm install @spirket/cardface
+pnpm add @spirket/cardface
+yarn add @spirket/cardface
+bun add @spirket/cardface</pre>
+<p>Import the stylesheet once in the application.</p>
+<pre dir="ltr" tabindex="0">import '@spirket/cardface/style.css'</pre>
+<h2 id="react">React</h2>
+<p><code dir="ltr">Card</code> draws the card, and <code dir="ltr">useBank</code> finds the bank of the number. It needs React 18 or newer.</p>
+<pre dir="ltr" tabindex="0">'use client'
+import { useState } from 'react'
+import { Card, useBank, type Field } from '@spirket/cardface/react'
+import '@spirket/cardface/style.css'
+
+export function CardForm() {
+  const [number, setNumber] = useState('')
+  const [name, setName] = useState('')
+  const [expiry, setExpiry] = useState('')
+  const [cvc, setCvc] = useState('')
+  const [focused, setFocused] = useState&lt;Field | null&gt;(null)
+  const bank = useBank(number)
+
+  return (
+    &lt;form onBlur={() =&gt; setFocused(null)}&gt;
+      &lt;Card {...{ number, name, expiry, cvc, focused, bank }} /&gt;
+      &lt;input aria-label="Card number" autoComplete="cc-number" inputMode="numeric"
+        value={number} onChange={(e) =&gt; setNumber(e.target.value)}
+        onFocus={() =&gt; setFocused('number')} /&gt;
+      &lt;input aria-label="Name on card" autoComplete="cc-name"
+        value={name} onChange={(e) =&gt; setName(e.target.value)}
+        onFocus={() =&gt; setFocused('name')} /&gt;
+      &lt;input aria-label="Expiry" autoComplete="cc-exp" placeholder="MM/YY"
+        value={expiry} onChange={(e) =&gt; setExpiry(e.target.value)}
+        onFocus={() =&gt; setFocused('expiry')} /&gt;
+      &lt;input aria-label="Security code" autoComplete="cc-csc" inputMode="numeric"
+        value={cvc} onChange={(e) =&gt; setCvc(e.target.value)}
+        onFocus={() =&gt; setFocused('cvc')} /&gt;
+    &lt;/form&gt;
+  )
+}</pre>
+<p>The card turns over when <code dir="ltr">focused</code> is <code dir="ltr">'cvc'</code>. Cards with the code on the front, such as American Express and the Iranian ones, stay as they are.</p>
+<h2 id="vue">Vue</h2>
+<p><code dir="ltr">useBank</code> takes a ref or a getter. It needs Vue 3.5 or newer.</p>
+<pre dir="ltr" tabindex="0">&lt;script setup lang="ts"&gt;
+import { ref } from 'vue'
+import { Card, useBank, type Field } from '@spirket/cardface/vue'
+import '@spirket/cardface/style.css'
+
+const number = ref('')
+const name = ref('')
+const expiry = ref('')
+const cvc = ref('')
+const focused = ref&lt;Field | null&gt;(null)
+const bank = useBank(number)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;form @focusout="focused = null"&gt;
+    &lt;Card :number :name :expiry :cvc :focused :bank /&gt;
+    &lt;input v-model="number" aria-label="Card number" autocomplete="cc-number"
+      inputmode="numeric" @focus="focused = 'number'" /&gt;
+    &lt;input v-model="name" aria-label="Name on card" autocomplete="cc-name"
+      @focus="focused = 'name'" /&gt;
+    &lt;input v-model="expiry" aria-label="Expiry" autocomplete="cc-exp" placeholder="MM/YY"
+      @focus="focused = 'expiry'" /&gt;
+    &lt;input v-model="cvc" aria-label="Security code" autocomplete="cc-csc"
+      inputmode="numeric" @focus="focused = 'cvc'" /&gt;
+  &lt;/form&gt;
+&lt;/template&gt;</pre>
+<h2 id="javascript">Plain JavaScript</h2>
+<p><code dir="ltr">createCard</code> puts a card in an element. <code dir="ltr">update</code> changes the options that you give it and keeps the rest.</p>
+<pre dir="ltr" tabindex="0">import { createCard } from '@spirket/cardface'
+import { loadBank } from '@spirket/cardface/banks'
+import '@spirket/cardface/style.css'
+
+const card = createCard('#card')
+const input = document.querySelector('#number')
+
+input.addEventListener('input', async () =&gt; {
+  const number = input.value
+  card.update({ number })
+  const bank = await loadBank(number)
+  if (input.value === number) card.update({ bank })
+})
+
+// card.destroy() takes it off the page.</pre>
+<h2 id="banks">The bank of a card</h2>
+<p><code dir="ltr">loadBank</code> needs the first six digits. It returns a promise of the bank, or of <code dir="ltr">null</code> when the digits are too few or not in the list.</p>
+<pre dir="ltr" tabindex="0">import { loadBank, loadBankById, loadBankIds } from '@spirket/cardface/banks'
+
+const bank = await loadBank('5355 2200 0000 0000')
+bank?.id // 'monzo'
+bank?.names.en // 'Monzo'
+bank?.country // 'GB'
+
+await loadBankById('nubank') // when your own data has the bank
+await loadBankIds() // the 169 banks with a card in their own colors</pre>
+<p>The list is in 81 files, one for each first two digits, and your bundler loads the one that the card needs. The largest is about 50 KB after gzip. No service is asked.</p>
+<p>Banks get and trade number ranges all the time, and no public list has every one of them. Use the bank for the look of the card, not for a decision about a payment.</p>
+<h2 id="saved-cards">Saved cards</h2>
+<p>Put <code dir="ltr">*</code> or <code dir="ltr">•</code> in place of the hidden digits, as payment services give them. The first digits are enough for the network and the bank.</p>
+<pre dir="ltr" tabindex="0">&lt;Card number="535522******1234" name="Alex Morgan" expiry="08/29" bank={bank} /&gt;</pre>
+<p>With only the last four digits, name the network and the bank yourself.</p>
+<pre dir="ltr" tabindex="0">import { createCard } from '@spirket/cardface'
+import { loadBankById } from '@spirket/cardface/banks'
+
+createCard('#card', {
+  number: '************1234',
+  network: 'visa',
+  bank: await loadBankById('chase')
+})</pre>
+<h2 id="languages">Languages and digits</h2>
+<p><code dir="ltr">locale</code> sets the words, the direction, the digits and the name of the bank. A language without its own words gets English.</p>
+<pre dir="ltr" tabindex="0">&lt;Card number="6037991899731234" name="سارا محمدی" expiry="1408/06" locale="fa" bank={bank} /&gt;
+&lt;Card number="4111111111111111" name="Marie Dupont" expiry="12/29" locale="fr-CA" /&gt;</pre>
+<p>Persian, Pashto, Arabic, Central Kurdish and Bengali cards have their own digits. <code dir="ltr">digits</code> changes that for any language, by the name of a Unicode numbering system.</p>
+<pre dir="ltr" tabindex="0">&lt;Card number="4111111111111111" locale="ar" digits="latn" /&gt;
+&lt;Card number="6070000000000009" locale="hi" digits="deva" /&gt;</pre>
+<p>The languages are Arabic, Azerbaijani, Bengali, Central Kurdish, Chinese (simplified and traditional), Czech, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Pashto, Persian, Polish, Portuguese, Romanian, Russian, Spanish, Swedish, Thai, Turkish, Ukrainian, Urdu, Uzbek and Vietnamese. <code dir="ltr">text</code> replaces any of the words.</p>
+<pre dir="ltr" tabindex="0">&lt;Card locale="en" text={{ name: 'YOUR NAME', valid: 'Expires' }} /&gt;</pre>
+<h2 id="your-own-card">Your own card</h2>
+<p>Give a card of your own company the same type as the banks in the package.</p>
+<pre dir="ltr" tabindex="0">import { createCard, defineBank } from '@spirket/cardface'
+
+const acme = defineBank({
+  id: 'acme',
+  names: { en: 'Acme Pay', de: 'Acme Pay Deutschland' },
+  face: {
+    colors: ['#10233f', '#06101f'],
+    art: 'waves',
+    accents: ['#ff7a45', '#3f7bff']
+  }
+})
+
+createCard('#card', { number: '4111111111111111', bank: acme })</pre>
+<p><code dir="ltr">logo</code> takes an SVG as text. <code dir="ltr">currentColor</code> in it becomes the color of the text on the card. <code dir="ltr">face</code> on a card changes only a part of the look, such as <code dir="ltr">face={{ colors: ['#222', '#000'] }}</code>.</p>
+<div class="table"><table><tr><th>Part of <code dir="ltr">face</code></th><th>What it is</th></tr><tr><td><code dir="ltr">colors</code></td><td>One color, or a gradient from the top left to the bottom right.</td></tr><tr><td><code dir="ltr">ink</code></td><td>The color of the text. White by default.</td></tr><tr><td><code dir="ltr">art</code></td><td>The drawing: <code dir="ltr">arcs</code>, <code dir="ltr">bands</code>, <code dir="ltr">chevrons</code>, <code dir="ltr">discs</code>, <code dir="ltr">dots</code>, <code dir="ltr">facets</code>, <code dir="ltr">globe</code>, <code dir="ltr">glow</code>, <code dir="ltr">guilloche</code>, <code dir="ltr">hexagons</code>, <code dir="ltr">leaves</code>, <code dir="ltr">lines</code>, <code dir="ltr">peaks</code>, <code dir="ltr">rays</code>, <code dir="ltr">rosette</code>, <code dir="ltr">sails</code>, <code dir="ltr">skyline</code>, <code dir="ltr">stars</code> or <code dir="ltr">waves</code>.</td></tr><tr><td><code dir="ltr">accents</code></td><td>The colors of the drawing.</td></tr><tr><td><code dir="ltr">band</code>, <code dir="ltr">bandInk</code></td><td>A strip behind the name of the bank, and the color of the text on it.</td></tr></table></div>
+<h2 id="checking-a-number">Checking a number</h2>
+<p><code dir="ltr">detect</code> tells the network without drawing a card, also in any script.</p>
+<pre dir="ltr" tabindex="0">import { detect } from '@spirket/cardface'
+
+const card = detect('۴۱۱۱ ۱۱۱۱ ۱۱۱۱ ۱۱۱۱')
+card.network?.id // 'visa'
+card.number // '4111111111111111'
+card.formatted // '4111 1111 1111 1111'
+card.lengths // [16, 13, 18, 19]
+card.valid // true</pre>
+<p><code dir="ltr">valid</code> means that the number has a full length and the right check digit. It doesn't mean that the card exists. For an Iranian number, <code dir="ltr">network</code> is <code dir="ltr">null</code> or another network, because Shetab cards are known by their bank: <code dir="ltr">(await loadBank(number))?.network</code> is <code dir="ltr">'shetab'</code>.</p>
+<h2 id="options">Options</h2>
+<div class="table"><table><tr><th>Option</th><th>What it does</th></tr><tr><td><code dir="ltr">number</code></td><td>The number in any script. <code dir="ltr">*</code>, <code dir="ltr">•</code> and <code dir="ltr">x</code> are hidden digits.</td></tr><tr><td><code dir="ltr">name</code></td><td>The name on the card.</td></tr><tr><td><code dir="ltr">expiry</code></td><td><code dir="ltr">12/29</code>, <code dir="ltr">1229</code> or <code dir="ltr">12/2029</code>. Other text, such as <code dir="ltr">1408/06</code>, is shown as it is.</td></tr><tr><td><code dir="ltr">cvc</code></td><td>The security code.</td></tr><tr><td><code dir="ltr">focused</code></td><td><code dir="ltr">number</code>, <code dir="ltr">name</code>, <code dir="ltr">expiry</code> or <code dir="ltr">cvc</code>. Marks the field, and turns the card for <code dir="ltr">cvc</code>.</td></tr><tr><td><code dir="ltr">flipped</code></td><td><code dir="ltr">true</code> shows the back and <code dir="ltr">false</code> the front, whatever the focus is.</td></tr><tr><td><code dir="ltr">bank</code></td><td>A bank from <code dir="ltr">useBank</code>, <code dir="ltr">loadBank</code> or <code dir="ltr">defineBank</code>.</td></tr><tr><td><code dir="ltr">network</code></td><td>The id of a network, when the number doesn't tell it.</td></tr><tr><td><code dir="ltr">locale</code></td><td>The language, such as <code dir="ltr">de</code> or <code dir="ltr">fa-IR</code>. English by default.</td></tr><tr><td><code dir="ltr">digits</code></td><td>A numbering system, such as <code dir="ltr">latn</code>, <code dir="ltr">arab</code>, <code dir="ltr">arabext</code> or <code dir="ltr">deva</code>.</td></tr><tr><td><code dir="ltr">text</code></td><td>Your own <code dir="ltr">name</code>, <code dir="ltr">valid</code>, <code dir="ltr">ending</code> and <code dir="ltr">card</code>.</td></tr><tr><td><code dir="ltr">face</code></td><td>Your own colors and drawing for this card.</td></tr></table></div>
+<p>In React and Vue, a class, a style and listeners go to the element of the card.</p>
+<h2 id="styling">Styling</h2>
+<p>The card fills its container up to 400 pixels and keeps the shape of a real card. Everything on it follows its width.</p>
+<pre dir="ltr" tabindex="0">.cardface {
+  --cardface-width: 340px;
+  --cardface-radius: 16px;
+  --cardface-shadow: none;
+  --cardface-font: 'Vazirmatn', system-ui, sans-serif;
+}</pre>
+<p>The card has no turning or other movement for people who ask for reduced motion.</p>
+<h2 id="server-rendering">Server rendering</h2>
+<p><code dir="ltr">Card</code> draws the same card on the server and in the browser. <code dir="ltr">useBank</code> runs in the browser. When the server already knows the first digits, load the bank there and pass it on. <code dir="ltr">renderCard</code> returns the HTML as text for other servers.</p>
+<pre dir="ltr" tabindex="0">import { renderCard } from '@spirket/cardface'
+import { loadBank } from '@spirket/cardface/banks'
+
+const number = '603799******1234'
+const html = renderCard({ number, locale: 'fa', bank: await loadBank(number) })</pre>
+<h2 id="security">Security and accessibility</h2>
+<ul><li>Cardface keeps, sends and logs nothing. A page that shows a whole card number is still in the scope of PCI DSS. With the fields of a payment service, such as Stripe Elements, pass only the <code dir="ltr">network</code> and what the service gives you.</li><li>Names and numbers are always text, never HTML. A <code dir="ltr">logo</code> of your own must come from you, not from a user.</li><li>The drawings are <code dir="ltr">data:</code> images. With a content security policy, allow <code dir="ltr">img-src data:</code>, and <code dir="ltr">style-src-attr 'unsafe-inline'</code> for <code dir="ltr">renderCard</code> and server rendering.</li><li>A screen reader hears the bank, the network and the last four digits, never the whole number. The inputs of your form still need their own labels.</li></ul>
+<h2 id="networks">Networks</h2>
+<div class="table"><table><tr><th>Network</th><th><code dir="ltr">id</code></th><th>Network</th><th><code dir="ltr">id</code></th></tr><tr><td>American Express</td><td><code dir="ltr">amex</code></td><td>Mastercard</td><td><code dir="ltr">mastercard</code></td></tr><tr><td>Bancontact</td><td><code dir="ltr">bancontact</code></td><td>Meeza</td><td><code dir="ltr">meeza</code></td></tr><tr><td>Belkart</td><td><code dir="ltr">belkart</code></td><td>Mir</td><td><code dir="ltr">mir</code></td></tr><tr><td>Dankort</td><td><code dir="ltr">dankort</code></td><td>Naranja</td><td><code dir="ltr">naranja</code></td></tr><tr><td>DinaCard</td><td><code dir="ltr">dinacard</code></td><td>RuPay</td><td><code dir="ltr">rupay</code></td></tr><tr><td>Diners Club</td><td><code dir="ltr">diners</code></td><td>Shetab</td><td><code dir="ltr">shetab</code></td></tr><tr><td>Discover</td><td><code dir="ltr">discover</code></td><td>Troy</td><td><code dir="ltr">troy</code></td></tr><tr><td>Elo</td><td><code dir="ltr">elo</code></td><td>UnionPay</td><td><code dir="ltr">unionpay</code></td></tr><tr><td>Hiper</td><td><code dir="ltr">hiper</code></td><td>Uzcard</td><td><code dir="ltr">uzcard</code></td></tr><tr><td>Hipercard</td><td><code dir="ltr">hipercard</code></td><td>Verve</td><td><code dir="ltr">verve</code></td></tr><tr><td>Humo</td><td><code dir="ltr">humo</code></td><td>Visa</td><td><code dir="ltr">visa</code></td></tr><tr><td>JCB</td><td><code dir="ltr">jcb</code></td><td>mada</td><td><code dir="ltr">mada</code></td></tr><tr><td>Maestro</td><td><code dir="ltr">maestro</code></td><td></td><td></td></tr></table></div>
+<p>RuPay, Troy, Verve, mada, Meeza, Dankort, Bancontact, Naranja, Uzcard, Humo, Belkart and DinaCard show their name in text, because the package has no openly licensed logo for them.</p>
+<h2 id="sources">Sources</h2>
+<p>The code is MIT. The logos and the list of banks come from open packages, which <a href="https://github.com/spirket/cardface/blob/main/NOTICE">NOTICE</a> names. The cards are drawings in the colors of each bank, not copies of its card. Names and logos belong to their owners, who have no part in this package. An owner can <a href="https://github.com/spirket/cardface/issues">open an issue</a> to change or remove a card.</p></article></main>
+<footer><span>The cards are drawings in the colors of each bank, not copies. Names and logos belong to their owners.</span><span dir="ltr">Cardface 0.1.0</span></footer>
+</body>
+</html>

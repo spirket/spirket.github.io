@@ -1,0 +1,1 @@
+var a=["CAAmex Bank of Canada|ZA~nedbank|KRHyundai Card|US~capitalone|US~usbank|JPHatsune|INOriental Bank of Commerce|US~pnc|USCommonwealth Credit Union","v6.2,2 68,2 6,1 66,0 bs,0 9j,0 4n,0 1e,1 4,3 jh,0 kf,4 1,1 9j,0 5i,1 8z,5 hf,0 u,0 1i,1 2u,6 5j,0 x2,7 69,1 w,0 la,8 186,0 7z,0"];export{a as default};

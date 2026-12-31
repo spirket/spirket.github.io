@@ -1,0 +1,289 @@
+.cardface {
+  container-type: inline-size;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: var(--cardface-width, 400px);
+  aspect-ratio: 1.5852;
+  color: var(--cardface-ink);
+  font-family: var(--cardface-font, ui-sans-serif, system-ui, sans-serif);
+  line-height: 1.25;
+  text-align: start;
+  perspective: 1200px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.cardface *,
+.cardface *::before {
+  box-sizing: border-box;
+}
+.cardface-body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.cardface[data-flipped] .cardface-body {
+  transform: rotateY(180deg);
+}
+.cardface-front,
+.cardface-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--cardface-radius, 4.4cqw);
+  background: var(--cardface-base);
+  box-shadow: var(--cardface-shadow, 0 1px 2px #0003, 0 1.6cqw 5cqw -1.6cqw #0006);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: background-color 0.4s;
+}
+.cardface-back {
+  transform: rotateY(180deg);
+}
+/* The hidden side can't be found or selected either, but it stays until the turn is over. */
+.cardface:not([data-flipped]) .cardface-back,
+.cardface[data-flipped] .cardface-front {
+  visibility: hidden;
+  transition:
+    visibility 0s 0.35s,
+    background-color 0.4s;
+}
+.cardface-art {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  animation: cardface-in 0.45s ease-out;
+}
+.cardface-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, #ffffff2b, #fff0 38%, #fff0 70%, #ffffff14);
+  box-shadow: inset 0 0 0 1px #ffffff24;
+  pointer-events: none;
+}
+.cardface-head {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4cqw;
+  height: 15cqw;
+  padding: 0 5.4cqw;
+  color: var(--cardface-head);
+}
+.cardface-bank {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  min-width: 0;
+  font-size: 4.7cqw;
+  font-weight: 700;
+  animation: cardface-in 0.45s ease-out;
+}
+.cardface-bank span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cardface-logo {
+  flex: none;
+  width: auto;
+  height: 9.4cqw;
+  max-width: 30cqw;
+  object-fit: contain;
+}
+.cardface-network {
+  flex: none;
+  width: auto;
+  height: 7.8cqw;
+  max-width: 20cqw;
+  object-fit: contain;
+  animation: cardface-in 0.45s ease-out;
+}
+b.cardface-network {
+  height: auto;
+  max-width: none;
+  font-size: 5.8cqw;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+/* The text stays readable where it crosses the drawing. */
+.cardface-number,
+.cardface-foot {
+  text-shadow:
+    0 0 0.5cqw #ffffffa6,
+    0 0 1.6cqw #ffffff80;
+}
+[data-ink="light"] .cardface-number,
+[data-ink="light"] .cardface-foot {
+  text-shadow:
+    0 0.2cqw 0.4cqw #0000008c,
+    0 0 1.8cqw #00000073;
+}
+/* The chip is on the left of every card, whatever its language is. */
+.cardface-chip {
+  position: absolute;
+  top: 18.6cqw;
+  left: 5.6cqw;
+}
+.cardface-chip img {
+  display: block;
+  width: 12cqw;
+  height: auto;
+}
+.cardface-field {
+  border-radius: 1.8cqw;
+  outline: 0.5cqw solid transparent;
+  outline-offset: 1.3cqw;
+  transition:
+    outline-color 0.2s,
+    outline-offset 0.2s;
+}
+.cardface-field[data-focused] {
+  outline-color: color-mix(in srgb, currentColor 60%, transparent);
+  outline-offset: 0.9cqw;
+}
+.cardface-number {
+  position: absolute;
+  inset: 32.4cqw 5.6cqw auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.9cqw;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.cardface-number[data-long] {
+  font-size: 5.8cqw;
+  letter-spacing: 0;
+}
+.cardface-number i {
+  display: inline-block;
+  min-width: 0.6em;
+  font-style: normal;
+  text-align: center;
+}
+.cardface-number i:not(.cardface-digit) {
+  opacity: 0.55;
+}
+.cardface-digit {
+  animation: cardface-digit 0.25s ease-out;
+}
+.cardface-foot {
+  position: absolute;
+  inset: auto 5.6cqw 4.6cqw;
+  display: flex;
+  align-items: flex-end;
+  gap: 5cqw;
+  font-size: 4.6cqw;
+  font-weight: 600;
+}
+.cardface-foot small {
+  display: block;
+  font-size: 2.9cqw;
+  font-weight: 500;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+.cardface-foot .cardface-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[dir="rtl"] > * .cardface-name {
+  text-align: right;
+}
+[dir="ltr"] > * .cardface-name {
+  text-align: left;
+}
+.cardface-name[data-empty] {
+  opacity: 0.65;
+}
+.cardface-expiry span,
+.cardface-cvc span {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+.cardface-back::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0000, #0004);
+}
+.cardface-stripe {
+  position: absolute;
+  inset: 6cqw 0 auto;
+  height: 12cqw;
+  background: #111;
+}
+.cardface-sign {
+  position: absolute;
+  inset: 25cqw 5.6cqw auto;
+  display: flex;
+  height: 10cqw;
+  color: #111;
+  font-size: 5cqw;
+  font-weight: 600;
+}
+.cardface-paper {
+  flex: 1;
+  background: repeating-linear-gradient(#fff 0 1.6cqw, #e6e6e6 1.6cqw 2.1cqw);
+}
+.cardface-sign .cardface-cvc {
+  display: grid;
+  place-items: center;
+  min-width: 17cqw;
+  border-radius: 0;
+  background: #fff;
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+.cardface-sign .cardface-cvc[data-focused] {
+  outline-color: #ef4444;
+  outline-offset: 0.6cqw;
+}
+.cardface-note {
+  position: absolute;
+  inset: auto 5.6cqw 5cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 3.4cqw;
+  font-weight: 600;
+}
+@keyframes cardface-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cardface-digit {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cardface-body {
+    transition: none;
+  }
+  .cardface *,
+  .cardface *::before {
+    animation: none !important;
+  }
+}
+@media print {
+  .cardface-front,
+  .cardface-back,
+  .cardface-art {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
