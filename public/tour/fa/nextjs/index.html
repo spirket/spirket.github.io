@@ -1,0 +1,35 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ساخت تور راهنمای محصول با Next.js · Spirket Tour</title><link rel="canonical" href="https://spirket.github.io/tour/fa/nextjs/"><link rel="alternate" hreflang="en" href="https://spirket.github.io/tour/nextjs/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/tour/fa/nextjs/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/tour/nextjs/"><meta name="description" content="تور را در یک client component بسازید. اگر قدم‌ها در چند صفحه هستند، آن کامپوننت را در layout اصلی بگذارید تا با عوض شدن صفحه، تور باز بماند. تابع before صفحه‌ی هر قدم را باز می‌کند و بعد تور منتظر المان می‌ماند."><link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../page.css"><script src="https://spirket.github.io/assets/packages-menu.js" defer></script></head>
+<body><header><div class="names"><a class="by" href="https://spirket.github.io/fa/">Spirket</a><a class="brand" href="../"><img src="../../mark.svg" width="34" alt="">Tour</a></div><nav><a href="../#play">آزمایشگاه</a><a href="../docs/">مستندات</a><a href="../api/">API</a><a href="https://www.npmjs.com/package/@spirket/tour">npm</a><a href="https://github.com/spirket/tour">GitHub</a><spirket-packages lang="fa" current="tour"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a lang="en" hreflang="en" href="../../nextjs/">English</a></nav></header>
+<main class="manual"><nav aria-label="مستندات"><b>نصب</b><a href="../docs/">شروع کار</a><b>فریم‌ورک‌ها</b><a href="../react/">React</a><a href="../vue/">Vue</a><a href="../javascript/">JavaScript</a><a href="../nextjs/" aria-current="page">Next.js</a><a href="../nuxt/">Nuxt</a><b>راهنماها</b><a href="../interactive/">قدم‌های تعاملی</a><a href="../customization/">ظاهر و راست‌به‌چپ</a><a href="../api/">مرجع API</a></nav><div><h1>Next.js</h1><p>تور را در یک client component بسازید. اگر قدم‌ها در چند صفحه هستند، آن کامپوننت را در layout اصلی بگذارید تا با عوض شدن صفحه، تور باز بماند. تابع <code dir="ltr">before</code> صفحه‌ی هر قدم را باز می‌کند و بعد تور منتظر المان می‌ماند.</p><pre dir="ltr"><code>// app/guide.tsx
+'use client'
+
+import { useRouter } from 'next/navigation'
+import { useTour } from '@spirket/tour/react'
+import '@spirket/tour/style.css'
+
+export function Guide() {
+  const router = useRouter()
+  const tour = useTour({
+    dir: 'rtl',
+    labels: { next: 'بعدی', back: 'قبلی', skip: 'رد کردن', finish: 'پایان', close: 'بستن' },
+    waitMs: 8000,
+    steps: [
+      { target: '#new-project', title: 'یک پروژه بسازید', before: () =&gt; router.push('/') },
+      { target: '#members', title: 'اعضای تیم را دعوت کنید', before: () =&gt; router.push('/settings') },
+    ],
+  })
+  return &lt;button onClick={() =&gt; tour.start()}&gt;شروع راهنما&lt;/button&gt;
+}</code></pre><pre dir="ltr"><code>// app/layout.tsx
+import type { ReactNode } from 'react'
+import { Guide } from './guide'
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    &lt;html lang="fa" dir="rtl"&gt;
+      &lt;body&gt;
+        &lt;Guide /&gt;
+        {children}
+      &lt;/body&gt;
+    &lt;/html&gt;
+  )
+}</code></pre><p>تابع <code dir="ltr">before</code> با دکمه‌ی «قبلی» هم اجرا می‌شود، پس هر قدم صفحه‌ی خودش را مشخص می‌کند. گزینه‌ی <code dir="ltr">waitMs</code> بیشترین زمان انتظار برای بارگذاری صفحه است. برای شروع خودکار، <code dir="ltr">tour.start()</code> را در <code dir="ltr">useEffect</code> صدا بزنید.</p><a class="continue" href="../nuxt/">Nuxt ←</a></div></main></body></html>

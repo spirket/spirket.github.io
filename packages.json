@@ -1458,8 +1458,8 @@
       "fa": "اعلان‌های React و Vue"
     },
     "keywords": {
-      "en": "javascript typescript react vue toast notifications rtl ltr promise npm",
-      "fa": "جاوااسکریپت اعلان پیام ری‌اکت ویو تایپ‌اسکریپت"
+      "en": "Next.js Nuxt javascript typescript react vue toast notifications rtl ltr promise npm",
+      "fa": "نکست ناکست جاوااسکریپت اعلان پیام ری‌اکت ویو تایپ‌اسکریپت"
     },
     "requires": {
       "en": "React 18–19 or Vue 3.5+ (3.x)",
@@ -1664,8 +1664,8 @@
       "fa": "انتخابگر تاریخ و ساعت برای React و Vue"
     },
     "keywords": {
-      "en": "TypeScript calendar Gregorian Persian Jalali Buddhist Hijri Umm al-Qura RTL range timezone npm holiday calendar disabled dates booking custom icons",
-      "fa": "جاوااسکریپت تقویم شمسی جلالی میلادی قمری بودایی تایپ‌اسکریپت ری‌اکت ویو تعطیلات رسمی رزرو تاریخ غیرفعال"
+      "en": "Next.js Nuxt TypeScript calendar Gregorian Persian Jalali Buddhist Hijri Umm al-Qura RTL range timezone npm holiday calendar disabled dates booking custom icons",
+      "fa": "نکست ناکست جاوااسکریپت تقویم شمسی جلالی میلادی قمری بودایی تایپ‌اسکریپت ری‌اکت ویو تعطیلات رسمی رزرو تاریخ غیرفعال"
     },
     "requires": {
       "en": "React 18+ or Vue 3.5+ (3.x)",
@@ -1911,8 +1911,8 @@
       "fa": "کاربر را مرحله‌به‌مرحله راهنمایی کنید. برای هر مرحله مشخص کنید که با کلیک روی عنصر برجسته یا با دکمهٔ بعدی ادامه پیدا کند. از عناصر پویا، صفحه‌کلید و راست‌به‌چپ پشتیبانی می‌کند."
     },
     "keywords": {
-      "en": "onboarding TypeScript guided tour spotlight walkthrough RTL",
-      "fa": "آموزش تعاملی تور محصول تایپ اسکریپت راهنمای مرحله‌ای"
+      "en": "Next.js Nuxt onboarding TypeScript guided tour spotlight walkthrough RTL",
+      "fa": "نکست ناکست آموزش تعاملی تور محصول تایپ اسکریپت راهنمای مرحله‌ای"
     },
     "requires": {
       "en": "JavaScript, React 18+ or Vue 3.5+",
@@ -2194,8 +2194,8 @@
       "fa": "کارت بانکی را از روی شماره‌ی آن نشان دهید. شبکه و بانک هم‌زمان با تایپ پیدا می‌شوند؛ با ۱۷٬۳۶۳ بانک در ۲۱۷ کشور، ۳۷ زبان و راست‌به‌چپ."
     },
     "keywords": {
-      "en": "credit card debit card Visa Mastercard BIN bank payment form TypeScript RTL",
-      "fa": "کارت بانکی کارت اعتباری ویزا مسترکارت شتاب شماره کارت فرم پرداخت تایپ اسکریپت"
+      "en": "Next.js Nuxt credit card debit card Visa Mastercard BIN bank payment form TypeScript RTL",
+      "fa": "نکست ناکست کارت بانکی کارت اعتباری ویزا مسترکارت شتاب شماره کارت فرم پرداخت تایپ اسکریپت"
     },
     "requires": {
       "en": "JavaScript, React 18+ or Vue 3.5+",
