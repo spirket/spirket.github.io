@@ -25,15 +25,15 @@
 <body>
 <header>
 <div class="names"><a class="by" href="https://spirket.github.io/fa/">Spirket</a><a class="brand" href="../../fa/"><img src="../../mark.svg" width="34" height="34" alt="">Cardface</a></div>
-<nav><a href="../../fa/banks/">همه‌ی بانک‌ها</a><a href="../../fa/docs/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="fa" current="cardface"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../../banks/" lang="en" hreflang="en">English</a></nav>
+<nav><a href="../../fa/banks/" aria-current="page">همه‌ی بانک‌ها</a><a href="../../fa/docs/">مستندات</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="fa" current="cardface"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages></nav>
+<a class="other" href="../../banks/" lang="en" hreflang="en">English</a>
 </header>
 <main class="banks">
 <h1>همه‌ی بانک‌ها</h1><p>نام بانک، نام کشور یا شش رقم اول کارت را بنویسید. بانک‌هایی که کارتی با رنگ خودشان دارند اول می‌آیند. بقیه نام خود و یک ظاهر ثابت می‌گیرند.</p>
-<form class="tools" role="search" onsubmit="return false"><input id="search" type="search" placeholder="نام بانک، کشور یا رقم‌های اول" aria-label="نام بانک، کشور یا رقم‌های اول" autocomplete="off" spellcheck="false" dir="auto"><select id="country" aria-label="کشور"><option value="">همه‌ی کشورها</option></select><label class="own"><input id="own" type="checkbox"> فقط کارت‌هایی با رنگ خود بانک</label></form>
-<p id="count" role="status"></p>
+<form class="tools" role="search" onsubmit="return false"><input id="search" type="search" placeholder="نام بانک، کشور یا رقم‌های اول" aria-label="نام بانک، کشور یا رقم‌های اول" autocomplete="off" spellcheck="false" dir="auto"><select id="country" aria-label="کشور"><option value="">همه‌ی کشورها</option></select><label class="own"><input id="own" type="checkbox"> فقط با رنگ خود بانک</label></form>
+<div class="counted"><p id="count" role="status"></p><button type="button" id="reset" hidden>پاک کردن جست‌وجو</button></div>
 <div id="grid"></div><div id="more"></div>
-<dialog id="bank" aria-labelledby="bank-name"><button type="button" id="close" aria-label="بستن">×</button><div id="large"></div><h2 id="bank-name"></h2><p id="bank-about"></p><pre dir="ltr"></pre></dialog>
-</main>
-<footer><span>کارت‌ها طرح‌هایی با رنگ هر بانک هستند، نه کپی آن‌ها. نام‌ها و لوگوها متعلق به صاحبانشان است.</span><span dir="ltr">Cardface 0.1.0</span></footer>
+</main><dialog id="bank" aria-labelledby="bank-name"><button type="button" id="close" aria-label="بستن">×</button><div id="large"></div><div class="named"><div><h2 id="bank-name"></h2><p id="bank-about"></p></div><button type="button" id="turn">چرخاندن کارت</button></div><div class="code" dir="ltr"><pre tabindex="0"></pre><button type="button" class="copy">کپی</button></div></dialog>
+<footer><span>کارت‌ها طرح‌هایی با رنگ هر بانک هستند، نه کپی آن‌ها. نام‌ها و لوگوها متعلق به صاحبانشان است.</span><span dir="ltr"><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a> · <a href="https://github.com/spirket/cardface">GitHub</a> · Cardface 0.1.0</span></footer>
 </body>
 </html>
