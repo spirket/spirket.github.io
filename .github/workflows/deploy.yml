@@ -14,36 +14,7 @@ concurrency:
   group: pages
 
 jobs:
-  # Host the tested project site here until its repository moves to Spirket.
-  toast:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          repository: m-negahi/toast-fly
-          ref: 633f1adbbbe6e84123b811c3d429c99487036468
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - uses: pnpm/action-setup@v4
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: pnpm build && pnpm site
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test
-      - run: |
-          tarball=$(npm pack --silent --ignore-scripts)
-          mv "$tarball" site-dist/preview.tgz
-      - uses: actions/upload-artifact@v4
-        with:
-          name: toast-site
-          path: site-dist
-          retention-days: 1
-
   publish:
-    needs: toast
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -58,10 +29,6 @@ jobs:
       - run: npm run build
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: toast-site
-          path: dist/toast-fly
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
