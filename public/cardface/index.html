@@ -43,7 +43,7 @@
 <label class="language">Language of the card<select id="locale"></select></label>
 </form>
 </div>
-<div class="start"><div class="code" dir="ltr"><pre tabindex="0">npm install @spirket/cardface</pre><button type="button" class="copy">Copy</button></div><p class="buttons"><a class="button main" href="docs/">Read the docs</a><a class="button" href="banks/">Search all the banks</a></p><p class="facts">MIT licensed · 16.1 KB after gzip · No dependencies · The number never leaves the page</p></div>
+<div class="start"><div class="code" dir="ltr"><div class="block"><pre tabindex="0">npm install @spirket/cardface</pre><button type="button" class="copy">Copy</button></div></div><p class="buttons"><a class="button main" href="docs/">Read the docs</a><a class="button" href="banks/">Search all the banks</a></p><p class="facts">MIT licensed · 16.1 KB after gzip · No dependencies · The number never leaves the page</p></div>
 </section>
 <section id="cards">
 <h2>17,363 banks in 217 countries</h2><p>Search by name, country or first digits. 169 banks have a card in their own colors, and the others get their name and a steady look.</p>
@@ -57,7 +57,7 @@
 </section>
 <section id="code">
 <div><h2>Put it in your form</h2><p>Card draws the card, and useBank finds the bank of the number. Focus on the security code turns the card.</p><a class="button" href="docs/">All the options</a></div>
-<div class="code" dir="ltr"><div class="tabs" role="group" aria-label="Put it in your form"><button type="button" aria-pressed="true">React</button><button type="button" aria-pressed="false">Vue</button><button type="button" aria-pressed="false">JavaScript</button></div><pre tabindex="0"><i class="s">'use client'</i>
+<div class="code" dir="ltr"><div class="tabs" role="group" aria-label="Put it in your form"><button type="button" aria-pressed="true">React</button><button type="button" aria-pressed="false">Vue</button><button type="button" aria-pressed="false">JavaScript</button></div><div class="block"><pre tabindex="0"><i class="s">'use client'</i>
 <i class="k">import</i> { useState } <i class="k">from</i> <i class="s">'react'</i>
 <i class="k">import</i> { Card, useBank, <i class="k">type</i> Field } <i class="k">from</i> <i class="s">'@spirket/cardface/react'</i>
 <i class="k">import</i> <i class="s">'@spirket/cardface/style.css'</i>
@@ -126,9 +126,9 @@ input.addEventListener(<i class="s">'input'</i>, <i class="k">async</i> () =&gt;
   <i class="k">if</i> (input.value === number) card.update({ bank })
 })
 
-<i class="c">// card.destroy() takes it off the page.</i></pre><button type="button" class="copy">Copy</button></div>
+<i class="c">// card.destroy() takes it off the page.</i></pre><button type="button" class="copy">Copy</button></div></div>
 </section>
-</main><dialog id="bank" aria-labelledby="bank-name"><button type="button" id="close" aria-label="Close">×</button><div id="large"></div><div class="named"><div><h2 id="bank-name"></h2><p id="bank-about"></p></div><button type="button" id="turn">Turn the card</button></div><div class="code" dir="ltr"><pre tabindex="0"></pre><button type="button" class="copy">Copy</button></div></dialog>
+</main><dialog id="bank" aria-labelledby="bank-name"><button type="button" id="close" aria-label="Close">×</button><div id="large"></div><div class="named"><div><h2 id="bank-name"></h2><p id="bank-about"></p></div><button type="button" id="turn">Turn the card</button></div><div class="code" dir="ltr"><div class="block"><pre tabindex="0"></pre><button type="button" class="copy">Copy</button></div></div></dialog>
 <footer><span>The cards are drawings in the colors of each bank, not copies. Names and logos belong to their owners.</span><span dir="ltr"><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a> · <a href="https://github.com/spirket/cardface">GitHub</a> · Cardface 0.1.0</span></footer>
 </body>
 </html>

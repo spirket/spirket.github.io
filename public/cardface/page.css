@@ -383,8 +383,10 @@ button:hover,
   gap: 32px 56px;
 }
 .code {
-  position: relative;
   min-width: 0;
+}
+.block {
+  position: relative;
 }
 .code pre {
   max-height: 560px;
@@ -392,6 +394,7 @@ button:hover,
 }
 .code .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   margin-bottom: 8px;
 }
@@ -405,9 +408,6 @@ button:hover,
   background: #2a2c33;
   color: #f3f1ea;
   font-size: 13px;
-}
-.tabs ~ .copy {
-  top: 60px;
 }
 .copy:hover {
   border-color: #ffffff80;
@@ -518,6 +518,7 @@ code {
   background: var(--soft);
   border-radius: 5px;
   padding: 0.12em 0.36em;
+  overflow-wrap: anywhere;
 }
 .table {
   overflow-x: auto;

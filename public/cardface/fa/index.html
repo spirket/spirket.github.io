@@ -43,7 +43,7 @@
 <label class="language">زبان کارت<select id="locale"></select></label>
 </form>
 </div>
-<div class="start"><div class="code" dir="ltr"><pre tabindex="0">npm install @spirket/cardface</pre><button type="button" class="copy">کپی</button></div><p class="buttons"><a class="button main" href="docs/">خواندن مستندات</a><a class="button" href="banks/">جست‌وجو در همه‌ی بانک‌ها</a></p><p class="facts">مجوز MIT · ۱۶٫۱ کیلوبایت بعد از gzip · بدون وابستگی · شماره از صفحه بیرون نمی‌رود</p></div>
+<div class="start"><div class="code" dir="ltr"><div class="block"><pre tabindex="0">npm install @spirket/cardface</pre><button type="button" class="copy">کپی</button></div></div><p class="buttons"><a class="button main" href="docs/">خواندن مستندات</a><a class="button" href="banks/">جست‌وجو در همه‌ی بانک‌ها</a></p><p class="facts">مجوز MIT · ۱۶٫۱ کیلوبایت بعد از gzip · بدون وابستگی · شماره از صفحه بیرون نمی‌رود</p></div>
 </section>
 <section id="cards">
 <h2>۱۷٬۳۶۳ بانک در ۲۱۷ کشور</h2><p>با نام بانک، کشور یا رقم‌های اول کارت جست‌وجو کنید. ۱۶۹ بانک کارتی با رنگ خودشان دارند و بقیه نام خود و یک ظاهر ثابت می‌گیرند.</p>
@@ -57,7 +57,7 @@
 </section>
 <section id="code">
 <div><h2>کارت را در فرم خود بگذارید</h2><p>کامپوننت Card کارت را می‌کشد و useBank بانک شماره را پیدا می‌کند. وقتی کاربر به کد امنیتی می‌رسد، کارت برمی‌گردد.</p><a class="button" href="docs/">همه‌ی گزینه‌ها</a></div>
-<div class="code" dir="ltr"><div class="tabs" role="group" aria-label="کارت را در فرم خود بگذارید"><button type="button" aria-pressed="true">React</button><button type="button" aria-pressed="false">Vue</button><button type="button" aria-pressed="false">JavaScript</button></div><pre tabindex="0"><i class="s">'use client'</i>
+<div class="code" dir="ltr"><div class="tabs" role="group" aria-label="کارت را در فرم خود بگذارید"><button type="button" aria-pressed="true">React</button><button type="button" aria-pressed="false">Vue</button><button type="button" aria-pressed="false">JavaScript</button></div><div class="block"><pre tabindex="0"><i class="s">'use client'</i>
 <i class="k">import</i> { useState } <i class="k">from</i> <i class="s">'react'</i>
 <i class="k">import</i> { Card, useBank, <i class="k">type</i> Field } <i class="k">from</i> <i class="s">'@spirket/cardface/react'</i>
 <i class="k">import</i> <i class="s">'@spirket/cardface/style.css'</i>
@@ -126,9 +126,9 @@ input.addEventListener(<i class="s">'input'</i>, <i class="k">async</i> () =&gt;
   <i class="k">if</i> (input.value === number) card.update({ bank })
 })
 
-<i class="c">// متد card.destroy() کارت را از صفحه برمی‌دارد.</i></pre><button type="button" class="copy">کپی</button></div>
+<i class="c">// متد card.destroy() کارت را از صفحه برمی‌دارد.</i></pre><button type="button" class="copy">کپی</button></div></div>
 </section>
-</main><dialog id="bank" aria-labelledby="bank-name"><button type="button" id="close" aria-label="بستن">×</button><div id="large"></div><div class="named"><div><h2 id="bank-name"></h2><p id="bank-about"></p></div><button type="button" id="turn">چرخاندن کارت</button></div><div class="code" dir="ltr"><pre tabindex="0"></pre><button type="button" class="copy">کپی</button></div></dialog>
+</main><dialog id="bank" aria-labelledby="bank-name"><button type="button" id="close" aria-label="بستن">×</button><div id="large"></div><div class="named"><div><h2 id="bank-name"></h2><p id="bank-about"></p></div><button type="button" id="turn">چرخاندن کارت</button></div><div class="code" dir="ltr"><div class="block"><pre tabindex="0"></pre><button type="button" class="copy">کپی</button></div></div></dialog>
 <footer><span>کارت‌ها طرح‌هایی با رنگ هر بانک هستند، نه کپی آن‌ها. نام‌ها و لوگوها متعلق به صاحبانشان است.</span><span dir="ltr"><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a> · <a href="https://github.com/spirket/cardface">GitHub</a> · Cardface 0.1.0</span></footer>
 </body>
 </html>
