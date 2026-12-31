@@ -37,5 +37,18 @@ const day = useField&lt;string&gt;('day', undefined, { initialValue: '2026-05-08
 &lt;template&gt;
   &lt;DateWheel v-bind="veeField(day)" variant="calendar" /&gt;
 &lt;/template&gt;</pre>
+<h2>Clear, disable and submit</h2>
+<pre tabindex="0">// React
+&lt;DateWheel value={day} onChange={setDay} name="birthday" disabled={saving}
+  clearable onClear={() =&gt; setDay(undefined)} /&gt;
+
+// Vue
+&lt;DateWheel v-model="day" name="birthday" :disabled="saving"
+  clearable @clear="day = undefined" /&gt;</pre>
+<dl>
+<dt>clearable</dt><dd>Adds a Clear button while there is a value. It runs onClear, or the clear event in Vue, and changes nothing itself. Clear your model there. The form helpers do it for you. A single value becomes an empty string and a range becomes null.</dd>
+<dt>disabled</dt><dd>Blocks the picker, or its trigger, and closes an open popover.</dd>
+<dt>name</dt><dd>Submits the value with the HTML form around the picker, as the text you passed in value. A range is two entries of the same name, start first. An empty field sends an empty string and a disabled picker sends nothing.</dd>
+</dl>
 <a class="next" href="../zones/">Time zones &amp; DST →</a>
 </div></div></main></body></html>

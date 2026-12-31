@@ -70,7 +70,7 @@ const pictures = {
   tour: (t, pkg) => {
     const fa = t === site.text.fa;
     const preview = 'https://raw.githubusercontent.com/spirket/tour/main/site/tour';
-    return `<a class="block overflow-hidden rounded-2xl bg-night" href="${pkg.docs.en}#play">
+    return `<a class="block overflow-hidden rounded-2xl bg-night" href="${pkg.docs[fa ? 'fa' : 'en']}#play">
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="${preview}.png">
         <img class="block w-full" src="${preview}.gif" loading="lazy" width="660" height="522" alt="${fa ? 'تور تعاملی روی نقشه با انتخاب مسیر و ذخیرهٔ مقصد' : 'Map tour with interactive route and save controls'}">
@@ -107,7 +107,7 @@ const pictures = {
         ${'<i></i>'.repeat(offset)}
         ${each(days, d => `<button type="button" aria-label="${fa ? number(d, lang) + ' دی' : 'Dec ' + d}" aria-pressed="${d >= 8 && d <= 14}" ${d === 8 ? 'data-start' : d === 14 ? 'data-end' : ''}><b>${number(d, lang)}</b></button>`)}
       </div>
-      <a href="${pkg.docs.en}${pkg.playground}">${fa ? 'باز کردن آزمایشگاه' : 'Open playground'} <span aria-hidden="true">${fa ? '←' : '→'}</span></a>
+      <a href="${pkg.docs[lang]}${pkg.playground}">${fa ? 'باز کردن آزمایشگاه' : 'Open playground'} <span aria-hidden="true">${fa ? '←' : '→'}</span></a>
     </section>`;
   },
   toast: t => toastDemo(t === site.text.fa ? 'fa' : 'en'),
@@ -291,9 +291,9 @@ const panel = (pkg, lang, own) => {
           </div>
           <p class="mt-8 flex flex-wrap items-center gap-3 max-lg:order-3">${pkg.docs ? `
             <a class="${primary} max-sm:w-full" href="${escape(guideUrl(pkg, lang))}">${escape(t.docs)}</a>` : ''}${own ? pkg.docs ? `
-            <a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs[js ? 'en' : lang])}">${escape(t.home)}</a>` : '' : `
+            <a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs[lang])}">${escape(t.home)}</a>` : '' : `
             <a class="${ghost} max-sm:flex-1" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
-            ${js ? `<a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs.en)}#play">${lang === 'fa' ? 'آزمایشگاه' : 'Playground'}</a>` : ''}
+            ${js ? `<a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs[lang])}#play">${lang === 'fa' ? 'آزمایشگاه' : 'Playground'}</a>` : ''}
             <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo ?? pkg.docs[lang])}">${js ? 'GitHub' : escape(pkg.repo ? t.source : pkg.short[lang])}</a>${registry ? `
             <a class="${ghost} max-sm:flex-1" href="${escape(registry)}" dir="ltr">npm ↗</a>` : ''}${pkg.app && pkg.docs ? `
             <a class="${ghost} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.app)}">${escape(t.app)}</a>` : ''}

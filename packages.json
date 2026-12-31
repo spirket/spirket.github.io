@@ -1807,11 +1807,11 @@
         ],
         [
           "Day rules",
-          "Mark holidays, block days and show a price under each day."
+          "Mark holidays, close days such as every Friday, and show a price under each day."
         ],
         [
           "Forms",
-          "Helpers for React Hook Form and vee-validate."
+          "Send the date with an HTML form, or use the helpers for React Hook Form and vee-validate."
         ],
         [
           "Anywhere on the page",
@@ -1833,11 +1833,11 @@
         ],
         [
           "قاعده‌ی روزها",
-          "تعطیلات را مشخص کنید، روزها را ببندید و زیر هر روز قیمت نمایش دهید."
+          "تعطیلات را مشخص کنید، روزهایی مثل همه‌ی جمعه‌ها را ببندید و زیر هر روز قیمت نمایش دهید."
         ],
         [
           "فرم‌ها",
-          "تابع کمکی برای React Hook Form و vee-validate."
+          "تاریخ را با فرم HTML بفرستید، یا از تابع‌های کمکی برای React Hook Form و vee-validate استفاده کنید."
         ],
         [
           "هر جای صفحه",
@@ -1861,7 +1861,7 @@
         ],
         [
           "A size limit in the tests",
-          "Each adapter stays under 15 KiB after gzip, without its framework and CSS."
+          "Each adapter stays under 16 KiB after gzip, without its framework and CSS."
         ]
       ],
       "fa": [
@@ -1879,7 +1879,7 @@
         ],
         [
           "سقف حجم در تست‌ها",
-          "هر آداپتور بعد از gzip و بدون فریم‌ورک و CSS کمتر از 15 KiB می‌ماند."
+          "هر آداپتور بعد از gzip و بدون فریم‌ورک و CSS کمتر از 16 KiB می‌ماند."
         ]
       ]
     }
@@ -2131,7 +2131,7 @@
       "en": [
         [
           "No dependencies",
-          "Each entry is under 3.5 KB after gzip, without its framework, and the tests keep it there."
+          "Each entry is under 3.6 KB after gzip, without its framework, and the tests keep it there."
         ],
         [
           "Keyboard and focus",
@@ -2149,7 +2149,7 @@
       "fa": [
         [
           "بدون وابستگی",
-          "هر ورودی بعد از gzip و بدون فریم‌ورک کمتر از 3.5 KB است و تست‌ها این سقف را کنترل می‌کنند."
+          "هر ورودی بعد از gzip و بدون فریم‌ورک کمتر از 3.6 KB است و تست‌ها این سقف را کنترل می‌کنند."
         ],
         [
           "صفحه‌کلید و فوکوس",
