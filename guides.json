@@ -206,6 +206,7 @@
    "title": { "en": "Examples", "fa": "نمونه‌ها" },
    "pages": [
     ["examples/confirm", "Confirmation", "پرسش تایید"],
+    ["examples/action", "Custom button and onClose", "دکمه‌ی دلخواه و onClose"],
     ["examples/promise", "Promises", "Promise", "api"],
     ["examples/custom-icons", "Custom icons", "آیکون دلخواه", "content"],
     ["examples/custom-content", "Title and body", "عنوان و متن", "content"],

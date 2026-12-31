@@ -11,8 +11,8 @@
 <link rel="icon" href="../../mark.svg">
 <script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
 <link rel="stylesheet" href="../../page.css"></head>
-<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/fa/">اسپرکت</a><a class="brand" href="../../"><img src="../../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
-<nav><a href="../../#play">آزمایشگاه</a><a href="../install/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="fa" current="datewheel"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../../forms/" lang="en" hreflang="en">English</a></nav></header>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/fa/">اسپرکت</a><a class="brand" href="../"><img src="../../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../#play">آزمایشگاه</a><a href="../install/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="fa" current="datewheel"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../../forms/" lang="en" hreflang="en">English</a></nav></header>
 <main class="wrap manual"><div class="docs"><aside><nav aria-label="مستندات"><b>شروع</b><a href="../install/">نصب</a><a href="../modes/">مقدار</a><b>استفاده</b><a href="../views/">حالت‌های نمایش</a><a href="../shortcuts/">بازه‌های آماده و جابه‌جایی در تقویم</a><a href="../forms/" aria-current="page">اتصال به فرم</a><a href="../zones/">منطقه‌ی زمانی</a><a href="../customization/">آیکون، تعطیلات و روزهای بسته</a><a href="../style/">ظاهر</a><b>مرجع</b><a href="../api/">مرجع API</a><a href="../conversion/">تبدیل تاریخ بدون کامپوننت</a><a href="../lite/">نسخه‌ی Lite</a><a href="../spinner/">چرخ مستقل</a></nav></aside><div class="guide">
 <h1>اتصال به فرم</h1>
 <p>کتابخانه‌ی فرم خود را نصب کنید. هر دو تابع کمکی اختیاری هستند. تایید، مقدار را در فرم می‌نویسد و فیلد را touched می‌کند. انصراف فقط فیلد را touched می‌کند و مقدار را تغییر نمی‌دهد. نوع فیلد باید با حالت انتخاب یکی باشد: رشته برای یک مقدار و زوج readonly برای بازه. در اتصال مستقیم، تقویم و قالب ورودی و خروجی را یکسان بگذارید.</p>
@@ -39,6 +39,11 @@ const day = useField&lt;string&gt;('day', undefined, { initialValue: '2026-05-08
 &lt;template&gt;
   &lt;DateWheel v-bind=&quot;veeField(day)&quot; variant=&quot;calendar&quot; /&gt;
 &lt;/template&gt;</code></pre>
+<h2>پاک کردن، غیرفعال کردن و ارسال با فرم</h2>
+<pre dir="ltr" tabindex="0"><code>&lt;DateWheel value={day} onChange={setDay} name=&quot;birthday&quot; disabled={saving}
+  clearable onClear={() =&gt; setDay(undefined)} /&gt;</code></pre>
+<p>همین مثال در Vue: <code dir="ltr">&lt;DateWheel v-model=&quot;day&quot; name=&quot;birthday&quot; clearable @clear=&quot;day = undefined&quot; /&gt;</code></p>
+<ul><li><b><code dir="ltr">clearable</code>:</b> تا وقتی مقداری هست، دکمه‌ی «پاک کردن» را نشان می‌دهد. این دکمه فقط <code dir="ltr">onClear</code> (در Vue ایونت <code dir="ltr">clear</code>) را اجرا می‌کند، پس مقدار را همان‌جا خالی کنید. توابع کمکی فرم این کار را خودشان انجام می‌دهند: مقدار تکی رشته‌ی خالی می‌شود و بازه null.</li><li><b><code dir="ltr">disabled</code>:</b> انتخابگر یا دکمه‌ی آن را غیرفعال می‌کند و پاپ‌اور باز را می‌بندد.</li><li><b><code dir="ltr">name</code>:</b> مقدار را با فرم HTML ارسال می‌کند، به همان شکلی که در <code dir="ltr">value</code> داده‌اید. بازه دو مقدار با یک نام است، اول شروع و بعد پایان. فیلد خالی رشته‌ی خالی می‌فرستد و انتخابگر غیرفعال چیزی نمی‌فرستد.</li></ul>
 
 <a class="next" href="../zones/">منطقه‌ی زمانی ←</a>
 </div></div></main></body></html>
