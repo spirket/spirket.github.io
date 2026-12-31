@@ -25,15 +25,15 @@
 <body>
 <header>
 <div class="names"><a class="by" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="34" height="34" alt="">Cardface</a></div>
-<nav><a href="../banks/">All the banks</a><a href="../docs/">Docs</a><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="en" current="cardface"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/banks/" lang="fa" hreflang="fa">فارسی</a></nav>
+<nav><a href="../banks/" aria-current="page">All the banks</a><a href="../docs/">Docs</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="en" current="cardface"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages></nav>
+<a class="other" href="../fa/banks/" lang="fa" hreflang="fa">فارسی</a>
 </header>
 <main class="banks">
 <h1>All the banks</h1><p>Search by the name of a bank or a country, or by the first six digits of a card. Banks with a card in their own colors come first. The others get their name and a steady look.</p>
-<form class="tools" role="search" onsubmit="return false"><input id="search" type="search" placeholder="Bank, country or first digits" aria-label="Bank, country or first digits" autocomplete="off" spellcheck="false" dir="auto"><select id="country" aria-label="Country"><option value="">All countries</option></select><label class="own"><input id="own" type="checkbox"> Only cards in their own colors</label></form>
-<p id="count" role="status"></p>
+<form class="tools" role="search" onsubmit="return false"><input id="search" type="search" placeholder="Bank, country or first digits" aria-label="Bank, country or first digits" autocomplete="off" spellcheck="false" dir="auto"><select id="country" aria-label="Country"><option value="">All countries</option></select><label class="own"><input id="own" type="checkbox"> Only their own colors</label></form>
+<div class="counted"><p id="count" role="status"></p><button type="button" id="reset" hidden>Clear the search</button></div>
 <div id="grid"></div><div id="more"></div>
-<dialog id="bank" aria-labelledby="bank-name"><button type="button" id="close" aria-label="Close">×</button><div id="large"></div><h2 id="bank-name"></h2><p id="bank-about"></p><pre dir="ltr"></pre></dialog>
-</main>
-<footer><span>The cards are drawings in the colors of each bank, not copies. Names and logos belong to their owners.</span><span dir="ltr">Cardface 0.1.0</span></footer>
+</main><dialog id="bank" aria-labelledby="bank-name"><button type="button" id="close" aria-label="Close">×</button><div id="large"></div><div class="named"><div><h2 id="bank-name"></h2><p id="bank-about"></p></div><button type="button" id="turn">Turn the card</button></div><div class="code" dir="ltr"><div class="block"><pre tabindex="0"></pre><button type="button" class="copy">Copy</button></div></div></dialog>
+<footer><span>The cards are drawings in the colors of each bank, not copies. Names and logos belong to their owners.</span><span dir="ltr"><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a> · <a href="https://github.com/spirket/cardface">GitHub</a> · Cardface 0.1.0</span></footer>
 </body>
 </html>

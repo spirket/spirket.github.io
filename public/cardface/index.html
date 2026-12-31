@@ -25,104 +25,110 @@
 <body>
 <header>
 <div class="names"><a class="by" href="https://spirket.github.io/">Spirket</a><a class="brand" href="./"><img src="./mark.svg" width="34" height="34" alt="">Cardface</a></div>
-<nav><a href="./banks/">All the banks</a><a href="./docs/">Docs</a><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="en" current="cardface"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="./fa/" lang="fa" hreflang="fa">فارسی</a></nav>
+<nav><a href="./banks/">All the banks</a><a href="./docs/">Docs</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="en" current="cardface"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages></nav>
+<a class="other" href="./fa/" lang="fa" hreflang="fa">فارسی</a>
 </header>
 <main>
 <section class="hero">
-<div class="intro"><h1>The card behind the number.</h1><p>Type a card number, and Cardface draws the card: its network, its bank, its colors. For React, Vue and plain JavaScript.</p><pre class="install" dir="ltr">npm install @spirket/cardface</pre><p class="facts">MIT licensed · 16.1 KB after gzip · No dependencies · The number never leaves the page</p></div>
+<div class="intro"><h1>The card behind the number.</h1><p>Type a card number, and Cardface draws the card with the network, the bank and the colors it belongs to. For React, Vue and plain JavaScript.</p></div>
 <div class="demo">
-<div id="card"></div>
+<div id="card"><div class="cardface" role="img" dir="ltr" aria-label="Monzo Mastercard, ending in 1620" data-network="mastercard" data-bank="monzo" data-ink="light" style="--cardface-ink:#fff;--cardface-head:#fff;--cardface-base:#ff4f40"><div class="cardface-body"><div class="cardface-front"><div class="cardface-art" style="background-image:url(&#34;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20856%20540%22%20preserveAspectRatio%3D%22none%22%3E%3ClinearGradient%20id%3D%22b%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff4f40%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff3a4c%22%2F%3E%3C%2FlinearGradient%3E%3Cpath%20fill%3D%22url%28%23b%29%22%20d%3D%22M0%200h856v540H0z%22%2F%3E%3CradialGradient%20id%3D%22g0%22%3E%3Cstop%20stop-color%3D%22%23ff8a5c%22%20stop-opacity%3D%22.85%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff8a5c%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2240%22%20r%3D%22420%22%20fill%3D%22url%28%23g0%29%22%2F%3E%3CradialGradient%20id%3D%22g1%22%3E%3Cstop%20stop-color%3D%22%23ff2e63%22%20stop-opacity%3D%22.85%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff2e63%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Ccircle%20cx%3D%22780%22%20cy%3D%22500%22%20r%3D%22460%22%20fill%3D%22url%28%23g1%29%22%2F%3E%3CradialGradient%20id%3D%22g2%22%3E%3Cstop%20stop-color%3D%22%23ffb199%22%20stop-opacity%3D%22.85%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffb199%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Ccircle%20cx%3D%22720%22%20cy%3D%2220%22%20r%3D%22330%22%20fill%3D%22url%28%23g2%29%22%2F%3E%3C%2Fsvg%3E&#34;)"></div><div class="cardface-head"><div class="cardface-bank"><img class="cardface-logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%27%23fff%27%20viewBox%3D%270%201.17%2024%2021.66%27%3E%3Cpath%20d%3D%27M4.24%201.17a.4.4%200%200%200-.27.13L0%205.27l11.75%2011.75V8.45L4.6%201.31a.4.4%200%200%200-.36-.14m15.49%200a.4.4%200%200%200-.33.13l-7.15%207.16v8.56L24%205.28%2020.03%201.3a.4.4%200%200%200-.3-.14zM0%205.97v10.96q0%20.46.33.79l4.97%204.97c.28.29.76.09.76-.3V12.03zm24%20.01-6.06%206.06v10.34c0%20.4.48.6.76.32l4.97-4.98c.21-.2.33-.5.33-.79z%27%2F%3E%3C%2Fsvg%3E" alt="" draggable="false"><span>Monzo</span></div><img class="cardface-network" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%27none%27%20viewBox%3D%27109%2076%20561%20347%27%3E%3Cpath%20fill%3D%27%23ff5a00%27%20d%3D%27M466%20114H314v272h152z%27%2F%3E%3Cpath%20fill%3D%27%23eb001b%27%20d%3D%27M324%20250c0-55%2026-105%2066-136q-45-37-107-38a174%20174%200%201%200%20107%20310c-40-31-66-81-66-136%27%2F%3E%3Cpath%20fill%3D%27%23f79e1b%27%20d%3D%27M671%20250a174%20174%200%200%201-281%20136%20174%20174%200%200%200%200-273q45-36%20107-37c96%200%20174%2079%20174%20174%27%2F%3E%3C%2Fsvg%3E" alt="" draggable="false"></div><div class="cardface-chip"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2038%22%3E%3ClinearGradient%20id%3D%22a%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f3dc9c%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23d1a954%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0d48a%22%2F%3E%3C%2FlinearGradient%3E%3Crect%20width%3D%2250%22%20height%3D%2238%22%20rx%3D%226.5%22%20fill%3D%22url%28%23a%29%22%2F%3E%3Cpath%20d%3D%22M0%2013h16v12H0M50%2013H34v12h16M16%2013c0-6%203-6%203-13M34%2013c0-6-3-6-3-13M16%2025c0%206%203%206%203%2013M34%2025c0%206-3%206-3%2013M16%2013h18v12H16Z%22%20fill%3D%22none%22%20stroke%3D%22%237d5a1c%22%20stroke-width%3D%221.1%22%20opacity%3D%22.75%22%2F%3E%3C%2Fsvg%3E" alt="" draggable="false"></div><div dir="ltr" class="cardface-field cardface-number"><span><i class="cardface-digit">5</i><i class="cardface-digit">3</i><i class="cardface-digit">5</i><i class="cardface-digit">5</i></span><span><i class="cardface-digit">2</i><i class="cardface-digit">2</i><i class="cardface-digit">2</i><i class="cardface-digit">0</i></span><span><i class="cardface-digit">4</i><i class="cardface-digit">8</i><i class="cardface-digit">1</i><i class="cardface-digit">5</i></span><span><i class="cardface-digit">1</i><i class="cardface-digit">6</i><i class="cardface-digit">2</i><i class="cardface-digit">0</i></span></div><div class="cardface-foot"><div dir="auto" class="cardface-field cardface-name">Alex Morgan</div><div class="cardface-field cardface-expiry"><small>Valid thru</small><span dir="ltr">12/29</span></div></div></div><div class="cardface-back"><div class="cardface-stripe"></div><div class="cardface-sign" dir="ltr"><div class="cardface-paper"></div><div class="cardface-field cardface-cvc">123</div></div><div class="cardface-note" dir="ltr">CVC<img class="cardface-network" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%27none%27%20viewBox%3D%27109%2076%20561%20347%27%3E%3Cpath%20fill%3D%27%23ff5a00%27%20d%3D%27M466%20114H314v272h152z%27%2F%3E%3Cpath%20fill%3D%27%23eb001b%27%20d%3D%27M324%20250c0-55%2026-105%2066-136q-45-37-107-38a174%20174%200%201%200%20107%20310c-40-31-66-81-66-136%27%2F%3E%3Cpath%20fill%3D%27%23f79e1b%27%20d%3D%27M671%20250a174%20174%200%200%201-281%20136%20174%20174%200%200%200%200-273q45-36%20107-37c96%200%20174%2079%20174%20174%27%2F%3E%3C%2Fsvg%3E" alt="" draggable="false"></div></div></div></div></div>
+<b id="try">Try one of these</b><div id="samples" class="chips" role="group" aria-labelledby="try"></div>
 <form onsubmit="return false">
-<label class="number">Card number<input id="number" autocomplete="off" spellcheck="false" inputmode="numeric" maxlength="30" dir="ltr"></label>
+<label class="number">Card number<input id="number" autocomplete="off" spellcheck="false" inputmode="numeric" maxlength="40" dir="ltr"></label>
+<dl id="found"><div><dt>Bank</dt><dd></dd></div><div><dt>Network</dt><dd></dd></div><div><dt>Country</dt><dd></dd></div><div><dt>Check digit</dt><dd></dd></div></dl><p id="note">The samples have a wrong check digit on purpose, so none of them is a real card.</p>
 <label class="name">Name on card<input id="name" autocomplete="off" spellcheck="false" maxlength="40" dir="auto"></label>
 <label class="expiry">Expiry<input id="expiry" autocomplete="off" spellcheck="false" maxlength="9" dir="ltr"></label>
 <label class="cvc">Security code<input id="cvc" autocomplete="off" spellcheck="false" inputmode="numeric" maxlength="4" dir="ltr"></label>
 <label class="language">Language of the card<select id="locale"></select></label>
 </form>
 </div>
-<div class="try"><b id="try">Try a card</b><div id="samples" role="group" aria-labelledby="try"></div>
-<b id="ways">One number, however it is written</b><div id="formats" role="group" aria-labelledby="ways" dir="ltr"></div></div>
+<div class="start"><div class="code" dir="ltr"><div class="block"><pre tabindex="0">npm install @spirket/cardface</pre><button type="button" class="copy">Copy</button></div></div><p class="buttons"><a class="button main" href="docs/">Read the docs</a><a class="button" href="banks/">Search all the banks</a></p><p class="facts">MIT licensed · 16.1 KB after gzip · No dependencies · The number never leaves the page</p></div>
 </section>
 <section id="cards">
-<h2>17,363 banks in 217 countries</h2><p>169 of them have a card in their own colors. The others get their name and a steady look. Choose a card to see it large.</p>
-<div class="tools"><div id="tabs" role="group" aria-label="Cards"><button type="button" aria-pressed="false">Networks</button><button type="button" aria-pressed="true">Banks</button></div><input id="search" type="search" placeholder="Search banks" aria-label="Search banks"></div>
-<div id="grid"></div><p id="none" hidden>No card has this name here. The bank may still be recognized by its number.</p>
-<p><a class="button" href="banks/">Search all the banks</a></p>
+<h2>17,363 banks in 217 countries</h2><p>Search by name, country or first digits. 169 banks have a card in their own colors, and the others get their name and a steady look.</p>
+<form class="search" role="search" action="banks/"><input name="q" type="search" placeholder="Bank, country or first digits" aria-label="Bank, country or first digits" autocomplete="off" spellcheck="false" dir="auto"><button class="main">Search</button></form>
+<div id="tabs" class="chips" role="group" aria-label="17,363 banks in 217 countries"><button type="button" aria-pressed="true">Banks</button><button type="button" aria-pressed="false">Networks</button></div>
+<div id="grid"></div>
+</section>
+<section id="writing">
+<div><h2>However the number is written</h2><p>Dashes, underscores, spaces, dots, other digits, hidden digits: the card is the same. Choose one, or write your own.</p><div id="formats" class="chips" role="group" aria-label="However the number is written" dir="ltr"></div></div>
+<div class="written"><div id="written"></div><label>A number in any form<input id="any" dir="ltr" autocomplete="off" spellcheck="false" maxlength="60"></label><pre id="cleaned" dir="ltr"></pre></div>
 </section>
 <section id="code">
-<div><h2>Two lines in your form</h2><p>Card draws the card, and useBank finds the bank of the number. Focus on the security code turns the card.</p><a class="button" href="docs/">All the options</a></div>
-<div class="code"><div class="picker" dir="ltr"><div role="group" aria-label="Two lines in your form"><button type="button" data-code="code-0" aria-pressed="true">React</button><button type="button" data-code="code-1" aria-pressed="false">Vue</button><button type="button" data-code="code-2" aria-pressed="false">JavaScript</button></div><button type="button" id="copy">Copy</button></div><pre id="code-0" dir="ltr">'use client'
-import { useState } from 'react'
-import { Card, useBank, type Field } from '@spirket/cardface/react'
-import '@spirket/cardface/style.css'
+<div><h2>Put it in your form</h2><p>Card draws the card, and useBank finds the bank of the number. Focus on the security code turns the card.</p><a class="button" href="docs/">All the options</a></div>
+<div class="code" dir="ltr"><div class="tabs" role="group" aria-label="Put it in your form"><button type="button" aria-pressed="true">React</button><button type="button" aria-pressed="false">Vue</button><button type="button" aria-pressed="false">JavaScript</button></div><div class="block"><pre tabindex="0"><i class="s">'use client'</i>
+<i class="k">import</i> { useState } <i class="k">from</i> <i class="s">'react'</i>
+<i class="k">import</i> { Card, useBank, <i class="k">type</i> Field } <i class="k">from</i> <i class="s">'@spirket/cardface/react'</i>
+<i class="k">import</i> <i class="s">'@spirket/cardface/style.css'</i>
 
-export function CardForm() {
-  const [number, setNumber] = useState('')
-  const [name, setName] = useState('')
-  const [expiry, setExpiry] = useState('')
-  const [cvc, setCvc] = useState('')
-  const [focused, setFocused] = useState&lt;Field | null&gt;(null)
-  const bank = useBank(number)
+<i class="k">export</i> <i class="k">function</i> CardForm() {
+  <i class="k">const</i> [number, setNumber] = useState(<i class="s">''</i>)
+  <i class="k">const</i> [name, setName] = useState(<i class="s">''</i>)
+  <i class="k">const</i> [expiry, setExpiry] = useState(<i class="s">''</i>)
+  <i class="k">const</i> [cvc, setCvc] = useState(<i class="s">''</i>)
+  <i class="k">const</i> [focused, setFocused] = useState<i class="t">&lt;Field</i> | <i class="k">null</i>&gt;(<i class="k">null</i>)
+  <i class="k">const</i> bank = useBank(number)
 
-  return (
-    &lt;form onBlur={() =&gt; setFocused(null)}&gt;
-      &lt;Card {...{ number, name, expiry, cvc, focused, bank }} /&gt;
-      &lt;input aria-label="Card number" autoComplete="cc-number" inputMode="numeric"
+  <i class="k">return</i> (
+    <i class="t">&lt;form</i> onBlur={() =&gt; setFocused(<i class="k">null</i>)}&gt;
+      <i class="t">&lt;Card</i> {...{ number, name, expiry, cvc, focused, bank }} /&gt;
+      <i class="t">&lt;input</i> aria-label=<i class="s">"Card number"</i> autoComplete=<i class="s">"cc-number"</i> inputMode=<i class="s">"numeric"</i>
         value={number} onChange={(e) =&gt; setNumber(e.target.value)}
-        onFocus={() =&gt; setFocused('number')} /&gt;
-      &lt;input aria-label="Name on card" autoComplete="cc-name"
+        onFocus={() =&gt; setFocused(<i class="s">'number'</i>)} /&gt;
+      <i class="t">&lt;input</i> aria-label=<i class="s">"Name on card"</i> autoComplete=<i class="s">"cc-name"</i>
         value={name} onChange={(e) =&gt; setName(e.target.value)}
-        onFocus={() =&gt; setFocused('name')} /&gt;
-      &lt;input aria-label="Expiry" autoComplete="cc-exp" placeholder="MM/YY"
+        onFocus={() =&gt; setFocused(<i class="s">'name'</i>)} /&gt;
+      <i class="t">&lt;input</i> aria-label=<i class="s">"Expiry"</i> autoComplete=<i class="s">"cc-exp"</i> placeholder=<i class="s">"MM/YY"</i>
         value={expiry} onChange={(e) =&gt; setExpiry(e.target.value)}
-        onFocus={() =&gt; setFocused('expiry')} /&gt;
-      &lt;input aria-label="Security code" autoComplete="cc-csc" inputMode="numeric"
+        onFocus={() =&gt; setFocused(<i class="s">'expiry'</i>)} /&gt;
+      <i class="t">&lt;input</i> aria-label=<i class="s">"Security code"</i> autoComplete=<i class="s">"cc-csc"</i> inputMode=<i class="s">"numeric"</i>
         value={cvc} onChange={(e) =&gt; setCvc(e.target.value)}
-        onFocus={() =&gt; setFocused('cvc')} /&gt;
-    &lt;/form&gt;
+        onFocus={() =&gt; setFocused(<i class="s">'cvc'</i>)} /&gt;
+    <i class="t">&lt;/form</i>&gt;
   )
-}</pre><pre id="code-1" dir="ltr" hidden>&lt;script setup lang="ts"&gt;
-import { ref } from 'vue'
-import { Card, useBank, type Field } from '@spirket/cardface/vue'
-import '@spirket/cardface/style.css'
+}</pre><pre tabindex="0" hidden><i class="t">&lt;script</i> setup lang=<i class="s">"ts"</i>&gt;
+<i class="k">import</i> { ref } <i class="k">from</i> <i class="s">'vue'</i>
+<i class="k">import</i> { Card, useBank, <i class="k">type</i> Field } <i class="k">from</i> <i class="s">'@spirket/cardface/vue'</i>
+<i class="k">import</i> <i class="s">'@spirket/cardface/style.css'</i>
 
-const number = ref('')
-const name = ref('')
-const expiry = ref('')
-const cvc = ref('')
-const focused = ref&lt;Field | null&gt;(null)
-const bank = useBank(number)
-&lt;/script&gt;
+<i class="k">const</i> number = ref(<i class="s">''</i>)
+<i class="k">const</i> name = ref(<i class="s">''</i>)
+<i class="k">const</i> expiry = ref(<i class="s">''</i>)
+<i class="k">const</i> cvc = ref(<i class="s">''</i>)
+<i class="k">const</i> focused = ref<i class="t">&lt;Field</i> | <i class="k">null</i>&gt;(<i class="k">null</i>)
+<i class="k">const</i> bank = useBank(number)
+<i class="t">&lt;/script</i>&gt;
 
-&lt;template&gt;
-  &lt;form @focusout="focused = null"&gt;
-    &lt;Card :number :name :expiry :cvc :focused :bank /&gt;
-    &lt;input v-model="number" aria-label="Card number" autocomplete="cc-number"
-      inputmode="numeric" @focus="focused = 'number'" /&gt;
-    &lt;input v-model="name" aria-label="Name on card" autocomplete="cc-name"
-      @focus="focused = 'name'" /&gt;
-    &lt;input v-model="expiry" aria-label="Expiry" autocomplete="cc-exp" placeholder="MM/YY"
-      @focus="focused = 'expiry'" /&gt;
-    &lt;input v-model="cvc" aria-label="Security code" autocomplete="cc-csc"
-      inputmode="numeric" @focus="focused = 'cvc'" /&gt;
-  &lt;/form&gt;
-&lt;/template&gt;</pre><pre id="code-2" dir="ltr" hidden>import { createCard } from '@spirket/cardface'
-import { loadBank } from '@spirket/cardface/banks'
-import '@spirket/cardface/style.css'
+<i class="t">&lt;template</i>&gt;
+  <i class="t">&lt;form</i> @focusout=<i class="s">"focused = null"</i>&gt;
+    <i class="t">&lt;Card</i> :number :name :expiry :cvc :focused :bank /&gt;
+    <i class="t">&lt;input</i> v-model=<i class="s">"number"</i> aria-label=<i class="s">"Card number"</i> autocomplete=<i class="s">"cc-number"</i>
+      inputmode=<i class="s">"numeric"</i> @focus=<i class="s">"focused = 'number'"</i> /&gt;
+    <i class="t">&lt;input</i> v-model=<i class="s">"name"</i> aria-label=<i class="s">"Name on card"</i> autocomplete=<i class="s">"cc-name"</i>
+      @focus=<i class="s">"focused = 'name'"</i> /&gt;
+    <i class="t">&lt;input</i> v-model=<i class="s">"expiry"</i> aria-label=<i class="s">"Expiry"</i> autocomplete=<i class="s">"cc-exp"</i> placeholder=<i class="s">"MM/YY"</i>
+      @focus=<i class="s">"focused = 'expiry'"</i> /&gt;
+    <i class="t">&lt;input</i> v-model=<i class="s">"cvc"</i> aria-label=<i class="s">"Security code"</i> autocomplete=<i class="s">"cc-csc"</i>
+      inputmode=<i class="s">"numeric"</i> @focus=<i class="s">"focused = 'cvc'"</i> /&gt;
+  <i class="t">&lt;/form</i>&gt;
+<i class="t">&lt;/template</i>&gt;</pre><pre tabindex="0" hidden><i class="k">import</i> { createCard } <i class="k">from</i> <i class="s">'@spirket/cardface'</i>
+<i class="k">import</i> { loadBank } <i class="k">from</i> <i class="s">'@spirket/cardface/banks'</i>
+<i class="k">import</i> <i class="s">'@spirket/cardface/style.css'</i>
 
-const card = createCard('#card')
-const input = document.querySelector('#number')
+<i class="k">const</i> card = createCard(<i class="s">'#card'</i>)
+<i class="k">const</i> input = document.querySelector(<i class="s">'#number'</i>)
 
-input.addEventListener('input', async () =&gt; {
-  const number = input.value
+input.addEventListener(<i class="s">'input'</i>, <i class="k">async</i> () =&gt; {
+  <i class="k">const</i> number = input.value
   card.update({ number })
-  const bank = await loadBank(number)
-  if (input.value === number) card.update({ bank })
+  <i class="k">const</i> bank = <i class="k">await</i> loadBank(number)
+  <i class="k">if</i> (input.value === number) card.update({ bank })
 })
 
-// card.destroy() takes it off the page.</pre></div>
+<i class="c">// card.destroy() takes it off the page.</i></pre><button type="button" class="copy">Copy</button></div></div>
 </section>
-</main>
-<footer><span>The cards are drawings in the colors of each bank, not copies. Names and logos belong to their owners.</span><span dir="ltr">Cardface 0.1.0</span></footer>
+</main><dialog id="bank" aria-labelledby="bank-name"><button type="button" id="close" aria-label="Close">×</button><div id="large"></div><div class="named"><div><h2 id="bank-name"></h2><p id="bank-about"></p></div><button type="button" id="turn">Turn the card</button></div><div class="code" dir="ltr"><div class="block"><pre tabindex="0"></pre><button type="button" class="copy">Copy</button></div></div></dialog>
+<footer><span>The cards are drawings in the colors of each bank, not copies. Names and logos belong to their owners.</span><span dir="ltr"><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a> · <a href="https://github.com/spirket/cardface">GitHub</a> · Cardface 0.1.0</span></footer>
 </body>
 </html>
