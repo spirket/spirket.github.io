@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مستندات Flow · Spirket Flow</title>
+<meta name="description" content="با Flow از روی داده‌ی خود فلوچارت، درخت تصمیم و چارت سازمانی بسازید. چیدمان خودکار، نمایش قدم‌به‌قدم، بزرگ‌نمایی، جست‌وجو و متن راست‌به‌چپ برای React، Vue و جاوااسکریپت.">
+<link rel="canonical" href="https://spirket.github.io/flow/fa/docs/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/flow/docs/">
+<link rel="alternate" hreflang="fa" href="https://spirket.github.io/flow/fa/docs/">
+<link rel="alternate" hreflang="x-default" href="https://spirket.github.io/flow/docs/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spirket.github.io/flow/fa/docs/">
+<meta property="og:title" content="مستندات Flow · Spirket Flow">
+<meta property="og:description" content="با Flow از روی داده‌ی خود فلوچارت، درخت تصمیم و چارت سازمانی بسازید. چیدمان خودکار، نمایش قدم‌به‌قدم، بزرگ‌نمایی، جست‌وجو و متن راست‌به‌چپ برای React، Vue و جاوااسکریپت.">
+<meta property="og:image" content="https://spirket.github.io/flow/flow-fa.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Spirket Flow","url":"https://spirket.github.io/flow/fa/docs/","inLanguage":"fa","codeRepository":"https://github.com/spirket/flow","programmingLanguage":"TypeScript","runtimePlatform":["React","Vue","JavaScript"]}</script>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../page.css">
+<link rel="stylesheet" href="../../style.css">
+<script type="module" src="../../docs.js"></script>
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+</head>
+<body>
+<header>
+<div class="names"><a class="by" href="https://spirket.github.io/fa/">Spirket</a><a class="brand" href="../../fa/"><img src="../../mark.svg" width="34" height="34" alt="">Flow</a></div>
+<nav><a href="../../fa/#play">آزمایشگاه</a><a href="../../fa/docs/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/flow">npm</a><a href="https://github.com/spirket/flow">GitHub</a><spirket-packages lang="fa" current="flow"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../../docs/" lang="en" hreflang="en">English</a></nav>
+</header>
+<main class="manual"><nav aria-label="در این صفحه"><a href="#installation">نصب</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#javascript">JavaScript</a><a href="#data-model">ساختار داده</a><a href="#organization-charts">چارت سازمانی</a><a href="#story-mode">حالت داستان</a><a href="#viewer-options">گزینه‌ها</a><a href="#languages">زبان‌ها</a><a href="#styling">استایل</a><a href="#errors">خطاها</a></nav><article><h1>مستندات Flow</h1>
+<p>پکیج Flow از روی داده‌ی شما فلوچارت یا چارت سازمانی می‌کشد. شما گره‌ها و خط‌های بین آن‌ها را می‌دهید و Flow کارت‌ها را می‌چیند، مسیر خط‌ها را پیدا می‌کند و بزرگ‌نمایی، جست‌وجو و نقشه‌ی کوچک را اضافه می‌کند. این پکیج هیچ وابستگی دیگری ندارد. <a href="https://github.com/spirket/flow/blob/main/README.md">English</a></p>
+<p>با آن می‌توانید روند تایید یک درخواست، درخت تصمیم یا افراد یک شرکت را نشان دهید. پکیج Flow برای نمایش است: کاربر در نمودار حرکت می‌کند، تیم‌ها را می‌بندد و باز می‌کند و یک مسیر را دنبال می‌کند، ولی کارت‌ها را جابه‌جا نمی‌کند و خط نمی‌کشد.</p>
+<ul><li>شاخه‌ها، حلقه‌ها و بخش‌های جدا خودکار چیده می‌شوند، از بالا به پایین یا از چپ به راست.</li><li>با انتخاب هر مدیر، افراد زیر او در چارت سازمانی بسته یا باز می‌شوند.</li><li>حالت داستان نمودار را قدم‌به‌قدم نشان می‌دهد.</li><li>ماوس، لمس و صفحه‌کلید، تم روشن و تیره و متن راست‌به‌چپ پشتیبانی می‌شوند.</li></ul>
+<h2 id="installation"><a href="#installation">نصب</a></h2>
+<p>یکی از این دستورها را اجرا کنید.</p>
+<div class="code" dir="ltr"><div class="tabs" role="group"><button type="button" aria-pressed="true">npm</button><button type="button" aria-pressed="false">pnpm</button><button type="button" aria-pressed="false">yarn</button><button type="button" aria-pressed="false">bun</button></div><div class="block"><pre tabindex="0">npm install @spirket/flow</pre><pre tabindex="0" hidden>pnpm add @spirket/flow</pre><pre tabindex="0" hidden>yarn add @spirket/flow</pre><pre tabindex="0" hidden>bun add @spirket/flow</pre><button type="button" class="copy">کپی</button></div></div>
+<p>فایل استایل را یک بار در برنامه وارد کنید.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="k">import</i> <i class="s">'@spirket/flow/style.css'</i></pre><button type="button" class="copy">کپی</button></div></div>
+<h2 id="react"><a href="#react">React</a></h2>
+<p>کامپوننت <code dir="ltr">Flow</code> گره‌ها و خط‌ها را می‌گیرد. به React 18 یا جدیدتر نیاز دارد.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="s">'use client'</i>
+<i class="k">import</i> { Flow, <i class="k">type</i> Edge, <i class="k">type</i> FlowNode } <i class="k">from</i> <i class="s">'@spirket/flow/react'</i>
+<i class="k">import</i> <i class="s">'@spirket/flow/style.css'</i>
+
+<i class="k">const</i> nodes: FlowNode[] = [
+  { id: 1, type: <i class="s">'start'</i>, label: <i class="s">'ثبت درخواست'</i> },
+  { id: 2, type: <i class="s">'decision'</i>, label: <i class="s">'تایید شد؟'</i> },
+  { id: 3, type: <i class="s">'end'</i>, label: <i class="s">'انتشار'</i> },
+]
+<i class="k">const</i> edges: Edge[] = [
+  { from: 1, to: 2 },
+  { from: 2, to: 3, label: <i class="s">'بله'</i> },
+  { from: 2, to: 1, label: <i class="s">'اصلاح'</i> },
+]
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> Diagram() {
+  <i class="k">return</i> <i class="t">&lt;Flow</i> nodes={nodes} edges={edges} dir=<i class="s">"rtl"</i> minimap onSelect={(id) =&gt; console.log(id)} /&gt;
+}</pre><button type="button" class="copy">کپی</button></div></div>
+<p>آرایه‌های <code dir="ltr">nodes</code>، <code dir="ltr">edges</code>، <code dir="ltr">data</code> و <code dir="ltr">story</code> را بیرون از کامپوننت، در <code dir="ltr">useMemo</code> یا در state نگه دارید. با هر آرایه‌ی جدید، نمودار دوباره کشیده می‌شود و بزرگ‌نمایی به حالت اول برمی‌گردد.</p>
+<h2 id="vue"><a href="#vue">Vue</a></h2>
+<p>همین کامپوننت در <code dir="ltr">@spirket/flow/vue</code> هم هست. به Vue 3.5 یا جدیدتر نیاز دارد.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="t">&lt;script</i> setup lang=<i class="s">"ts"</i>&gt;
+<i class="k">import</i> { Flow, <i class="k">type</i> Edge, <i class="k">type</i> FlowNode } <i class="k">from</i> <i class="s">'@spirket/flow/vue'</i>
+<i class="k">import</i> <i class="s">'@spirket/flow/style.css'</i>
+
+<i class="k">const</i> nodes: FlowNode[] = [
+  { id: 1, type: <i class="s">'start'</i>, label: <i class="s">'ثبت درخواست'</i> },
+  { id: 2, type: <i class="s">'decision'</i>, label: <i class="s">'تایید شد؟'</i> },
+  { id: 3, type: <i class="s">'end'</i>, label: <i class="s">'انتشار'</i> },
+]
+<i class="k">const</i> edges: Edge[] = [
+  { from: 1, to: 2 },
+  { from: 2, to: 3, label: <i class="s">'بله'</i> },
+  { from: 2, to: 1, label: <i class="s">'اصلاح'</i> },
+]
+<i class="k">const</i> select = (id: string | number) =&gt; console.log(id)
+<i class="t">&lt;/script</i>&gt;
+
+<i class="t">&lt;template</i>&gt;
+  <i class="t">&lt;Flow</i> :nodes=<i class="s">"nodes"</i> :edges=<i class="s">"edges"</i> dir=<i class="s">"rtl"</i> :minimap=<i class="s">"true"</i> @select=<i class="s">"select"</i> /&gt;
+<i class="t">&lt;/template</i>&gt;</pre><button type="button" class="copy">کپی</button></div></div>
+<p>گزینه‌های true و false را با دونقطه بنویسید، مانند <code dir="ltr">:minimap="true"</code>. برای تغییر نمودار، یک آرایه‌ی جدید به آن بدهید.</p>
+<h2 id="javascript"><a href="#javascript">JavaScript</a></h2>
+<p>تابع <code dir="ltr">createFlow</code> نمودار را در یک المان صفحه می‌کشد و یک viewer برمی‌گرداند.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="k">import</i> { createFlow } <i class="k">from</i> <i class="s">'@spirket/flow'</i>
+<i class="k">import</i> <i class="s">'@spirket/flow/style.css'</i>
+
+<i class="k">const</i> viewer = createFlow(document.querySelector(<i class="s">'#diagram'</i>), {
+  nodes: [
+    { id: <i class="s">'draft'</i>, type: <i class="s">'start'</i>, label: <i class="s">'پیش‌نویس'</i> },
+    { id: <i class="s">'review'</i>, type: <i class="s">'decision'</i>, label: <i class="s">'آماده است؟'</i> },
+    { id: <i class="s">'publish'</i>, type: <i class="s">'end'</i>, label: <i class="s">'انتشار'</i> },
+  ],
+  edges: [
+    { from: <i class="s">'draft'</i>, to: <i class="s">'review'</i> },
+    { from: <i class="s">'review'</i>, to: <i class="s">'publish'</i>, label: <i class="s">'بله'</i> },
+    { from: <i class="s">'review'</i>, to: <i class="s">'draft'</i>, label: <i class="s">'خیر'</i> },
+  ],
+  dir: <i class="s">'rtl'</i>,
+  searchable: <i class="k">true</i>,
+})
+
+viewer.focus(<i class="s">'review'</i>)</pre><button type="button" class="copy">کپی</button></div></div>
+<div class="table"><table><tr><th>متد</th><th>کار</th></tr><tr><td><code dir="ltr">fit()</code></td><td>کل نمودار را نشان می‌دهد</td></tr><tr><td><code dir="ltr">focus(id)</code></td><td>یک گره را انتخاب می‌کند و به وسط می‌آورد</td></tr><tr><td><code dir="ltr">step(index)</code></td><td>به یک قدم داستان می‌رود. قدم اول 0 است. <code dir="ltr">onStep</code> را صدا نمی‌زند</td></tr><tr><td><code dir="ltr">destroy()</code></td><td>نمودار را حذف می‌کند. هنگام بسته شدن صفحه آن را صدا بزنید</td></tr></table></div>
+<p>برای تغییر داده، <code dir="ltr">destroy</code> را صدا بزنید و یک viewer جدید بسازید.</p>
+<h2 id="data-model"><a href="#data-model">ساختار داده</a></h2>
+<p>هر گره یک <code dir="ltr">id</code> و یک <code dir="ltr">label</code> لازم دارد. شناسه رشته یا عدد است و <code dir="ltr">1</code> و <code dir="ltr">'1'</code> دو شناسه‌ی متفاوت هستند.</p>
+<div class="table"><table><tr><th>فیلد</th><th>توضیح</th></tr><tr><td><code dir="ltr">id</code></td><td>شناسه‌ی یکتای گره</td></tr><tr><td><code dir="ltr">label</code></td><td>عنوان روی کارت</td></tr><tr><td><code dir="ltr">type</code></td><td>شکل کارت: <code dir="ltr">process</code> (پیش‌فرض)، <code dir="ltr">start</code>، <code dir="ltr">end</code>، <code dir="ltr">decision</code>، <code dir="ltr">document</code>، <code dir="ltr">database</code> یا <code dir="ltr">person</code></td></tr><tr><td><code dir="ltr">detail</code></td><td>خط دوم کوتاه</td></tr><tr><td><code dir="ltr">avatar</code></td><td>آدرس یک تصویر. چون مرورگر آن را بارگذاری می‌کند، فقط آدرس قابل اعتماد بدهید</td></tr><tr><td><code dir="ltr">color</code></td><td>هر رنگ CSS برای کارت</td></tr></table></div>
+<p>هر خط <code dir="ltr">from</code>، <code dir="ltr">to</code> و در صورت نیاز <code dir="ltr">label</code> دارد. حلقه، چند نقطه‌ی شروع و گره بدون خط هم کار می‌کنند. ترتیب گره‌ها در هر ردیف همان ترتیب آرایه‌ی شماست. خطی که به عقب برمی‌گردد یا از چند ردیف می‌گذرد از کنار نمودار رد می‌شود، پس در نمودار شلوغ ممکن است این خط‌ها روی هم بیفتند.</p>
+<p>متن‌ها همیشه متن ساده هستند، نه HTML. متن بلند فشرده می‌شود تا در کارت جا شود، پس عنوان گره‌های تصمیم را کوتاه بنویسید.</p>
+<h2 id="organization-charts"><a href="#organization-charts">چارت سازمانی</a></h2>
+<p>کامپوننت <code dir="ltr">OrgChart</code> یک فهرست از افراد می‌گیرد. هر نفر <code dir="ltr">id</code> و <code dir="ltr">name</code> دارد و <code dir="ltr">parentId</code> شناسه‌ی مدیر اوست. کسی که <code dir="ltr">parentId</code> ندارد در بالای چارت قرار می‌گیرد.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="k">import</i> { OrgChart, <i class="k">type</i> Person } <i class="k">from</i> <i class="s">'@spirket/flow/react'</i>
+
+<i class="k">const</i> team: Person[] = [
+  { id: 1, name: <i class="s">'سارا محمدی'</i>, role: <i class="s">'مدیرعامل'</i> },
+  { id: 2, name: <i class="s">'امید کریمی'</i>, role: <i class="s">'محصول'</i>, parentId: 1 },
+  { id: 3, name: <i class="s">'نگار احمدی'</i>, role: <i class="s">'فنی'</i>, parentId: 1 },
+  { id: 4, name: <i class="s">'آرش رضایی'</i>, role: <i class="s">'طراح'</i>, parentId: 2 },
+]
+
+<i class="k">export</i> <i class="k">const</i> Team = () =&gt; <i class="t">&lt;OrgChart</i> data={team} dir=<i class="s">"rtl"</i> searchable /&gt;</pre><button type="button" class="copy">کپی</button></div></div>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="t">&lt;script</i> setup lang=<i class="s">"ts"</i>&gt;
+<i class="k">import</i> { OrgChart, <i class="k">type</i> Person } <i class="k">from</i> <i class="s">'@spirket/flow/vue'</i>
+
+<i class="k">const</i> team: Person[] = [
+  { id: 1, name: <i class="s">'سارا محمدی'</i>, role: <i class="s">'مدیرعامل'</i> },
+  { id: 2, name: <i class="s">'امید کریمی'</i>, role: <i class="s">'محصول'</i>, parentId: 1 },
+  { id: 3, name: <i class="s">'نگار احمدی'</i>, role: <i class="s">'فنی'</i>, parentId: 1 },
+  { id: 4, name: <i class="s">'آرش رضایی'</i>, role: <i class="s">'طراح'</i>, parentId: 2 },
+]
+<i class="t">&lt;/script</i>&gt;
+
+<i class="t">&lt;template</i>&gt;
+  <i class="t">&lt;OrgChart</i> :data=<i class="s">"team"</i> dir=<i class="s">"rtl"</i> :searchable=<i class="s">"true"</i> /&gt;
+<i class="t">&lt;/template</i>&gt;</pre><button type="button" class="copy">کپی</button></div></div>
+<p>در جاوااسکریپت خالص، به جای <code dir="ltr">nodes</code> و <code dir="ltr">edges</code> یک فهرست <code dir="ltr">data</code> به <code dir="ltr">createFlow</code> بدهید. مقدار <code dir="ltr">role</code> خط دوم کارت و <code dir="ltr">avatar</code> تصویر آن است. با انتخاب یک مدیر، همه‌ی افراد زیر او بسته یا باز می‌شوند. اگر نمی‌خواهید چارت بسته شود، <code dir="ltr">collapsible</code> را <code dir="ltr">false</code> بگذارید. جست‌وجو فقط افرادی را پیدا می‌کند که دیده می‌شوند.</p>
+<h2 id="story-mode"><a href="#story-mode">حالت داستان</a></h2>
+<p>گزینه‌ی <code dir="ltr">story</code> فهرست شناسه‌ی گره‌ها به ترتیب نمایش است. دکمه‌های «قبلی» و «بعدی» بین آن‌ها حرکت می‌کنند و خط‌های طی‌شده پررنگ می‌شوند. برای برگشتن به یک گره، شناسه‌ی آن را دوباره بنویسید.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="t">&lt;Flow</i>
+  nodes={nodes}
+  edges={edges}
+  story={[1, 2, 1, 2, 3]}
+  onStep={(index, id) =&gt; console.log(index, id)}
+/&gt;</pre><button type="button" class="copy">کپی</button></div></div>
+<p>مقدار <code dir="ltr">currentStep</code> قدم شروع است و قدم اول 0 است. در Vue از <code dir="ltr">@step</code> استفاده کنید. چارت سازمانی در حالت داستان بسته نمی‌شود.</p>
+<h2 id="viewer-options"><a href="#viewer-options">گزینه‌ها</a></h2>
+<div class="table"><table><tr><th>گزینه</th><th>پیش‌فرض</th><th>کار</th></tr><tr><td><code dir="ltr">direction</code></td><td><code dir="ltr">'vertical'</code></td><td>با <code dir="ltr">'horizontal'</code> نمودار از چپ به راست می‌رود</td></tr><tr><td><code dir="ltr">theme</code></td><td><code dir="ltr">'light'</code></td><td>مقدار <code dir="ltr">'dark'</code> برای صفحه‌ی تیره</td></tr><tr><td><code dir="ltr">dir</code></td><td><code dir="ltr">'ltr'</code></td><td>مقدار <code dir="ltr">'rtl'</code> برای جهت متن و نوار ابزار</td></tr><tr><td><code dir="ltr">labels</code></td><td>انگلیسی</td><td>متن نوار ابزار</td></tr><tr><td><code dir="ltr">controls</code></td><td><code dir="ltr">true</code></td><td>دکمه‌های بزرگ‌نمایی</td></tr><tr><td><code dir="ltr">fitView</code></td><td><code dir="ltr">true</code></td><td>در شروع کل نمودار را نشان می‌دهد. با <code dir="ltr">false</code> نمودار با اندازه‌ی واقعی شروع می‌شود</td></tr><tr><td><code dir="ltr">minimap</code></td><td><code dir="ltr">false</code></td><td>نقشه‌ی کوچک در گوشه. کلیک روی آن نما را جابه‌جا می‌کند</td></tr><tr><td><code dir="ltr">searchable</code></td><td><code dir="ltr">false</code></td><td>کادر جست‌وجو که به اولین نتیجه می‌رود</td></tr><tr><td><code dir="ltr">story</code>، <code dir="ltr">currentStep</code></td><td></td><td>قدم‌های <a href="#story-mode">حالت داستان</a></td></tr><tr><td><code dir="ltr">onSelect(id)</code></td><td></td><td>با انتخاب یک گره اجرا می‌شود. در Vue از <code dir="ltr">@select</code> استفاده کنید</td></tr><tr><td><code dir="ltr">onStep(index, id)</code></td><td></td><td>بعد از «قبلی» یا «بعدی» اجرا می‌شود. در Vue از <code dir="ltr">@step</code> استفاده کنید</td></tr></table></div>
+<p>برای حرکت، نمودار را بکشید و برای بزرگ‌نمایی از چرخ ماوس یا دو انگشت استفاده کنید. در صفحه‌کلید، Tab بین کارت‌ها حرکت می‌کند و Enter یا Space کارت را انتخاب می‌کند. اگر کاربر در سیستم خود حرکت کمتر را انتخاب کرده باشد، نما بدون انیمیشن جابه‌جا می‌شود.</p>
+<h2 id="languages"><a href="#languages">زبان‌ها</a></h2>
+<p>برای نمودار فارسی، <code dir="ltr">dir</code> و <code dir="ltr">labels</code> را تنظیم کنید. هر متنی که ننویسید انگلیسی می‌ماند.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="k">const</i> labels = {
+  diagram: <i class="s">'نمودار'</i>,
+  zoomOut: <i class="s">'کوچک‌تر'</i>,
+  fit: <i class="s">'نمای کامل'</i>,
+  zoomIn: <i class="s">'بزرگ‌تر'</i>,
+  search: <i class="s">'جست‌وجو'</i>,
+  back: <i class="s">'قبلی'</i>,
+  next: <i class="s">'بعدی'</i>,
+}
+
+<i class="k">export</i> <i class="k">const</i> Chart = () =&gt; (
+  <i class="t">&lt;Flow</i> nodes={nodes} edges={edges} dir=<i class="s">"rtl"</i> labels={labels} searchable /&gt;
+)</pre><button type="button" class="copy">کپی</button></div></div>
+<p>متن <code dir="ltr">diagram</code> نامی است که صفحه‌خوان می‌گوید. متن‌های <code dir="ltr">zoomOut</code> و <code dir="ltr">zoomIn</code> نام دکمه‌های − و + هستند.</p>
+<h2 id="styling"><a href="#styling">استایل</a></h2>
+<p>متغیرهای CSS را داخل المان خودتان تغییر دهید. ارتفاع پیش‌فرض 480px است.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0">.approval .sf {
+  --sf-height: 65vh;
+  --sf-font: <i class="s">'Vazirmatn'</i>, sans-serif;
+  --sf-bg: #f7fbff;
+  --sf-ink: #13223b;
+  --sf-card: #fff;
+  --sf-line: #587290;
+  --sf-accent: #1c48b5;
+}</pre><button type="button" class="copy">کپی</button></div></div>
+<h2 id="errors"><a href="#errors">خطاها</a></h2>
+<p>پکیج Flow داده را پیش از کشیدن بررسی می‌کند و اگر مشکلی باشد خطا می‌دهد.</p>
+<div class="table"><table><tr><th>پیام</th><th>چه چیزی را درست کنید</th></tr><tr><td><code dir="ltr">Duplicate node</code>، <code dir="ltr">Duplicate employee</code></td><td>دو مورد شناسه‌ی یکسان دارند</td></tr><tr><td><code dir="ltr">Unknown endpoint</code></td><td>یک خط به گره‌ای وصل است که در <code dir="ltr">nodes</code> نیست</td></tr><tr><td><code dir="ltr">Unknown manager</code></td><td>مقدار <code dir="ltr">parentId</code> شناسه‌ی هیچ‌کس در <code dir="ltr">data</code> نیست</td></tr><tr><td><code dir="ltr">Cyclic organization</code></td><td>یک نفر مستقیم یا با واسطه مدیر خودش است</td></tr><tr><td><code dir="ltr">Unknown story node</code></td><td>در <code dir="ltr">story</code> شناسه‌ای هست که در نمودار نیست</td></tr><tr><td><code dir="ltr">Invalid story index</code></td><td>مقدار <code dir="ltr">currentStep</code> بیرون از داستان است</td></tr></table></div>
+<p>در React این خطاها به <a href="https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary">error boundary</a> می‌رسند. برای بررسی داده پیش از نمایش، تابع <code dir="ltr">layout</code> را صدا بزنید. این تابع به مرورگر نیاز ندارد و در سرور هم کار می‌کند.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="k">import</i> { layout, organization } <i class="k">from</i> <i class="s">'@spirket/flow'</i>
+
+<i class="k">const</i> { positions, width, height } = layout({ nodes, edges }, <i class="s">'vertical'</i>)
+positions.get(1) <i class="c">// { x: 160, y: 100 }</i>
+
+layout(organization(team)) <i class="c">// همین کار برای فهرست افراد</i></pre><button type="button" class="copy">کپی</button></div></div></article></main>
+<footer><a href="https://spirket.github.io/fa/packages/flow/">Spirket</a><a href="https://github.com/spirket/flow/issues">گزارش مشکل</a><span>MIT · <bdi>Flow 0.2.0</bdi></span></footer>
+</body>
+</html>

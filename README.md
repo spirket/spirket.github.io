@@ -3,7 +3,7 @@
 Browse the [Spirket package catalog](https://spirket.github.io/packages/) in English or [Persian](https://spirket.github.io/fa/packages/). Find installation commands, documentation and interactive examples.
 
 - **Laravel** — [Payment gateways and BNPL](https://spirket.github.io/laravel-pardakht/), [card-to-card payments](https://spirket.github.io/laravel-card-to-card/), [SMS delivery](https://spirket.github.io/laravel-payamak/), [Jalali dates](https://spirket.github.io/laravel-jalali/) and [Persian slugs](https://spirket.github.io/laravel-sluggable-fa/).
-- **TypeScript** — [Date and range pickers](https://spirket.github.io/datewheel/), [toast notifications](https://spirket.github.io/toast-fly/), [guided product tours](https://spirket.github.io/tour/) and [bank cards](https://spirket.github.io/cardface/).
+- **TypeScript** — [Date and range pickers](https://spirket.github.io/datewheel/), [toast notifications](https://spirket.github.io/toast-fly/), [guided product tours](https://spirket.github.io/tour/), [bank cards](https://spirket.github.io/cardface/) and [flowcharts](https://spirket.github.io/flow/).
 
 The website has a home page, a catalog at `/packages/` with search and a language filter, and a page for each package. Every page exists in both languages, with its own title, description and structured data for search engines.
 
@@ -13,7 +13,7 @@ The catalog uses the `ecosystem` field to build categories. Laravel and JavaScri
 
 The [Toast Fly](https://spirket.github.io/toast-fly/) site is published by its [own repository](https://github.com/spirket/toast-fly), as the Laravel packages' docs are.
 
-The [Datewheel](https://spirket.github.io/datewheel/), [Tour](https://spirket.github.io/tour/) and [Cardface](https://spirket.github.io/cardface/) sites ship from `public/datewheel/`, `public/tour/` and `public/cardface/`. Run `npm run site` in the [Datewheel](https://github.com/spirket/datewheel), [Tour](https://github.com/spirket/tour) or [Cardface](https://github.com/spirket/cardface) repository, and copy its `site-dist/` here without the `.tgz`. Keep previous archives available for existing links. Check the [playground](https://spirket.github.io/datewheel/#play) and [docs](https://spirket.github.io/datewheel/install/) after deployment.
+The [Datewheel](https://spirket.github.io/datewheel/), [Tour](https://spirket.github.io/tour/), [Cardface](https://spirket.github.io/cardface/) and [Flow](https://spirket.github.io/flow/) sites ship from `public/datewheel/`, `public/tour/`, `public/cardface/` and `public/flow/`. Run `npm run site` in the [Datewheel](https://github.com/spirket/datewheel), [Tour](https://github.com/spirket/tour), [Cardface](https://github.com/spirket/cardface) or [Flow](https://github.com/spirket/flow) repository, and copy its `site-dist/` here without the `.tgz`. Keep previous archives available for existing links. Check the [playground](https://spirket.github.io/datewheel/#play) and [docs](https://spirket.github.io/datewheel/install/) after deployment.
 
 ## Add a package
 

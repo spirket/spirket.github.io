@@ -28,6 +28,7 @@ const count = (n, t, lang) => (n === 1 ? t.catalog.one : t.catalog.many).replace
 // The pages of each package's documentation, in the groups of its own menu.
 const guides = JSON.parse(read('guides.json'));
 const glyphs = {
+  flow: '<rect x="8.5" y="3" width="7" height="5" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/><path d="m17.5 15 3.5 3.5-3.5 3.5-3.5-3.5zM12 8v4M6.5 16v-4h11v3"/>',
   tour: '<path d="m5 3 15 11-7 1-3 6L5 3Z"/><path d="M15 5V2m3 5 3-3m-2 6h3"/>',
   toast: '<path d="M3 10 21 3l-7 18-4-7-7-4zm7 4L21 3"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -67,6 +68,13 @@ const cycle = '<svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" str
 
 // Pictures that a package can ask for by name with "picture" in packages.json.
 const pictures = {
+  flow: (t, pkg) => {
+    const fa = t === site.text.fa;
+    return `<a class="block overflow-hidden rounded-2xl bg-night" href="${pkg.docs[fa ? 'fa' : 'en']}${pkg.playground}">
+      <img class="block w-full" src="/package-media/flow${fa ? '-fa' : ''}.png" loading="lazy" width="1984" height="1134" alt="${fa ? 'فلوچارت درخواستی که تا تایید شدن برای بازبینی برمی‌گردد' : 'Flowchart of a request that goes back for review until it is approved'}">
+      <span class="block px-5 py-4 font-bold text-lamp">${fa ? 'ویرایش همین نمودار ←' : 'Edit this diagram →'}</span>
+    </a>`;
+  },
   cardface: (t, pkg) => {
     const fa = t === site.text.fa;
     return `<a class="block overflow-hidden rounded-2xl bg-night" href="${pkg.docs[fa ? 'fa' : 'en']}${pkg.playground}">
