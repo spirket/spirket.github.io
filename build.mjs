@@ -67,6 +67,13 @@ const cycle = '<svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" str
 
 // Pictures that a package can ask for by name with "picture" in packages.json.
 const pictures = {
+  cardface: (t, pkg) => {
+    const fa = t === site.text.fa;
+    return `<a class="block overflow-hidden rounded-2xl bg-night" href="${pkg.docs[fa ? 'fa' : 'en']}${pkg.playground}">
+      <img class="block w-full" src="/package-media/cardface.png" loading="lazy" width="1280" height="850" alt="${fa ? 'کارت بانک‌ها و شبکه‌های کشورهای مختلف' : 'Cards of banks and networks from many countries'}">
+      <span class="block px-5 py-4 font-bold text-lamp">${fa ? 'شماره‌ی یک کارت را امتحان کنید ←' : 'Try a card number →'}</span>
+    </a>`;
+  },
   tour: (t, pkg) => {
     const fa = t === site.text.fa;
     const preview = 'https://raw.githubusercontent.com/spirket/tour/main/site/tour';
@@ -293,7 +300,7 @@ const panel = (pkg, lang, own) => {
             <a class="${primary} max-sm:w-full" href="${escape(guideUrl(pkg, lang))}">${escape(t.docs)}</a>` : ''}${own ? pkg.docs ? `
             <a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs[lang])}">${escape(t.home)}</a>` : '' : `
             <a class="${ghost} max-sm:flex-1" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
-            ${js ? `<a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs[lang])}#play">${lang === 'fa' ? 'آزمایشگاه' : 'Playground'}</a>` : ''}
+            ${js ? `<a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs[lang])}${escape(pkg.playground ?? '#play')}">${lang === 'fa' ? 'آزمایشگاه' : 'Playground'}</a>` : ''}
             <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo ?? pkg.docs[lang])}">${js ? 'GitHub' : escape(pkg.repo ? t.source : pkg.short[lang])}</a>${registry ? `
             <a class="${ghost} max-sm:flex-1" href="${escape(registry)}" dir="ltr">npm ↗</a>` : ''}${pkg.app && pkg.docs ? `
             <a class="${ghost} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.app)}">${escape(t.app)}</a>` : ''}
@@ -592,7 +599,7 @@ const one = (pkg, lang, pkgs) => {
         <div>
           <h3 class="border-b border-foam/20 pb-3 text-[15px] font-bold text-lamp">${escape(group.title[lang])}</h3>
           <ul class="mt-2">${each(group.pages.map(([page, en, fa, faPage]) => [lang === 'fa' && faPage || page, en, fa]), ([page, en, fa]) => `
-            <li><a class="flex min-h-11 items-center py-1.5 leading-snug text-foam transition-colors duration-150 hover:text-white" href="${escape(pkg.docs[lang])}${escape(page)}${/^#|\/$/.test(page) ? '' : '/'}">${escape(lang === 'fa' ? fa : en)}</a></li>`)}
+            <li><a class="flex min-h-11 items-center py-1.5 leading-snug text-foam transition-colors duration-150 hover:text-white" href="${escape(pkg.docs[lang])}${escape(page)}${/#|\/$/.test(page) ? '' : '/'}">${escape(lang === 'fa' ? fa : en)}</a></li>`)}
           </ul>
         </div>`)}
       </div>

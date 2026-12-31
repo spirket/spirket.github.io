@@ -1,0 +1,1 @@
+var a=["KRHyundai Card|KRBC Card|CN~icbc|KRHyundaicard|OM~hsbc|KRKwangju Bank|CNPostal Savings and Remittance Bureau|CN~cmb|CNBank of Communications|CN~abchina","0,0 3,1 3.4,0 1.1,1 6.1,0 1,1 r9.1,3 5i,4 1e1.4,5 1m7,6 ci,7 14.3,8 7z.2,2 6,2 2u.9,9"];export{a as default};

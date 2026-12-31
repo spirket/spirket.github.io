@@ -1,0 +1,1 @@
+var a=["CO~scotiabank|PHUnion Bank of the Philippines|MY~cimb|IT~barclays|EETallinna Pank|EG~hsbc|UAPrivate Label|USBridge Card Michigan EBT|TWChinatrust Commercial Bank|PL~pko|BR~caixa","3x,1 ft,0 2,0 or,2 10b,3 8m,4 10a,5 126,6 o7,7 1g8,8 al,9 7z,a"];export{a as default};

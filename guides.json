@@ -275,5 +275,35 @@
     ["api", "API reference", "مرجع API"]
    ]
   }
+ ],
+ "cardface": [
+  {
+   "title": { "en": "Get started", "fa": "شروع" },
+   "pages": [
+    ["docs/#installation", "Installation", "نصب"],
+    ["docs/#react", "React", "React"],
+    ["docs/#vue", "Vue", "Vue"],
+    ["docs/#javascript", "Plain JavaScript", "جاوااسکریپت خالص"]
+   ]
+  },
+  {
+   "title": { "en": "Usage", "fa": "استفاده" },
+   "pages": [
+    ["docs/#banks", "The bank of a card", "بانک کارت"],
+    ["docs/#saved-cards", "Saved cards", "کارت‌های ذخیره‌شده"],
+    ["docs/#languages", "Languages and digits", "زبان و رقم‌ها"],
+    ["docs/#your-own-card", "Your own card", "کارت اختصاصی شما"],
+    ["docs/#server-rendering", "Server rendering", "رندر در سرور"]
+   ]
+  },
+  {
+   "title": { "en": "Reference", "fa": "مرجع" },
+   "pages": [
+    ["docs/#options", "Options", "گزینه‌ها"],
+    ["docs/#styling", "Styling", "استایل"],
+    ["docs/#networks", "Networks", "شبکه‌ها"],
+    ["docs/#security", "Security and accessibility", "امنیت و دسترس‌پذیری"]
+   ]
+  }
  ]
 }

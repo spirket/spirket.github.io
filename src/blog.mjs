@@ -118,7 +118,7 @@ export function blogRoutes(pkgs, { escape, site, glyph, stage, render, grid, til
       const { pkg } = post
       const others = [...posts.filter(other => other !== post && other.pkg.ecosystem === pkg.ecosystem), ...posts.filter(other => other.pkg.ecosystem !== pkg.ecosystem)].slice(0, 3)
       return `${dated(post.en, lang)}<article class="post">${article(post, lang)}
-        <p class="post-links"><a href="${escape(guideUrl(pkg, lang))}">${tr(lang, text.docs)}</a><a href="${b}/packages/${pkg.name}/">${tr(lang, text.details)}</a>${pkg.ecosystem === 'javascript' ? `<a href="${escape(pkg.docs.en)}#play">${tr(lang, text.play)}</a>` : ''}<a href="${escape(pkg.repo)}" lang="en">GitHub</a></p></article>
+        <p class="post-links"><a href="${escape(guideUrl(pkg, lang))}">${tr(lang, text.docs)}</a><a href="${b}/packages/${pkg.name}/">${tr(lang, text.details)}</a>${pkg.ecosystem === 'javascript' ? `<a href="${escape(pkg.docs.en + (pkg.playground ?? '#play'))}">${tr(lang, text.play)}</a>` : ''}<a href="${escape(pkg.repo)}" lang="en">GitHub</a></p></article>
         <h2>${tr(lang, text.next)}</h2>${grid(others.map(other => card(other, lang)).join(''))}`
     }, { type: 'BlogPosting', name: 'post-page', data: data(post.en) })),
     ...guides.map(post => render(`/blog/${post.slug}/`, post.title, post.lead, lang => {
