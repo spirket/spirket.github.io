@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow documentation · Spirket Flow</title>
+<meta name="description" content="Draw flowcharts, decision trees and folding organization charts from your data in React, Vue or JavaScript. Automatic layout, step-by-step paths, zoom, search and RTL.">
+<link rel="canonical" href="https://spirket.github.io/flow/docs/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/flow/docs/">
+<link rel="alternate" hreflang="fa" href="https://spirket.github.io/flow/fa/docs/">
+<link rel="alternate" hreflang="x-default" href="https://spirket.github.io/flow/docs/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spirket.github.io/flow/docs/">
+<meta property="og:title" content="Flow documentation · Spirket Flow">
+<meta property="og:description" content="Draw flowcharts, decision trees and folding organization charts from your data in React, Vue or JavaScript. Automatic layout, step-by-step paths, zoom, search and RTL.">
+<meta property="og:image" content="https://spirket.github.io/flow/flow.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Spirket Flow","url":"https://spirket.github.io/flow/docs/","inLanguage":"en","codeRepository":"https://github.com/spirket/flow","programmingLanguage":"TypeScript","runtimePlatform":["React","Vue","JavaScript"]}</script>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../page.css">
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../docs.js"></script>
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+</head>
+<body>
+<header>
+<div class="names"><a class="by" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="34" height="34" alt="">Flow</a></div>
+<nav><a href="../#play">Playground</a><a href="../docs/">Documentation</a><a href="https://www.npmjs.com/package/@spirket/flow">npm</a><a href="https://github.com/spirket/flow">GitHub</a><spirket-packages lang="en" current="flow"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/docs/" lang="fa" hreflang="fa">فارسی</a></nav>
+</header>
+<main class="manual"><nav aria-label="On this page"><a href="#installation">Installation</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#javascript">JavaScript</a><a href="#data-model">Data model</a><a href="#organization-charts">Organization charts</a><a href="#story-mode">Story mode</a><a href="#viewer-options">Viewer options</a><a href="#languages">Languages</a><a href="#styling">Styling</a><a href="#errors">Errors</a></nav><article><h1>Flow documentation</h1>
+<p>Flow draws a flowchart or an organization chart from your data. You give it the nodes and the edges, and it places the cards, routes the lines and adds zoom, search and a small map. It has no runtime dependencies. <a href="https://github.com/spirket/flow/blob/main/README.fa.md">راهنمای فارسی</a></p>
+<p>Use it to show an approval process, a decision tree or the people of a company. Flow is a viewer: people move around the diagram, fold teams and follow a path, but they don't drag cards or draw lines.</p>
+<ul><li>Branches, loops and separate parts are placed for you, from top to bottom or from left to right.</li><li>An organization chart folds and opens when someone selects a manager.</li><li>Story mode walks through the diagram one step at a time.</li><li>Mouse, touch and keyboard, a light and a dark theme, and right-to-left text.</li></ul>
+<h2 id="installation"><a href="#installation">Installation</a></h2>
+<p>Choose one package manager.</p>
+<div class="code" dir="ltr"><div class="tabs" role="group"><button type="button" aria-pressed="true">npm</button><button type="button" aria-pressed="false">pnpm</button><button type="button" aria-pressed="false">yarn</button><button type="button" aria-pressed="false">bun</button></div><div class="block"><pre tabindex="0">npm install @spirket/flow</pre><pre tabindex="0" hidden>pnpm add @spirket/flow</pre><pre tabindex="0" hidden>yarn add @spirket/flow</pre><pre tabindex="0" hidden>bun add @spirket/flow</pre><button type="button" class="copy">Copy</button></div></div>
+<p>Import the stylesheet once in your application.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="k">import</i> <i class="s">'@spirket/flow/style.css'</i></pre><button type="button" class="copy">Copy</button></div></div>
+<h2 id="react"><a href="#react">React</a></h2>
+<p><code dir="ltr">Flow</code> takes the nodes and the edges. It needs React 18 or newer.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="s">'use client'</i>
+<i class="k">import</i> { Flow, <i class="k">type</i> Edge, <i class="k">type</i> FlowNode } <i class="k">from</i> <i class="s">'@spirket/flow/react'</i>
+<i class="k">import</i> <i class="s">'@spirket/flow/style.css'</i>
+
+<i class="k">const</i> nodes: FlowNode[] = [
+  { id: 1, type: <i class="s">'start'</i>, label: <i class="s">'Request'</i> },
+  { id: 2, type: <i class="s">'decision'</i>, label: <i class="s">'Approved?'</i> },
+  { id: 3, type: <i class="s">'end'</i>, label: <i class="s">'Release'</i> },
+]
+<i class="k">const</i> edges: Edge[] = [
+  { from: 1, to: 2 },
+  { from: 2, to: 3, label: <i class="s">'Yes'</i> },
+  { from: 2, to: 1, label: <i class="s">'Revise'</i> },
+]
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> Diagram() {
+  <i class="k">return</i> <i class="t">&lt;Flow</i> nodes={nodes} edges={edges} minimap onSelect={(id) =&gt; console.log(id)} /&gt;
+}</pre><button type="button" class="copy">Copy</button></div></div>
+<p>Keep <code dir="ltr">nodes</code>, <code dir="ltr">edges</code>, <code dir="ltr">data</code> and <code dir="ltr">story</code> outside the component, or in <code dir="ltr">useMemo</code> or state. A new array draws the diagram again and resets the zoom.</p>
+<h2 id="vue"><a href="#vue">Vue</a></h2>
+<p>The same component is in <code dir="ltr">@spirket/flow/vue</code>. It needs Vue 3.5 or newer.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="t">&lt;script</i> setup lang=<i class="s">"ts"</i>&gt;
+<i class="k">import</i> { Flow, <i class="k">type</i> Edge, <i class="k">type</i> FlowNode } <i class="k">from</i> <i class="s">'@spirket/flow/vue'</i>
+<i class="k">import</i> <i class="s">'@spirket/flow/style.css'</i>
+
+<i class="k">const</i> nodes: FlowNode[] = [
+  { id: 1, type: <i class="s">'start'</i>, label: <i class="s">'Request'</i> },
+  { id: 2, type: <i class="s">'decision'</i>, label: <i class="s">'Approved?'</i> },
+  { id: 3, type: <i class="s">'end'</i>, label: <i class="s">'Release'</i> },
+]
+<i class="k">const</i> edges: Edge[] = [
+  { from: 1, to: 2 },
+  { from: 2, to: 3, label: <i class="s">'Yes'</i> },
+  { from: 2, to: 1, label: <i class="s">'Revise'</i> },
+]
+<i class="k">const</i> select = (id: string | number) =&gt; console.log(id)
+<i class="t">&lt;/script</i>&gt;
+
+<i class="t">&lt;template</i>&gt;
+  <i class="t">&lt;Flow</i> :nodes=<i class="s">"nodes"</i> :edges=<i class="s">"edges"</i> :minimap=<i class="s">"true"</i> @select=<i class="s">"select"</i> /&gt;
+<i class="t">&lt;/template</i>&gt;</pre><button type="button" class="copy">Copy</button></div></div>
+<p>Write true and false options with a colon, such as <code dir="ltr">:minimap="true"</code>. To change the diagram, give it a new array.</p>
+<h2 id="javascript"><a href="#javascript">JavaScript</a></h2>
+<p><code dir="ltr">createFlow</code> draws in an element of the page and returns a viewer.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="k">import</i> { createFlow } <i class="k">from</i> <i class="s">'@spirket/flow'</i>
+<i class="k">import</i> <i class="s">'@spirket/flow/style.css'</i>
+
+<i class="k">const</i> viewer = createFlow(document.querySelector(<i class="s">'#diagram'</i>), {
+  nodes: [
+    { id: <i class="s">'draft'</i>, type: <i class="s">'start'</i>, label: <i class="s">'Draft'</i> },
+    { id: <i class="s">'review'</i>, type: <i class="s">'decision'</i>, label: <i class="s">'Ready?'</i> },
+    { id: <i class="s">'publish'</i>, type: <i class="s">'end'</i>, label: <i class="s">'Publish'</i> },
+  ],
+  edges: [
+    { from: <i class="s">'draft'</i>, to: <i class="s">'review'</i> },
+    { from: <i class="s">'review'</i>, to: <i class="s">'publish'</i>, label: <i class="s">'Yes'</i> },
+    { from: <i class="s">'review'</i>, to: <i class="s">'draft'</i>, label: <i class="s">'No'</i> },
+  ],
+  searchable: <i class="k">true</i>,
+})
+
+viewer.focus(<i class="s">'review'</i>)</pre><button type="button" class="copy">Copy</button></div></div>
+<div class="table"><table><tr><th>Method</th><th>What it does</th></tr><tr><td><code dir="ltr">fit()</code></td><td>Shows the whole diagram</td></tr><tr><td><code dir="ltr">focus(id)</code></td><td>Selects a node and moves it to the center</td></tr><tr><td><code dir="ltr">step(index)</code></td><td>Goes to a step of the story. The first is 0. It doesn't call <code dir="ltr">onStep</code></td></tr><tr><td><code dir="ltr">destroy()</code></td><td>Removes the diagram. Call it when the view closes</td></tr></table></div>
+<p>To change the data, call <code dir="ltr">destroy</code> and create a new viewer.</p>
+<h2 id="data-model"><a href="#data-model">Data model</a></h2>
+<p>A node needs an <code dir="ltr">id</code> and a <code dir="ltr">label</code>. The ID is a string or a number, and <code dir="ltr">1</code> and <code dir="ltr">'1'</code> are two different IDs.</p>
+<div class="table"><table><tr><th>Field</th><th>What it is</th></tr><tr><td><code dir="ltr">id</code></td><td>The unique ID of the node</td></tr><tr><td><code dir="ltr">label</code></td><td>The title on the card</td></tr><tr><td><code dir="ltr">type</code></td><td>The shape: <code dir="ltr">process</code> (default), <code dir="ltr">start</code>, <code dir="ltr">end</code>, <code dir="ltr">decision</code>, <code dir="ltr">document</code>, <code dir="ltr">database</code> or <code dir="ltr">person</code></td></tr><tr><td><code dir="ltr">detail</code></td><td>A short second line</td></tr><tr><td><code dir="ltr">avatar</code></td><td>The address of a picture. Use only addresses you trust, because the browser loads them</td></tr><tr><td><code dir="ltr">color</code></td><td>Any CSS color for the card</td></tr></table></div>
+<p>An edge has <code dir="ltr">from</code>, <code dir="ltr">to</code> and an optional <code dir="ltr">label</code>. Loops, several starts and nodes without an edge all work. The order of the nodes in your array decides their order in each row. A line that goes back or skips rows runs along the side, so in a crowded diagram such lines can overlap.</p>
+<p>Labels are always plain text, never HTML. A long label is narrowed to fit its card, so keep the labels of decisions short.</p>
+<h2 id="organization-charts"><a href="#organization-charts">Organization charts</a></h2>
+<p><code dir="ltr">OrgChart</code> takes one list of people. Each person has an <code dir="ltr">id</code> and a <code dir="ltr">name</code>, and <code dir="ltr">parentId</code> is the ID of their manager. Someone without a <code dir="ltr">parentId</code> is at the top.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="k">import</i> { OrgChart, <i class="k">type</i> Person } <i class="k">from</i> <i class="s">'@spirket/flow/react'</i>
+
+<i class="k">const</i> team: Person[] = [
+  { id: 1, name: <i class="s">'Nora Park'</i>, role: <i class="s">'Director'</i> },
+  { id: 2, name: <i class="s">'Jules Chen'</i>, role: <i class="s">'Product'</i>, parentId: 1 },
+  { id: 3, name: <i class="s">'Maya Lee'</i>, role: <i class="s">'Engineering'</i>, parentId: 1 },
+  { id: 4, name: <i class="s">'Ari Hill'</i>, role: <i class="s">'Designer'</i>, parentId: 2 },
+]
+
+<i class="k">export</i> <i class="k">const</i> Team = () =&gt; <i class="t">&lt;OrgChart</i> data={team} searchable /&gt;</pre><button type="button" class="copy">Copy</button></div></div>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="t">&lt;script</i> setup lang=<i class="s">"ts"</i>&gt;
+<i class="k">import</i> { OrgChart, <i class="k">type</i> Person } <i class="k">from</i> <i class="s">'@spirket/flow/vue'</i>
+
+<i class="k">const</i> team: Person[] = [
+  { id: 1, name: <i class="s">'Nora Park'</i>, role: <i class="s">'Director'</i> },
+  { id: 2, name: <i class="s">'Jules Chen'</i>, role: <i class="s">'Product'</i>, parentId: 1 },
+  { id: 3, name: <i class="s">'Maya Lee'</i>, role: <i class="s">'Engineering'</i>, parentId: 1 },
+  { id: 4, name: <i class="s">'Ari Hill'</i>, role: <i class="s">'Designer'</i>, parentId: 2 },
+]
+<i class="t">&lt;/script</i>&gt;
+
+<i class="t">&lt;template</i>&gt;
+  <i class="t">&lt;OrgChart</i> :data=<i class="s">"team"</i> :searchable=<i class="s">"true"</i> /&gt;
+<i class="t">&lt;/template</i>&gt;</pre><button type="button" class="copy">Copy</button></div></div>
+<p>In plain JavaScript, give <code dir="ltr">createFlow</code> a <code dir="ltr">data</code> list in place of <code dir="ltr">nodes</code> and <code dir="ltr">edges</code>. <code dir="ltr">role</code> is the second line, and <code dir="ltr">avatar</code> is a picture. Selecting a manager folds or opens everyone under them. Set <code dir="ltr">collapsible</code> to <code dir="ltr">false</code> for a chart that doesn't fold. Search finds only the people who are visible.</p>
+<h2 id="story-mode"><a href="#story-mode">Story mode</a></h2>
+<p><code dir="ltr">story</code> is a list of node IDs in the order you want to show them. Back and Next move from one to the next and highlight the lines that were passed. Repeat an ID to come back to it.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="t">&lt;Flow</i>
+  nodes={nodes}
+  edges={edges}
+  story={[1, 2, 1, 2, 3]}
+  onStep={(index, id) =&gt; console.log(index, id)}
+/&gt;</pre><button type="button" class="copy">Copy</button></div></div>
+<p><code dir="ltr">currentStep</code> is the step to start from, and the first is 0. In Vue, listen with <code dir="ltr">@step</code>. An organization chart doesn't fold during a story.</p>
+<h2 id="viewer-options"><a href="#viewer-options">Viewer options</a></h2>
+<div class="table"><table><tr><th>Option</th><th>Default</th><th>What it does</th></tr><tr><td><code dir="ltr">direction</code></td><td><code dir="ltr">'vertical'</code></td><td><code dir="ltr">'horizontal'</code> goes from left to right</td></tr><tr><td><code dir="ltr">theme</code></td><td><code dir="ltr">'light'</code></td><td><code dir="ltr">'dark'</code> for a dark page</td></tr><tr><td><code dir="ltr">dir</code></td><td><code dir="ltr">'ltr'</code></td><td><code dir="ltr">'rtl'</code> for the direction of the text and the toolbar</td></tr><tr><td><code dir="ltr">labels</code></td><td>English</td><td>The text of the toolbar</td></tr><tr><td><code dir="ltr">controls</code></td><td><code dir="ltr">true</code></td><td>The zoom buttons</td></tr><tr><td><code dir="ltr">fitView</code></td><td><code dir="ltr">true</code></td><td>Shows the whole diagram at the start. With <code dir="ltr">false</code> it starts at its real size</td></tr><tr><td><code dir="ltr">minimap</code></td><td><code dir="ltr">false</code></td><td>A small map in the corner. A click on it moves the view</td></tr><tr><td><code dir="ltr">searchable</code></td><td><code dir="ltr">false</code></td><td>A search box that goes to the first match</td></tr><tr><td><code dir="ltr">story</code>, <code dir="ltr">currentStep</code></td><td></td><td>The steps of <a href="#story-mode">story mode</a></td></tr><tr><td><code dir="ltr">onSelect(id)</code></td><td></td><td>Runs when someone selects a node. In Vue, <code dir="ltr">@select</code></td></tr><tr><td><code dir="ltr">onStep(index, id)</code></td><td></td><td>Runs after Back or Next. In Vue, <code dir="ltr">@step</code></td></tr></table></div>
+<p>Drag to move, and use the wheel or two fingers to zoom. With the keyboard, Tab goes from card to card, and Enter or Space selects one. When the system asks for reduced motion, the view moves without animation.</p>
+<h2 id="languages"><a href="#languages">Languages</a></h2>
+<p>Set <code dir="ltr">dir</code> and <code dir="ltr">labels</code> for a diagram in another language. A label you leave out stays in English.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="k">const</i> labels = {
+  diagram: <i class="s">'نمودار'</i>,
+  zoomOut: <i class="s">'کوچک‌تر'</i>,
+  fit: <i class="s">'نمای کامل'</i>,
+  zoomIn: <i class="s">'بزرگ‌تر'</i>,
+  search: <i class="s">'جست‌وجو'</i>,
+  back: <i class="s">'قبلی'</i>,
+  next: <i class="s">'بعدی'</i>,
+}
+
+<i class="k">export</i> <i class="k">const</i> Chart = () =&gt; (
+  <i class="t">&lt;Flow</i> nodes={nodes} edges={edges} dir=<i class="s">"rtl"</i> labels={labels} searchable /&gt;
+)</pre><button type="button" class="copy">Copy</button></div></div>
+<p><code dir="ltr">diagram</code> is the name that screen readers say. <code dir="ltr">zoomOut</code> and <code dir="ltr">zoomIn</code> are the names of the − and + buttons.</p>
+<h2 id="styling"><a href="#styling">Styling</a></h2>
+<p>Change the CSS variables inside your own container. The default height is 480px.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0">.approval .sf {
+  --sf-height: 65vh;
+  --sf-font: <i class="s">'Vazirmatn'</i>, sans-serif;
+  --sf-bg: #f7fbff;
+  --sf-ink: #13223b;
+  --sf-card: #fff;
+  --sf-line: #587290;
+  --sf-accent: #1c48b5;
+}</pre><button type="button" class="copy">Copy</button></div></div>
+<h2 id="errors"><a href="#errors">Errors</a></h2>
+<p>Flow checks the data before it draws, and throws an error when something is wrong.</p>
+<div class="table"><table><tr><th>Message</th><th>What to fix</th></tr><tr><td><code dir="ltr">Duplicate node</code>, <code dir="ltr">Duplicate employee</code></td><td>Two items have the same ID</td></tr><tr><td><code dir="ltr">Unknown endpoint</code></td><td>An edge points to a node that isn't in <code dir="ltr">nodes</code></td></tr><tr><td><code dir="ltr">Unknown manager</code></td><td>A <code dir="ltr">parentId</code> isn't the ID of anyone in <code dir="ltr">data</code></td></tr><tr><td><code dir="ltr">Cyclic organization</code></td><td>Someone is their own manager, directly or through others</td></tr><tr><td><code dir="ltr">Unknown story node</code></td><td><code dir="ltr">story</code> has an ID that isn't in the diagram</td></tr><tr><td><code dir="ltr">Invalid story index</code></td><td><code dir="ltr">currentStep</code> is outside the story</td></tr></table></div>
+<p>In React, an <a href="https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary">error boundary</a> catches them. To check data before you show it, call <code dir="ltr">layout</code>. It needs no browser, so it also works on a server.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="k">import</i> { layout, organization } <i class="k">from</i> <i class="s">'@spirket/flow'</i>
+
+<i class="k">const</i> { positions, width, height } = layout({ nodes, edges }, <i class="s">'vertical'</i>)
+positions.get(1) <i class="c">// { x: 160, y: 100 }</i>
+
+layout(organization(team)) <i class="c">// the same for a list of people</i></pre><button type="button" class="copy">Copy</button></div></div></article></main>
+<footer><a href="https://spirket.github.io/packages/flow/">Spirket</a><a href="https://github.com/spirket/flow/issues">Report an issue</a><span>MIT · <bdi>Flow 0.2.0</bdi></span></footer>
+</body>
+</html>

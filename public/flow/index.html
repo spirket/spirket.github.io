@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spirket Flow — Flowcharts and org charts for React, Vue and JavaScript</title>
+<meta name="description" content="Draw flowcharts, decision trees and folding organization charts from your data in React, Vue or JavaScript. Automatic layout, step-by-step paths, zoom, search and RTL.">
+<link rel="canonical" href="https://spirket.github.io/flow/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/flow/">
+<link rel="alternate" hreflang="fa" href="https://spirket.github.io/flow/fa/">
+<link rel="alternate" hreflang="x-default" href="https://spirket.github.io/flow/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://spirket.github.io/flow/">
+<meta property="og:title" content="Spirket Flow — Flowcharts and org charts for React, Vue and JavaScript">
+<meta property="og:description" content="Draw flowcharts, decision trees and folding organization charts from your data in React, Vue or JavaScript. Automatic layout, step-by-step paths, zoom, search and RTL.">
+<meta property="og:image" content="https://spirket.github.io/flow/flow.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Spirket Flow","url":"https://spirket.github.io/flow/","inLanguage":"en","codeRepository":"https://github.com/spirket/flow","programmingLanguage":"TypeScript","runtimePlatform":["React","Vue","JavaScript"]}</script>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./page.css">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./main.js"></script>
+<script type="module" src="./docs.js"></script>
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+</head>
+<body>
+<header>
+<div class="names"><a class="by" href="https://spirket.github.io/">Spirket</a><a class="brand" href="./"><img src="./mark.svg" width="34" height="34" alt="">Flow</a></div>
+<nav><a href="./#play">Playground</a><a href="./docs/">Documentation</a><a href="https://www.npmjs.com/package/@spirket/flow">npm</a><a href="https://github.com/spirket/flow">GitHub</a><spirket-packages lang="en" current="flow"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="./fa/" lang="fa" hreflang="fa">فارسی</a></nav>
+</header>
+<main><h1>Follow a decision. Map a team.</h1><p>Give Flow your data, and it places the cards and draws the lines. Try Story to walk through the review loop, or OrgChart and select a manager to fold a team.</p>
+<div id="play"><div id="settings"><label>View<select id="mode"><option value="Flowchart">Flowchart</option><option value="OrgChart">OrgChart</option><option value="Story">Story</option></select></label><label>Framework<select id="framework"><option value="React">React</option><option value="Vue">Vue</option><option value="JavaScript">JavaScript</option></select></label><label>Layout<select id="direction"><option value="vertical">Vertical</option><option value="horizontal">Horizontal</option></select></label><label>Theme<select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Text<select id="dir"><option value="ltr">Left to right</option><option value="rtl">Right to left</option></select></label><label><input id="mini" type="checkbox" checked>Mini map</label></div>
+<div id="canvas"></div><p role="alert" id="err"></p>
+<details><summary>Edit the data</summary><div><textarea id="input" aria-label="Diagram data in JSON" spellcheck="false" dir="ltr"></textarea><button id="apply">Apply</button> <button id="reset">Reset the example</button></div></details></div>
+<p class="facts">MIT licensed · <bdi>3.8</bdi> KB after gzip · No dependencies</p>
+<h2>Use this diagram</h2><p>Install the package, then copy the code of the diagram above. <a href="docs/">Read the documentation</a></p>
+<div class="code" dir="ltr"><div class="tabs" role="group"><button type="button" aria-pressed="true">npm</button><button type="button" aria-pressed="false">pnpm</button><button type="button" aria-pressed="false">yarn</button><button type="button" aria-pressed="false">bun</button></div><div class="block"><pre tabindex="0">npm install @spirket/flow</pre><pre tabindex="0" hidden>pnpm add @spirket/flow</pre><pre tabindex="0" hidden>yarn add @spirket/flow</pre><pre tabindex="0" hidden>bun add @spirket/flow</pre><button type="button" class="copy">Copy</button></div></div>
+<div class="code" dir="ltr"><div class="block"><pre id="source" tabindex="0"></pre><button type="button" id="copy" class="copy">Copy</button></div></div></main>
+<footer><a href="https://spirket.github.io/packages/flow/">Spirket</a><a href="https://github.com/spirket/flow/issues">Report an issue</a><span>MIT · <bdi>Flow 0.2.0</bdi></span></footer>
+</body>
+</html>

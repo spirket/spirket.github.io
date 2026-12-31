@@ -307,5 +307,33 @@
     ["docs/#security", "Security and accessibility", "امنیت و دسترس‌پذیری"]
    ]
   }
+ ],
+ "flow": [
+  {
+   "title": { "en": "Get started", "fa": "شروع" },
+   "pages": [
+    ["docs/#installation", "Installation", "نصب"],
+    ["docs/#react", "React", "React"],
+    ["docs/#vue", "Vue", "Vue"],
+    ["docs/#javascript", "Plain JavaScript", "جاوااسکریپت خالص"]
+   ]
+  },
+  {
+   "title": { "en": "Usage", "fa": "استفاده" },
+   "pages": [
+    ["docs/#data-model", "Data model", "ساختار داده"],
+    ["docs/#organization-charts", "Organization charts", "چارت سازمانی"],
+    ["docs/#story-mode", "Story mode", "حالت داستان"],
+    ["docs/#languages", "Languages and RTL", "زبان‌ها و راست‌به‌چپ"]
+   ]
+  },
+  {
+   "title": { "en": "Reference", "fa": "مرجع" },
+   "pages": [
+    ["docs/#viewer-options", "Options", "گزینه‌ها"],
+    ["docs/#styling", "Styling", "استایل"],
+    ["docs/#errors", "Errors", "خطاها"]
+   ]
+  }
  ]
 }

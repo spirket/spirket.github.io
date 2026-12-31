@@ -2424,5 +2424,263 @@
         ]
       ]
     }
+  },
+  {
+    "name": "flow",
+    "sitemap": "https://spirket.github.io/flow/sitemap.xml",
+    "ecosystem": "javascript",
+    "short": {
+      "en": "Flow",
+      "fa": "فلوچارت"
+    },
+    "featured": true,
+    "license": "MIT",
+    "repo": "https://github.com/spirket/flow",
+    "docs": {
+      "en": "https://spirket.github.io/flow/",
+      "fa": "https://spirket.github.io/flow/fa/"
+    },
+    "guide": "docs/",
+    "playground": "#play",
+    "picture": "flow",
+    "heading": {
+      "en": "Flowcharts and org charts for React and Vue",
+      "fa": "فلوچارت و چارت سازمانی برای React و Vue"
+    },
+    "summary": {
+      "en": "Draw a flowchart, a decision tree or the people of a company from your data. Flow places the cards and the lines, and adds zoom, search, a step-by-step path and RTL.",
+      "fa": "از روی داده‌ی خود فلوچارت، درخت تصمیم یا چارت افراد شرکت بسازید. چیدن کارت‌ها و خط‌ها با Flow است، همراه با بزرگ‌نمایی، جست‌وجو، نمایش قدم‌به‌قدم و راست‌به‌چپ."
+    },
+    "keywords": {
+      "en": "flowchart org chart organization diagram decision tree workflow hierarchy TypeScript RTL",
+      "fa": "فلوچارت چارت سازمانی نمودار درخت تصمیم گردش کار فرایند تایپ اسکریپت"
+    },
+    "requires": {
+      "en": "JavaScript, React 18+ or Vue 3.5+",
+      "fa": "جاوااسکریپت، React 18 به بالا یا Vue 3.5 به بالا"
+    },
+    "install": {
+      "React": {
+        "command": "npm install @spirket/flow",
+        "registry": [
+          "npm",
+          "https://www.npmjs.com/package/@spirket/flow"
+        ],
+        "code": [
+          [
+            "import { Flow } from '@spirket/flow/react'",
+            ""
+          ],
+          [
+            "import '@spirket/flow/style.css'",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "const nodes = [{ id: 1, label: 'Draft' }, { id: 2, label: 'Publish' }]",
+            ""
+          ],
+          [
+            "const edges = [{ from: 1, to: 2, label: 'Approved' }]",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "export const Diagram = () => <Flow nodes={nodes} edges={edges} />",
+            ""
+          ]
+        ]
+      },
+      "Vue": {
+        "command": "npm install @spirket/flow",
+        "registry": [
+          "npm",
+          "https://www.npmjs.com/package/@spirket/flow"
+        ],
+        "code": [
+          [
+            "<script setup lang=\"ts\">",
+            ""
+          ],
+          [
+            "import { Flow } from '@spirket/flow/vue'",
+            ""
+          ],
+          [
+            "import '@spirket/flow/style.css'",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "const nodes = [{ id: 1, label: 'Draft' }, { id: 2, label: 'Publish' }]",
+            ""
+          ],
+          [
+            "const edges = [{ from: 1, to: 2, label: 'Approved' }]",
+            ""
+          ],
+          [
+            "</script>",
+            ""
+          ],
+          [
+            "<template><Flow :nodes=\"nodes\" :edges=\"edges\" /></template>",
+            ""
+          ]
+        ]
+      },
+      "Core": {
+        "command": "npm install @spirket/flow",
+        "registry": [
+          "npm",
+          "https://www.npmjs.com/package/@spirket/flow"
+        ],
+        "code": [
+          [
+            "import { createFlow } from '@spirket/flow'",
+            ""
+          ],
+          [
+            "import '@spirket/flow/style.css'",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "createFlow(document.querySelector('#diagram'), {",
+            ""
+          ],
+          [
+            "  nodes: [{ id: 1, label: 'Draft' }, { id: 2, label: 'Publish' }],",
+            ""
+          ],
+          [
+            "  edges: [{ from: 1, to: 2, label: 'Approved' }],",
+            ""
+          ],
+          [
+            "})",
+            ""
+          ]
+        ]
+      }
+    },
+    "menu": {
+      "en": "Flowcharts and org charts for React, Vue",
+      "fa": "فلوچارت و چارت سازمانی"
+    },
+    "seo": {
+      "en": {
+        "title": "Spirket Flow — Flowchart and org chart for React, Vue and JS",
+        "description": "Install @spirket/flow and turn your data into a flowchart or a folding org chart. Try the live diagram, edit its data and copy the code for React or Vue."
+      },
+      "fa": {
+        "title": "فلوچارت و چارت سازمانی برای React، Vue و جاوااسکریپت | Flow",
+        "description": "با Flow داده‌ی خود را به فلوچارت یا چارت سازمانی تبدیل کنید. نمونه‌ی زنده را ویرایش کنید و کد آن را برای React یا Vue بردارید."
+      }
+    },
+    "features": {
+      "en": [
+        [
+          "Automatic layout",
+          "Branches, loops and separate parts get their place without a coordinate from you."
+        ],
+        [
+          "Folding org charts",
+          "Select a manager to close or open everyone under them."
+        ],
+        [
+          "Story mode",
+          "Walk through a process one step at a time, with the passed lines highlighted."
+        ],
+        [
+          "Search and minimap",
+          "Find a card by its title, or move around with the small map."
+        ],
+        [
+          "Mouse, touch and keyboard",
+          "Drag, pinch or use the wheel, and reach every card with Tab."
+        ],
+        [
+          "RTL and your language",
+          "The text direction and every word of the toolbar are yours to set."
+        ]
+      ],
+      "fa": [
+        [
+          "چیدمان خودکار",
+          "شاخه‌ها، حلقه‌ها و بخش‌های جدا بدون نوشتن مختصات سر جای خود قرار می‌گیرند."
+        ],
+        [
+          "چارت سازمانی تاشو",
+          "با انتخاب یک مدیر، همه‌ی افراد زیر او بسته یا باز می‌شوند."
+        ],
+        [
+          "حالت داستان",
+          "یک فرایند را قدم‌به‌قدم نشان دهید. خط‌های طی‌شده پررنگ می‌شوند."
+        ],
+        [
+          "جست‌وجو و نقشه‌ی کوچک",
+          "کارت را با عنوانش پیدا کنید یا با نقشه‌ی کوچک جابه‌جا شوید."
+        ],
+        [
+          "ماوس، لمس و صفحه‌کلید",
+          "با کشیدن، دو انگشت یا چرخ ماوس حرکت کنید و با Tab به هر کارت برسید."
+        ],
+        [
+          "راست‌به‌چپ و زبان شما",
+          "جهت متن و همه‌ی نوشته‌های نوار ابزار را خودتان تعیین می‌کنید."
+        ]
+      ]
+    },
+    "reliability": {
+      "en": [
+        [
+          "No dependencies",
+          "Each entry is under 5 KB after gzip, without its framework."
+        ],
+        [
+          "Mistakes are reported",
+          "A missing node, a repeated ID or a loop among managers throws an error that names the problem."
+        ],
+        [
+          "Text stays text",
+          "Titles and labels are never read as HTML."
+        ],
+        [
+          "Layout without a browser",
+          "The positions of the cards can also be calculated on a server."
+        ]
+      ],
+      "fa": [
+        [
+          "بدون وابستگی",
+          "هر ورودی بعد از gzip و بدون فریم‌ورک کمتر از 5 KB است."
+        ],
+        [
+          "خطای روشن",
+          "گره‌ی ناموجود، شناسه‌ی تکراری یا حلقه بین مدیرها خطایی می‌دهد که مشکل را نام می‌برد."
+        ],
+        [
+          "متن فقط متن است",
+          "عنوان‌ها و برچسب‌ها هیچ‌وقت به عنوان HTML خوانده نمی‌شوند."
+        ],
+        [
+          "چیدمان بدون مرورگر",
+          "جای کارت‌ها را در سرور هم می‌توان حساب کرد."
+        ]
+      ]
+    }
   }
 ]
