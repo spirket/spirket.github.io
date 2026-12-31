@@ -2190,8 +2190,8 @@
       "fa": "کارت بانکی برای React و Vue"
     },
     "summary": {
-      "en": "Draw the bank card of a card number. The network and the bank are found while the user types, with 17,363 banks in 217 countries, 37 languages and RTL.",
-      "fa": "کارت بانکی را از روی شماره‌ی آن نشان دهید. شبکه و بانک هم‌زمان با تایپ پیدا می‌شوند؛ با ۱۷٬۳۶۳ بانک در ۲۱۷ کشور، ۳۷ زبان و راست‌به‌چپ."
+      "en": "Draw the bank card of a card number. The network and the bank are found while the user types, with 17,362 banks in 217 countries, 37 languages and RTL.",
+      "fa": "کارت بانکی را از روی شماره‌ی آن نشان دهید. شبکه و بانک هم‌زمان با تایپ پیدا می‌شوند؛ با ۱۷٬۳۶۲ بانک در ۲۱۷ کشور، ۳۷ زبان و راست‌به‌چپ."
     },
     "keywords": {
       "en": "Next.js Nuxt credit card debit card Visa Mastercard BIN bank payment form TypeScript RTL",
@@ -2336,7 +2336,7 @@
       "en": [
         [
           "Banks of the world",
-          "17,363 banks in 217 countries, found from the first six digits."
+          "17,362 banks in 217 countries, found from the first six digits."
         ],
         [
           "Each network’s layout",
@@ -2362,7 +2362,7 @@
       "fa": [
         [
           "بانک‌های دنیا",
-          "۱۷٬۳۶۳ بانک در ۲۱۷ کشور، از روی شش رقم اول شماره."
+          "۱۷٬۳۶۲ بانک در ۲۱۷ کشور، از روی شش رقم اول شماره."
         ],
         [
           "چیدمان هر شبکه",

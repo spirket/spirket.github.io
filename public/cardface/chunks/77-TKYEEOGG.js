@@ -1,0 +1,1 @@
+var s=["  Banco Espirito Santo|CAMbna Canadaconsumer Finance|CASams Club Consumer|UA~privatbank|RUKopilka-Bonus|RUPerekrestok X5Club|USSynchrony Bank","go.2r,1 2v3.2h,2 23b,0 2s,0 2s,0 5k,0 2k,3 8,0 2s,0 2s,0 2i,4 a,0 2s,0 5k,0 2s,0 2s,0 2s,0 2s,0 2s,0 2i,5 a,0 2s,0 2s,0 2s,0 j6,6"],a=s;export{a as default};

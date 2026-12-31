@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مستندات · Cardface</title>
-<meta name="description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۶۳ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
+<meta name="description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۶۲ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
 <link rel="canonical" href="https://spirket.github.io/cardface/fa/docs/">
 <link rel="alternate" hreflang="en" href="https://spirket.github.io/cardface/docs/">
 <link rel="alternate" hreflang="fa" href="https://spirket.github.io/cardface/fa/docs/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://spirket.github.io/cardface/fa/docs/">
 <meta property="og:title" content="مستندات · Cardface">
-<meta property="og:description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۶۳ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
+<meta property="og:description" content="هم‌زمان با تایپ شماره، کارت بانکی را با رنگ و لوگوی همان بانک نشان دهید. ۲۵ شبکه، ۱۷٬۳۶۲ بانک در ۲۱۷ کشور، ۳۷ زبان و پشتیبانی از راست‌به‌چپ.">
 <meta property="og:image" content="https://spirket.github.io/cardface/cards.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Cardface","url":"https://spirket.github.io/cardface/","codeRepository":"https://github.com/spirket/cardface","programmingLanguage":"TypeScript","runtimePlatform":["React","Vue","JavaScript"]}</script>
@@ -31,7 +31,7 @@
 <main class="manual"><details class="contents"><summary>در این صفحه</summary><a href="#installation">نصب</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#nextjs">Next.js</a><a href="#nuxt">Nuxt</a><a href="#javascript">جاوااسکریپت خالص</a><a href="#banks">بانک کارت</a><a href="#saved-cards">کارت‌های ذخیره‌شده</a><a href="#iban-and-mask">شبا و رقم‌های پنهان</a><a href="#languages">زبان و رقم‌ها</a><a href="#your-own-card">کارت اختصاصی شما</a><a href="#number-formats">شکل‌های نوشتن شماره</a><a href="#checking-a-number">بررسی شماره</a><a href="#options">گزینه‌ها</a><a href="#styling">استایل</a><a href="#server-rendering">رندر در سرور</a><a href="#security">امنیت و دسترس‌پذیری</a><a href="#networks">شبکه‌ها</a><a href="#sources">منابع</a></details><nav aria-label="در این صفحه"><a href="#installation">نصب</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#nextjs">Next.js</a><a href="#nuxt">Nuxt</a><a href="#javascript">جاوااسکریپت خالص</a><a href="#banks">بانک کارت</a><a href="#saved-cards">کارت‌های ذخیره‌شده</a><a href="#iban-and-mask">شبا و رقم‌های پنهان</a><a href="#languages">زبان و رقم‌ها</a><a href="#your-own-card">کارت اختصاصی شما</a><a href="#number-formats">شکل‌های نوشتن شماره</a><a href="#checking-a-number">بررسی شماره</a><a href="#options">گزینه‌ها</a><a href="#styling">استایل</a><a href="#server-rendering">رندر در سرور</a><a href="#security">امنیت و دسترس‌پذیری</a><a href="#networks">شبکه‌ها</a><a href="#sources">منابع</a></nav><article><h1>Cardface</h1>
 <p>پکیج Cardface از روی شماره‌ی کارت، خود کارت را می‌کشد. هم‌زمان با تایپ کاربر، شبکه و بانک کارت را پیدا می‌کند و کارت رنگ، لوگو و چیدمان همان بانک را می‌گیرد. متن کارت به ۳۷ زبان آماده است، چه راست‌به‌چپ و چه چپ‌به‌راست، و پکیج هیچ وابستگی دیگری ندارد. <a href="https://github.com/spirket/cardface/blob/main/README.md">English</a></p>
 <p>آن را کنار فرم پرداخت بگذارید تا کاربر ببیند کارت درست را وارد کرده است، یا در فهرست کارت‌های ذخیره‌شده از آن استفاده کنید.</p>
-<ul><li>۲۵ شبکه، مانند Visa، Mastercard، UnionPay، RuPay، Mir، Troy، mada و شتاب.</li><li>۱۷٬۳۶۳ بانک در ۲۱۷ کشور. ۱۶۹ بانک، مانند Chase، Monzo، Nubank، ICBC، SBI و بانک ملی، کارتی با رنگ خودشان دارند. بقیه نام خود و یک ظاهر ثابت می‌گیرند.</li><li>عدد به هر خطی، مانند <code dir="ltr">4111</code>، <code dir="ltr">۴۱۱۱</code>، <code dir="ltr">٤١١١</code> و <code dir="ltr">४१११</code>، هم در ورودی و هم روی کارت.</li><li>شماره‌ی کارت از صفحه بیرون نمی‌رود. فهرست بانک‌ها داخل پکیج است و فقط بخشی که کارت لازم دارد بارگذاری می‌شود.</li></ul>
+<ul><li>۲۵ شبکه، مانند Visa، Mastercard، UnionPay، RuPay، Mir، Troy، mada و شتاب.</li><li>۱۷٬۳۶۲ بانک در ۲۱۷ کشور. ۱۶۹ بانک، مانند Chase، Monzo، Nubank، ICBC، SBI و بانک ملی، کارتی با رنگ خودشان دارند. بقیه نام خود و یک ظاهر ثابت می‌گیرند.</li><li>عدد به هر خطی، مانند <code dir="ltr">4111</code>، <code dir="ltr">۴۱۱۱</code>، <code dir="ltr">٤١١١</code> و <code dir="ltr">४१११</code>، هم در ورودی و هم روی کارت.</li><li>شماره‌ی کارت از صفحه بیرون نمی‌رود. فهرست بانک‌ها داخل پکیج است و فقط بخشی که کارت لازم دارد بارگذاری می‌شود.</li></ul>
 <h2 id="installation"><a href="#installation">نصب</a></h2>
 <p>یکی از این دستورها را اجرا کنید.</p>
 <div class="code" dir="ltr"><div class="tabs" role="group"><button type="button" aria-pressed="true">npm</button><button type="button" aria-pressed="false">pnpm</button><button type="button" aria-pressed="false">yarn</button><button type="button" aria-pressed="false">bun</button></div><div class="block"><pre tabindex="0">npm install @spirket/cardface</pre><pre tabindex="0" hidden>pnpm add @spirket/cardface</pre><pre tabindex="0" hidden>yarn add @spirket/cardface</pre><pre tabindex="0" hidden>bun add @spirket/cardface</pre><button type="button" class="copy">کپی</button></div></div>
@@ -255,6 +255,6 @@ card.valid <i class="c">// true</i></pre><button type="button" class="copy">کپ
 <p>نام RuPay، Troy، Verve، mada، Meeza، Dankort، Bancontact، Naranja، Uzcard، Humo، Belkart و DinaCard به صورت متن نوشته می‌شود، چون پکیج لوگویی با مجوز آزاد از آن‌ها ندارد.</p>
 <h2 id="sources"><a href="#sources">منابع</a></h2>
 <p>کد با مجوز MIT منتشر شده است. لوگوها و فهرست بانک‌ها از پکیج‌های آزادی آمده‌اند که نامشان در <a href="https://github.com/spirket/cardface/blob/main/NOTICE">NOTICE</a> است. کارت‌ها طرح‌هایی با رنگ هر بانک هستند، نه کپی کارت آن بانک. نام‌ها و لوگوها متعلق به صاحبانشان است و آن‌ها نقشی در این پکیج ندارند. اگر صاحب یکی از آن‌ها هستید، برای تغییر یا حذف کارت <a href="https://github.com/spirket/cardface/issues">یک issue باز کنید</a>.</p></article></main>
-<footer><span>کارت‌ها طرح‌هایی با رنگ هر بانک هستند، نه کپی آن‌ها. نام‌ها و لوگوها متعلق به صاحبانشان است.</span><span dir="ltr"><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a> · <a href="https://github.com/spirket/cardface">GitHub</a> · Cardface 0.2.1</span></footer>
+<footer><span>کارت‌ها طرح‌هایی با رنگ هر بانک هستند، نه کپی آن‌ها. نام‌ها و لوگوها متعلق به صاحبانشان است.</span><span dir="ltr"><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a> · <a href="https://github.com/spirket/cardface">GitHub</a> · Cardface 0.2.2</span></footer>
 </body>
 </html>
