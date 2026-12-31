@@ -11,7 +11,7 @@ The website has a home page, a catalog at `/packages/` with search and a languag
 
 The catalog uses the `ecosystem` field to build categories. Laravel and JavaScript are live. AI and developer tools appear after their first package is listed. Add bilingual editorial content in `src/hub.mjs`.
 
-The central deployment builds a pinned Toast Fly revision in a separate read-only job. Update the revision after verifying a release. When the repository moves to Spirket and project Pages is live, remove the toast job and the artifact download to avoid overlapping paths.
+The [Toast Fly](https://spirket.github.io/toast-fly/) site is published by its [own repository](https://github.com/spirket/toast-fly), as the Laravel packages' docs are.
 
 The [Datewheel](https://spirket.github.io/datewheel/) and [Tour](https://spirket.github.io/tour/) sites ship from `public/datewheel/` and `public/tour/`. Run `npm run site` in the [Datewheel](https://github.com/spirket/datewheel) or [Tour](https://github.com/spirket/tour) repository, and copy its `site-dist/` here without the `.tgz`. Keep previous archives available for existing links. Check the [playground](https://spirket.github.io/datewheel/#play) and [docs](https://spirket.github.io/datewheel/#docs) after deployment.
 
