@@ -780,6 +780,27 @@ ${packages.filter(pkg => pkg.playground && !pkg.sitemap && pkg.docs.en.startsWit
 </urlset>
 `);
   write('robots.txt', `User-agent: *\nAllow: /\n\n${[`${origin}/sitemap.xml`, ...packages.map((pkg) => pkg.sitemap).filter(Boolean)].map((url) => `Sitemap: ${url}`).join('\n')}\n`);
+  // llms.txt lists the packages and their guides for language models, as https://llmstxt.org describes.
+  const listed = (ecosystem) => ordered(packages).filter((pkg) => pkg.ecosystem === ecosystem).map((pkg) => `- [${pkg.name}](${pkg.docs.en}): ${pkg.summary.en} Guide for language models: ${pkg.docs.en}llms.txt`).join('\n');
+  write('llms.txt', `# Spirket
+
+> Open-source packages for Laravel, React and Vue. The Laravel packages are for Iranian and Persian applications in PHP, Go and Rust. The JavaScript packages work in any language, from left to right and from right to left. All have the MIT license, and guides in English and Persian.
+
+## Laravel packages
+
+${listed('laravel')}
+
+## JavaScript packages
+
+${listed('javascript')}
+
+## More
+
+- [Package catalog](${origin}/packages/)
+- [Blog](${origin}/blog/)
+- [Persian site](${origin}/fa/)
+- [Source on GitHub](https://github.com/spirket)
+`);
   write('site.webmanifest', JSON.stringify({ name: site.text.en.brand, short_name: site.text.en.brand, start_url: '/', display: 'browser', background_color: '#0a0b0d', theme_color: '#0a0b0d', icons: [{ src: '/assets/images/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }] }, null, 2));
   console.log(`Built ${pages.length * languages.length} pages for ${packages.length} package(s) into dist/`);
 }

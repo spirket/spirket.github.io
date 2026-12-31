@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مهاجرت از vue3-persian-datetime-picker و react-multi-date-picker | Datewheel برای React و Vue</title>
+<meta name="description" content="می‌توانید فیلدها را یکی‌یکی از vue3-persian-datetime-picker یا react-multi-date-picker منتقل کنید. تفاوت اصلی در مقدار است.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/fa/migrate/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/migrate/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/migrate/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/migrate/">
+<meta property="og:title" content="مهاجرت از vue3-persian-datetime-picker و react-multi-date-picker | Datewheel برای React و Vue"><meta property="og:description" content="می‌توانید فیلدها را یکی‌یکی از vue3-persian-datetime-picker یا react-multi-date-picker منتقل کنید. تفاوت اصلی در مقدار است.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/fa/">اسپرکت</a><a class="brand" href="../"><img src="../../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../#play">آزمایشگاه</a><a href="../install/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="fa" current="datewheel"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../../migrate/" lang="en" hreflang="en">English</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="مستندات"><b>شروع</b><a href="../install/">نصب</a><a href="../nextjs/">Next.js</a><a href="../nuxt/">Nuxt</a><a href="../modes/">مقدار</a><b>استفاده</b><a href="../views/">حالت‌های نمایش</a><a href="../shortcuts/">بازه‌های آماده و جابه‌جایی در تقویم</a><a href="../forms/">اتصال به فرم</a><a href="../zones/">منطقه‌ی زمانی</a><a href="../customization/">آیکون، تعطیلات و روزهای بسته</a><a href="../style/">ظاهر</a><b>مرجع</b><a href="../api/">مرجع API</a><a href="../conversion/">تبدیل تاریخ بدون کامپوننت</a><a href="../lite/">نسخه‌ی Lite</a><a href="../spinner/">چرخ مستقل</a><a href="../migrate/" aria-current="page">مهاجرت از انتخابگر دیگر</a></nav></aside><div class="guide">
+<h1>مهاجرت از انتخابگر دیگر</h1>
+<p>می‌توانید فیلدها را یکی‌یکی از <code dir="ltr">vue3-persian-datetime-picker</code> یا <code dir="ltr">react-multi-date-picker</code> منتقل کنید. تفاوت اصلی در مقدار است. مقدار در Datewheel یک رشته‌ی ساده مانند <code dir="ltr">2025-03-21</code> است که می‌توانید همان را به API بفرستید. کاربر همچنان تاریخ شمسی می‌بیند.</p>
+<h2>از vue3-persian-datetime-picker</h2>
+<pre dir="ltr" tabindex="0"><code>&lt;!-- قبل --&gt;
+&lt;DatePicker v-model=&quot;day&quot; format=&quot;YYYY-MM-DD&quot; display-format=&quot;jYYYY/jMM/jDD&quot; /&gt;
+
+&lt;!-- بعد --&gt;
+&lt;DateWheel v-model=&quot;day&quot; variant=&quot;calendar&quot; presentation=&quot;popover&quot;
+  display-calendar=&quot;persian&quot; display-format=&quot;yyyy/MM/dd&quot; locale=&quot;fa-IR&quot; /&gt;</code></pre>
+<p>انتخابگر قبلی بدون <code dir="ltr">format</code> متن شمسی مانند <code dir="ltr">1404/01/01</code> می‌دهد. اگر API یا دیتابیس شما چنین مقدارهایی دارد، با این گزینه‌ها آن‌ها را نگه دارید:</p>
+<pre dir="ltr" tabindex="0"><code>&lt;DateWheel v-model=&quot;day&quot; variant=&quot;calendar&quot; presentation=&quot;popover&quot;
+  input-calendar=&quot;persian&quot; input-format=&quot;yyyy/MM/dd&quot; locale=&quot;fa-IR&quot; /&gt;</code></pre>
+<p>پکیج Datewheel از Moment استفاده نمی‌کند. اگر جای دیگری از برنامه به آن‌ها نیاز ندارد، <code dir="ltr">moment</code> و <code dir="ltr">moment-jalaali</code> را هم حذف کنید.</p>
+<h2>از react-multi-date-picker</h2>
+<pre dir="ltr" tabindex="0"><code>// قبل
+import DatePicker from 'react-multi-date-picker'
+import persian from 'react-date-object/calendars/persian'
+import persian_fa from 'react-date-object/locales/persian_fa'
+
+const [day, setDay] = useState(new Date())
+
+&lt;DatePicker value={day} onChange={setDay} calendar={persian} locale={persian_fa} /&gt;</code></pre>
+<pre dir="ltr" tabindex="0"><code>// بعد
+import { DateWheel } from '@spirket/datewheel/react'
+import type { Value } from '@spirket/datewheel'
+import '@spirket/datewheel/style.css'
+
+const [day, setDay] = useState&lt;Value&gt;('2025-03-21')
+
+&lt;DateWheel value={day} onChange={setDay} variant=&quot;calendar&quot; presentation=&quot;popover&quot;
+  displayCalendar=&quot;persian&quot; displayFormat=&quot;yyyy/MM/dd&quot; locale=&quot;fa-IR&quot; /&gt;</code></pre>
+<p>انتخابگر قبلی یک <code dir="ltr">DateObject</code> می‌دهد، پس کدی را که آن را به متن یا <code dir="ltr">Date</code> تبدیل می‌کند حذف کنید. اگر از قبل یک <code dir="ltr">Date</code> دارید، روز آن را در منطقه‌ی زمانی کاربران خود با قالب <code dir="ltr">yyyy-MM-dd</code> بنویسید.</p>
+<h2>نام جدید گزینه‌ها</h2>
+<table><thead><tr><th>vue3-persian-datetime-picker</th><th>react-multi-date-picker</th><th>Datewheel</th></tr></thead><tbody><tr><td><code dir="ltr">type=&quot;datetime&quot;</code></td><td>پلاگین <code dir="ltr">TimePicker</code></td><td><code dir="ltr">mode=&quot;datetime&quot;</code></td></tr><tr><td><code dir="ltr">type=&quot;time&quot;</code></td><td><code dir="ltr">disableDayPicker</code> با <code dir="ltr">TimePicker</code></td><td><code dir="ltr">mode=&quot;time&quot;</code></td></tr><tr><td><code dir="ltr">range</code></td><td><code dir="ltr">range</code></td><td><code dir="ltr">mode=&quot;date-range&quot;</code> با یک زوج رشته</td></tr><tr><td><code dir="ltr">min</code>، <code dir="ltr">max</code></td><td><code dir="ltr">minDate</code>، <code dir="ltr">maxDate</code></td><td><code dir="ltr">min</code>، <code dir="ltr">max</code> با تقویم و قالب ورودی</td></tr><tr><td><code dir="ltr">disable</code></td><td><code dir="ltr">mapDays</code> با <code dir="ltr">disabled</code></td><td><code dir="ltr">disabledDates</code></td></tr><tr><td><code dir="ltr">jump-minute</code></td><td>ندارد</td><td><code dir="ltr">minuteStep</code></td></tr><tr><td><code dir="ltr">inline</code></td><td>کامپوننت <code dir="ltr">Calendar</code></td><td><code dir="ltr">presentation=&quot;inline&quot;</code> که پیش‌فرض است</td></tr><tr><td><code dir="ltr">color</code></td><td>یک کلاس CSS</td><td><code dir="ltr">theme.colors.primary</code></td></tr><tr><td><code dir="ltr">clearable</code></td><td>ندارد</td><td><code dir="ltr">clearable</code> همراه با <code dir="ltr">onClear</code> یا <code dir="ltr">@clear</code></td></tr></tbody></table>
+<p>در Vue نام گزینه‌های Datewheel را با خط تیره بنویسید، مانند <code dir="ltr">minute-step</code>.</p>
+<ul><li>مقدار در Datewheel وقتی تغییر می‌کند که کاربر آن را تایید کند. انتخابگرهای قبلی می‌توانند با هر کلیک آن را تغییر دهند.</li><li>انتخاب چند تاریخ جدا از هم و حالت فقط ماه یا فقط سال وجود ندارد. اگر فیلدی به یکی از این‌ها نیاز دارد، همان انتخابگر قبلی را در آن نگه دارید.</li></ul>
+
+<a class="next" href="../#play">آزمایشگاه ←</a>
+</div></div></main></body></html>
