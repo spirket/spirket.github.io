@@ -20,7 +20,7 @@ The [Datewheel](https://spirket.github.io/datewheel/) and [Tour](https://spirket
 Add an entry to `packages.json` and push to `main`. The site publishes itself, and the package gets its own page, a card in the catalog and a line in the sitemap.
 
 - `name`, `summary` and `install` are required. Include `repo` when the source repository is public. `install` holds, for each language, the `command`, the `registry` link and a few lines of `code` with their results.
-- `docs` is the documentation link in each language, and `guide` is the page or `#anchor` that "Read the docs" opens there. Without it, that is `install/`. The pages listed on the package's page are in `guides.json`.
+- `docs` is the documentation link in each language, and `guide` is the page or `#anchor` that "Read the docs" opens there. Without it, that is `install/`. When the two languages have different addresses, `guide` holds one for each. The pages listed on the package's page are in `guides.json`, where a fourth value is the page's address in the Persian docs when it differs.
 - `playground` is the address of the demo, after the English `docs` link.
 - `sitemap` is optional: the address of the sitemap of the package's own docs. It is listed in `robots.txt`.
 - `keywords` are extra words that the catalog search finds, in each language.

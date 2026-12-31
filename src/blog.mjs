@@ -1,4 +1,5 @@
 // The blog. Posts that introduce a package are Markdown in src/blog/, one file for each language. The short guides are in this file.
+import { guideUrl } from './guide.mjs';
 import { readdirSync, readFileSync } from 'node:fs'
 import { Marked } from 'marked'
 
@@ -42,7 +43,7 @@ const guides = [
       ['Test Cancel, the close button and Escape. None should send a request. For decisions that must block navigation, use a modal dialog.', 'انصراف، بستن و Escape را امتحان کنید. در هیچ‌کدام نباید درخواست ارسال شود. اگر باید حرکت در صفحه متوقف شود از پنجرهٔ محاوره‌ای استفاده کنید.'],
     ],
     code: "const approved = await toast.confirm({\n  title: 'Publish this draft?',\n  content: 'Readers will see the new version.',\n  confirmLabel: 'Publish draft',\n  cancelLabel: 'Keep editing'\n})\nif (approved) await publishDraft()",
-    pkg: 'toast-fly', page: 'examples/confirm/', date: '2026-12-28',
+    pkg: 'toast-fly', page: { en: 'examples/confirm/', fa: '#confirm' }, date: '2026-12-28',
   },
   {
     slug: 'persian-dates',
@@ -117,12 +118,12 @@ export function blogRoutes(pkgs, { escape, site, glyph, stage, render, grid, til
       const { pkg } = post
       const others = [...posts.filter(other => other !== post && other.pkg.ecosystem === pkg.ecosystem), ...posts.filter(other => other.pkg.ecosystem !== pkg.ecosystem)].slice(0, 3)
       return `${dated(post.en, lang)}<article class="post">${article(post, lang)}
-        <p class="post-links"><a href="${escape(pkg.docs[lang] + (pkg.guide ?? 'install/'))}">${tr(lang, text.docs)}</a><a href="${b}/packages/${pkg.name}/">${tr(lang, text.details)}</a>${pkg.ecosystem === 'javascript' ? `<a href="${escape(pkg.docs.en)}#play">${tr(lang, text.play)}</a>` : ''}<a href="${escape(pkg.repo)}" lang="en">GitHub</a></p></article>
+        <p class="post-links"><a href="${escape(guideUrl(pkg, lang))}">${tr(lang, text.docs)}</a><a href="${b}/packages/${pkg.name}/">${tr(lang, text.details)}</a>${pkg.ecosystem === 'javascript' ? `<a href="${escape(pkg.docs.en)}#play">${tr(lang, text.play)}</a>` : ''}<a href="${escape(pkg.repo)}" lang="en">GitHub</a></p></article>
         <h2>${tr(lang, text.next)}</h2>${grid(others.map(other => card(other, lang)).join(''))}`
     }, { type: 'BlogPosting', name: 'post-page', data: data(post.en) })),
     ...guides.map(post => render(`/blog/${post.slug}/`, post.title, post.lead, lang => {
       const pkg = pkgs.find(p => p.name === post.pkg)
-      return `${dated(post, lang)}<article class="post">${post.body.map((paragraph, i) => `<p>${tr(lang, paragraph)}</p>${i === 1 ? block({ text: post.code }) : ''}`).join('')}<p class="post-links"><a href="${pkg.docs[lang] + post.page}">${site.text[lang].docs}</a></p></article>`
+      return `${dated(post, lang)}<article class="post">${post.body.map((paragraph, i) => `<p>${tr(lang, paragraph)}</p>${i === 1 ? block({ text: post.code }) : ''}`).join('')}<p class="post-links"><a href="${pkg.docs[lang] + (post.page[lang] ?? post.page)}">${site.text[lang].docs}</a></p></article>`
     }, { type: 'BlogPosting', name: 'post-page', data: data(post) })),
   ]
 }

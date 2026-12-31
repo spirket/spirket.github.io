@@ -1445,9 +1445,12 @@
     "repo": "https://github.com/m-negahi/toast-fly",
     "docs": {
       "en": "https://spirket.github.io/toast-fly/",
-      "fa": "https://spirket.github.io/toast-fly/"
+      "fa": "https://spirket.github.io/toast-fly/fa/"
     },
-    "guide": "installation/",
+    "guide": {
+      "en": "installation/",
+      "fa": "#install"
+    },
     "sitemap": "https://spirket.github.io/toast-fly/sitemap.xml",
     "summary": {
       "en": "Show RTL and LTR notifications in React and Vue. Queue updates, prevent duplicates, swipe to dismiss or offer Undo.",

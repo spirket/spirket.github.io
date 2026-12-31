@@ -1,3 +1,4 @@
+import { guideUrl } from './src/guide.mjs';
 import { resolvePackage } from './src/npm.mjs';
 // Writes the site into dist/ from site.json and packages.json. Run it with: npm run build
 import { categories, nav, packagist, toastDemo, ecosystems, discover, hubRoutes } from './src/hub.mjs';
@@ -289,7 +290,7 @@ const panel = (pkg, lang, own) => {
           <div class="mt-8 max-lg:order-5 max-lg:mt-10">${install(pkg, t)}
           </div>
           <p class="mt-8 flex flex-wrap items-center gap-3 max-lg:order-3">${pkg.docs ? `
-            <a class="${primary} max-sm:w-full" href="${escape(pkg.docs[lang])}${escape(pkg.guide ?? 'install/')}">${escape(t.docs)}</a>` : ''}${own ? '' : `
+            <a class="${primary} max-sm:w-full" href="${escape(guideUrl(pkg, lang))}">${escape(t.docs)}</a>` : ''}${own ? '' : `
             <a class="${ghost} max-sm:flex-1" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
             ${js ? `<a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs.en)}#play">${lang === 'fa' ? 'آزمایشگاه' : 'Playground'}</a>` : ''}
             <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo ?? pkg.docs[lang])}">${js ? 'GitHub' : escape(pkg.repo ? t.source : pkg.short[lang])}</a>${registry ? `
@@ -338,7 +339,7 @@ const card = (pkg, lang) => {
             <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px] text-[#b9bdc5]">${each(pkg.features[lang], ([term]) => `<li class="flex items-center gap-2"><svg class="h-4 w-4 shrink-0 text-lamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${escape(term)}</li>`)}</ul>` : ''}
             <p class="mt-6 flex items-center justify-between gap-x-4">
               <span class="flex flex-wrap gap-2" dir="ltr">${each(used, (language) => `<span class="${chip}">${escape(language)}</span>`)}</span>${pkg.docs ? `
-              <a class="${link} relative z-10" href="${escape(pkg.docs[lang])}${escape(pkg.guide ?? 'install/')}" aria-label="${escape(`${t.guideShort}: ${pkg.name}`)}">${escape(t.guideShort)}</a>` : ''}
+              <a class="${link} relative z-10" href="${escape(guideUrl(pkg, lang))}" aria-label="${escape(`${t.guideShort}: ${pkg.name}`)}">${escape(t.guideShort)}</a>` : ''}
             </p>
           </article>
         </li>`;
@@ -589,8 +590,8 @@ const one = (pkg, lang, pkgs) => {
       <div class="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8 ${{ 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5' }[guides[pkg.name].length]}">${each(guides[pkg.name], (group) => `
         <div>
           <h3 class="border-b border-foam/20 pb-3 text-[15px] font-bold text-lamp">${escape(group.title[lang])}</h3>
-          <ul class="mt-2">${each(group.pages, ([page, en, fa]) => `
-            <li><a class="flex min-h-11 items-center py-1.5 leading-snug text-foam transition-colors duration-150 hover:text-white" href="${escape(pkg.docs[lang])}${escape(page)}${page.startsWith('#') ? '' : '/'}">${escape(lang === 'fa' ? fa : en)}</a></li>`)}
+          <ul class="mt-2">${each(group.pages.map(([page, en, fa, faPage]) => [lang === 'fa' && faPage || page, en, fa]), ([page, en, fa]) => `
+            <li><a class="flex min-h-11 items-center py-1.5 leading-snug text-foam transition-colors duration-150 hover:text-white" href="${escape(pkg.docs[lang])}${escape(page)}${/^#|\/$/.test(page) ? '' : '/'}">${escape(lang === 'fa' ? fa : en)}</a></li>`)}
           </ul>
         </div>`)}
       </div>
