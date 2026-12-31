@@ -2452,8 +2452,8 @@
       "fa": "از روی داده‌ی خود فلوچارت، درخت تصمیم یا چارت افراد شرکت بسازید. چیدن کارت‌ها و خط‌ها با Flow است، همراه با بزرگ‌نمایی، جست‌وجو، نمایش قدم‌به‌قدم و راست‌به‌چپ."
     },
     "keywords": {
-      "en": "flowchart org chart organization diagram decision tree workflow hierarchy TypeScript RTL",
-      "fa": "فلوچارت چارت سازمانی نمودار درخت تصمیم گردش کار فرایند تایپ اسکریپت"
+      "en": "flowchart org chart organization diagram decision tree workflow hierarchy Next.js Nuxt TypeScript RTL",
+      "fa": "فلوچارت چارت سازمانی نمودار درخت تصمیم گردش کار فرایند نکست ناکست تایپ اسکریپت"
     },
     "requires": {
       "en": "JavaScript, React 18+ or Vue 3.5+",

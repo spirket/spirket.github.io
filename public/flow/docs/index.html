@@ -27,7 +27,7 @@
 <div class="names"><a class="by" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="34" height="34" alt="">Flow</a></div>
 <nav><a href="../#play">Playground</a><a href="../docs/">Documentation</a><a href="https://www.npmjs.com/package/@spirket/flow">npm</a><a href="https://github.com/spirket/flow">GitHub</a><spirket-packages lang="en" current="flow"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/docs/" lang="fa" hreflang="fa">فارسی</a></nav>
 </header>
-<main class="manual"><nav aria-label="On this page"><a href="#installation">Installation</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#javascript">JavaScript</a><a href="#data-model">Data model</a><a href="#organization-charts">Organization charts</a><a href="#story-mode">Story mode</a><a href="#viewer-options">Viewer options</a><a href="#languages">Languages</a><a href="#styling">Styling</a><a href="#errors">Errors</a></nav><article><h1>Flow documentation</h1>
+<main class="manual"><nav aria-label="On this page"><a href="#installation">Installation</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#nextjs">Next.js</a><a href="#nuxt">Nuxt</a><a href="#javascript">JavaScript</a><a href="#data-model">Data model</a><a href="#organization-charts">Organization charts</a><a href="#story-mode">Story mode</a><a href="#viewer-options">Viewer options</a><a href="#languages">Languages</a><a href="#styling">Styling</a><a href="#errors">Errors</a></nav><article><h1>Flow documentation</h1>
 <p>Flow draws a flowchart or an organization chart from your data. You give it the nodes and the edges, and it places the cards, routes the lines and adds zoom, search and a small map. It has no runtime dependencies. <a href="https://github.com/spirket/flow/blob/main/README.fa.md">راهنمای فارسی</a></p>
 <p>Use it to show an approval process, a decision tree or the people of a company. Flow is a viewer: people move around the diagram, fold teams and follow a path, but they don't drag cards or draw lines.</p>
 <ul><li>Branches, loops and separate parts are placed for you, from top to bottom or from left to right.</li><li>An organization chart folds and opens when someone selects a manager.</li><li>Story mode walks through the diagram one step at a time.</li><li>Mouse, touch and keyboard, a light and a dark theme, and right-to-left text.</li></ul>
@@ -80,6 +80,61 @@
   <i class="t">&lt;Flow</i> :nodes=<i class="s">"nodes"</i> :edges=<i class="s">"edges"</i> :minimap=<i class="s">"true"</i> @select=<i class="s">"select"</i> /&gt;
 <i class="t">&lt;/template</i>&gt;</pre><button type="button" class="copy">Copy</button></div></div>
 <p>Write true and false options with a colon, such as <code dir="ltr">:minimap="true"</code>. To change the diagram, give it a new array.</p>
+<h2 id="nextjs"><a href="#nextjs">Next.js</a></h2>
+<p>Use the viewer in a client component when it has a handler such as <code dir="ltr">onSelect</code>. Without handlers, a Server Component can also render <code dir="ltr">Flow</code> and <code dir="ltr">OrgChart</code> with plain data.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="c">// app/process/diagram.tsx</i>
+<i class="s">'use client'</i>
+
+<i class="k">import</i> { useRouter } <i class="k">from</i> <i class="s">'next/navigation'</i>
+<i class="k">import</i> { Flow } <i class="k">from</i> <i class="s">'@spirket/flow/react'</i>
+<i class="k">import</i> <i class="s">'@spirket/flow/style.css'</i>
+
+<i class="k">const</i> nodes = [
+  { id: <i class="s">'request'</i>, type: <i class="s">'start'</i>, label: <i class="s">'Request'</i> },
+  { id: <i class="s">'review'</i>, type: <i class="s">'decision'</i>, label: <i class="s">'Approved?'</i> },
+  { id: <i class="s">'release'</i>, type: <i class="s">'end'</i>, label: <i class="s">'Release'</i> },
+] as <i class="k">const</i>
+<i class="k">const</i> edges = [
+  { from: <i class="s">'request'</i>, to: <i class="s">'review'</i> },
+  { from: <i class="s">'review'</i>, to: <i class="s">'release'</i>, label: <i class="s">'Yes'</i> },
+]
+
+<i class="k">export</i> <i class="k">function</i> Diagram() {
+  <i class="k">const</i> router = useRouter()
+  <i class="k">return</i> (
+    <i class="t">&lt;div</i> style={{ minHeight: 480 }}&gt;
+      <i class="t">&lt;Flow</i> nodes={nodes} edges={edges} onSelect={(id) =&gt; router.push(<i class="s">`/process/${id}`</i>)} /&gt;
+    <i class="t">&lt;/div</i>&gt;
+  )
+}</pre><button type="button" class="copy">Copy</button></div></div>
+<p>The server sends an empty element, and the diagram appears in it when the page has loaded its JavaScript. The <code dir="ltr">min-height</code> keeps the page from moving at that moment. Use the same height as <code dir="ltr">--sf-height</code>, which is 480px by default.</p>
+<h2 id="nuxt"><a href="#nuxt">Nuxt</a></h2>
+<p>Add the stylesheet to the Nuxt config, and use the viewer in any page. It needs no <code dir="ltr">&lt;ClientOnly&gt;</code> and no plugin.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="c">// nuxt.config.ts</i>
+<i class="k">export</i> <i class="k">default</i> defineNuxtConfig({
+  css: [<i class="s">'@spirket/flow/style.css'</i>],
+})</pre><button type="button" class="copy">Copy</button></div></div>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="c">&lt;!-- app/pages/process.vue --&gt;</i>
+<i class="t">&lt;script</i> setup lang=<i class="s">"ts"</i>&gt;
+<i class="k">import</i> { Flow } <i class="k">from</i> <i class="s">'@spirket/flow/vue'</i>
+
+<i class="k">const</i> nodes = [
+  { id: <i class="s">'request'</i>, type: <i class="s">'start'</i>, label: <i class="s">'Request'</i> },
+  { id: <i class="s">'review'</i>, type: <i class="s">'decision'</i>, label: <i class="s">'Approved?'</i> },
+  { id: <i class="s">'release'</i>, type: <i class="s">'end'</i>, label: <i class="s">'Release'</i> },
+] as <i class="k">const</i>
+<i class="k">const</i> edges = [
+  { from: <i class="s">'request'</i>, to: <i class="s">'review'</i> },
+  { from: <i class="s">'review'</i>, to: <i class="s">'release'</i>, label: <i class="s">'Yes'</i> },
+]
+<i class="t">&lt;/script</i>&gt;
+
+<i class="t">&lt;template</i>&gt;
+  <i class="t">&lt;div</i> style=<i class="s">"min-height: 480px"</i>&gt;
+    <i class="t">&lt;Flow</i> :nodes=<i class="s">"nodes"</i> :edges=<i class="s">"edges"</i> @select=<i class="s">"(id) =&gt; navigateTo(`/process/${id}`)"</i> /&gt;
+  <i class="t">&lt;/div</i>&gt;
+<i class="t">&lt;/template</i>&gt;</pre><button type="button" class="copy">Copy</button></div></div>
+<p>The server sends an empty element, and the diagram appears in it when the page has loaded its JavaScript. The <code dir="ltr">min-height</code> keeps the page from moving at that moment. Use the same height as <code dir="ltr">--sf-height</code>, which is 480px by default.</p>
 <h2 id="javascript"><a href="#javascript">JavaScript</a></h2>
 <p><code dir="ltr">createFlow</code> draws in an element of the page and returns a viewer.</p>
 <div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="k">import</i> { createFlow } <i class="k">from</i> <i class="s">'@spirket/flow'</i>
