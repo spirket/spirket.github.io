@@ -1,0 +1,22 @@
+# Cardface
+
+> Bank cards for React, Vue and plain JavaScript. It finds the network and the bank of a card number while the user types, and draws the card in the colors of the bank: 25 networks, 17,363 banks in 217 countries and 37 languages. The number never leaves the page. MIT license.
+
+Install it with `npm install @spirket/cardface`. React uses `@spirket/cardface/react`, Vue uses `@spirket/cardface/vue`, and all need `@spirket/cardface/style.css`.
+
+## The guide
+
+- [The whole guide in one Markdown file](https://raw.githubusercontent.com/spirket/cardface/main/README.md)
+- [Documentation](https://spirket.github.io/cardface/docs/): installation, React, Vue, JavaScript, every option, languages and your own bank cards
+- [All the banks](https://spirket.github.io/cardface/banks/): the banks of each country, with a search by name, country or first digits
+
+## The guide in Persian
+
+- [The whole guide in one Markdown file](https://raw.githubusercontent.com/spirket/cardface/main/README.fa.md)
+- [مستندات](https://spirket.github.io/cardface/fa/docs/)
+- [همه‌ی بانک‌ها](https://spirket.github.io/cardface/fa/banks/)
+
+## Source
+
+- [Repository](https://github.com/spirket/cardface)
+- [npm](https://www.npmjs.com/package/@spirket/cardface)

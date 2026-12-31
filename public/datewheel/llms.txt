@@ -1,0 +1,64 @@
+# Datewheel
+
+> Date, time and range picker for React and Vue, with a calendar or scrolling wheels. It shows Jalali (Persian), Gregorian, Umm al-Qura and Buddhist dates, and returns plain strings such as 2025-03-21. MIT license.
+
+Install it with `npm install @spirket/datewheel`. React uses `@spirket/datewheel/react`, Vue uses `@spirket/datewheel/vue`, and both need `@spirket/datewheel/style.css`.
+
+## The guide
+
+- [The whole guide in one Markdown file](https://raw.githubusercontent.com/spirket/datewheel/main/README.md)
+
+### Get started
+
+- [Installation](https://spirket.github.io/datewheel/install/): Install the package with your own tool. Use React 18+ or Vue 3.5+ and an ESM bundler. Import the CSS once.
+- [Next.js](https://spirket.github.io/datewheel/nextjs/): Keep the date in a client component. With name, the form sends it to a Server Action.
+- [Nuxt](https://spirket.github.io/datewheel/nuxt/): Add the stylesheet to the Nuxt config, and use the picker in any page. It needs no <ClientOnly> and no plugin.
+- [Selection modes](https://spirket.github.io/datewheel/modes/): Pass a string for a single value or a two-element tuple for a range. Dates are inclusive. Equal endpoints are allowed.
+
+### Usage
+
+- [Layouts & controls](https://spirket.github.io/datewheel/views/): For date, date-range, datetime and datetime-range, set variant in code to wheel for scrolling or calendar for a fixed month grid.
+- [Range shortcuts and calendar navigation](https://spirket.github.io/datewheel/shortcuts/): Pass controls={controls} in React or :controls="controls" in Vue. Set variant="calendar" to show one month at a time.
+- [Form bindings](https://spirket.github.io/datewheel/forms/): Install the form library you use. Both helpers are optional. Confirming writes the value and marks the field touched.
+- [Time zones & DST](https://spirket.github.io/datewheel/zones/): Use IANA names with datetime or datetime-range. The example shows January 2 at 08:15 in Tokyo and sends January 1 at 23:15 UTC when confirmed unchanged.
+- [Icons & day rules](https://spirket.github.io/datewheel/customization/): Pass these options to the full React or Vue component.
+- [Themes](https://spirket.github.io/datewheel/style/): Pass theme to either component. Set the mode in code to light (default), dark or system.
+
+### Reference
+
+- [API reference](https://spirket.github.io/datewheel/api/): React and Vue take the same options. Only the names of the value and the events differ.
+- [Calendar conversion](https://spirket.github.io/datewheel/conversion/): Use gregory, persian, islamic-umalqura or buddhist. Umm al-Qura uses tabulated years 1300–1600 AH and a civil approximation outside that range.
+- [Lite & SSR](https://spirket.github.io/datewheel/lite/): Use the lite entry for inline wheels with manual entry, themes and calendar conversion. Omit variant, presentation, weekStartsOn and time-zone settings.
+- [Standalone spinner](https://spirket.github.io/datewheel/spinner/): Use the same wheel as the picker when your application manages the draft, the limits and the confirmation.
+- [Migrating from another picker](https://spirket.github.io/datewheel/migrate/): You can move from vue3-persian-datetime-picker or react-multi-date-picker one field at a time. The main difference is the value.
+
+## The guide in Persian
+
+### شروع
+
+- [نصب](https://spirket.github.io/datewheel/fa/install/): پکیج را با ابزار دلخواه خود نصب کنید:
+- [Next.js](https://spirket.github.io/datewheel/fa/nextjs/): تاریخ را در یک client component نگه دارید. با name، فرم آن را به Server Action می‌فرستد.
+- [Nuxt](https://spirket.github.io/datewheel/fa/nuxt/): فایل استایل را به تنظیمات Nuxt اضافه کنید و انتخابگر را در هر صفحه‌ای به کار ببرید. به <ClientOnly> یا پلاگین نیازی نیست.
+- [مقدار](https://spirket.github.io/datewheel/fa/modes/): ساعت، زمان محلی با دقت دقیقه است. در حالت پیش‌فرض، پکیج منطقه‌ی زمانی را تبدیل نمی‌کند، timestamp نمی‌خواند و تغییر ساعت تابستانی را حساب نمی‌کند.
+
+### استفاده
+
+- [حالت‌های نمایش](https://spirket.github.io/datewheel/fa/views/): برای جدول ماه variant="calendar" و برای چرخ‌ها wheel (پیش‌فرض) را بگذارید. در تقویم، Page Up و Page Down ماه را عوض می‌کنند و فلش‌ها روز را.
+- [بازه‌های آماده و جابه‌جایی در تقویم](https://spirket.github.io/datewheel/fa/shortcuts/): کنترل‌ها را در React با controls={controls} و در Vue با :controls="controls" به کامپوننت بدهید.
+- [اتصال به فرم](https://spirket.github.io/datewheel/fa/forms/): کتابخانه‌ی فرم خود را نصب کنید. هر دو تابع کمکی اختیاری هستند. تایید، مقدار را در فرم می‌نویسد و فیلد را touched می‌کند.
+- [منطقه‌ی زمانی](https://spirket.github.io/datewheel/fa/zones/): برای datetime، منطقه‌ی زمانی را با inputTimeZone، timeZone (نمایش) و outputTimeZone و نام IANA بنویسید.
+- [آیکون، تعطیلات و روزهای بسته](https://spirket.github.io/datewheel/fa/customization/): هر دو آداپتور کامل این گزینه‌ها را دارند. همین تنظیمات را در React با <DateWheel {...settings} /> و در Vue با <DateWheel v-bind="settings"…
+- [ظاهر](https://spirket.github.io/datewheel/fa/style/): تم را در کد به هر یک از کامپوننت‌ها بدهید. پیش‌فرض روشن است.
+
+### مرجع
+
+- [مرجع API](https://spirket.github.io/datewheel/fa/api/): پیش‌فرض inputCalendar مقدار gregory است. displayCalendar و outputCalendar در نبود مقدار، تقویم ورودی را می‌گیرند.
+- [تبدیل تاریخ بدون کامپوننت](https://spirket.github.io/datewheel/fa/conversion/): شناسه‌ی تقویم‌ها gregory، persian، islamic-umalqura و buddhist است. محاسبه با @internationalized/date انجام می‌شود و نام ماه‌ها و رقم‌ها از Intl می‌آیند.
+- [نسخه‌ی Lite](https://spirket.github.io/datewheel/fa/lite/): برای چرخ‌های ساده‌ی داخل صفحه، نسخه‌ی Lite را از @spirket/datewheel/react/lite یا @spirket/datewheel/vue/lite همراه با @spirket/datewheel/lite.css وارد کنید.
+- [چرخ مستقل](https://spirket.github.io/datewheel/fa/spinner/): اگر برنامه‌ی شما خودش پیش‌نویس، محدوده و تایید را مدیریت می‌کند، همین چرخ را جداگانه به کار ببرید:
+- [مهاجرت از انتخابگر دیگر](https://spirket.github.io/datewheel/fa/migrate/): می‌توانید فیلدها را یکی‌یکی از vue3-persian-datetime-picker یا react-multi-date-picker منتقل کنید. تفاوت اصلی در مقدار است.
+
+## Source
+
+- [Repository](https://github.com/spirket/datewheel)
+- [npm](https://www.npmjs.com/package/@spirket/datewheel)

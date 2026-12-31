@@ -129,6 +129,15 @@ h2 {
 h1 {
   font-size: clamp(38px, 6.2vw, 80px);
 }
+/* What the package is, under its name or its line. */
+h1 .what {
+  display: block;
+  margin-top: 0.7em;
+  font-size: clamp(18px, 1.9vw, 26px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
 h2 {
   font-size: clamp(30px, 3.6vw, 46px);
 }
@@ -597,6 +606,37 @@ td {
   min-height: 20px;
   margin: 0;
   accent-color: var(--accent);
+}
+.banks .list {
+  margin-block: 8px 24px;
+}
+.banks .list summary {
+  width: fit-content;
+  padding-block: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.banks .list dl {
+  columns: 320px;
+  column-gap: 40px;
+  margin: 12px 0 0;
+}
+.banks .list dl > div {
+  break-inside: avoid;
+  margin-bottom: 18px;
+}
+.banks .list dt {
+  font-weight: 700;
+}
+.banks .list dd {
+  margin: 2px 0 0;
+  color: var(--quiet);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.banks .list small {
+  color: var(--quiet);
+  font-weight: 500;
 }
 .banks #grid button {
   color: inherit;

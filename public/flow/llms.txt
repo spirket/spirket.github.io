@@ -1,0 +1,44 @@
+# Spirket Flow
+
+> Flowcharts, decision trees and organization charts for React, Vue and plain JavaScript, from a list of nodes and edges or a list of people. It places the cards, draws the lines, and has zoom, search, a step-by-step path and right-to-left text. No runtime dependencies. MIT license.
+
+Install it with `npm install @spirket/flow`. React uses `@spirket/flow/react`, Vue uses `@spirket/flow/vue`, and all need `@spirket/flow/style.css`.
+
+## The guide
+
+- [The whole guide in one Markdown file](https://raw.githubusercontent.com/spirket/flow/main/README.md)
+- [Installation](https://spirket.github.io/flow/docs/#installation)
+- [React](https://spirket.github.io/flow/docs/#react)
+- [Vue](https://spirket.github.io/flow/docs/#vue)
+- [Next.js](https://spirket.github.io/flow/docs/#nextjs)
+- [Nuxt](https://spirket.github.io/flow/docs/#nuxt)
+- [JavaScript](https://spirket.github.io/flow/docs/#javascript)
+- [Data model](https://spirket.github.io/flow/docs/#data-model)
+- [Organization charts](https://spirket.github.io/flow/docs/#organization-charts)
+- [Story mode](https://spirket.github.io/flow/docs/#story-mode)
+- [Viewer options](https://spirket.github.io/flow/docs/#viewer-options)
+- [Languages](https://spirket.github.io/flow/docs/#languages)
+- [Styling](https://spirket.github.io/flow/docs/#styling)
+- [Errors](https://spirket.github.io/flow/docs/#errors)
+
+## The guide in Persian
+
+- [The whole guide in one Markdown file](https://raw.githubusercontent.com/spirket/flow/main/README.fa.md)
+- [نصب](https://spirket.github.io/flow/fa/docs/#installation)
+- [React](https://spirket.github.io/flow/fa/docs/#react)
+- [Vue](https://spirket.github.io/flow/fa/docs/#vue)
+- [Next.js](https://spirket.github.io/flow/fa/docs/#nextjs)
+- [Nuxt](https://spirket.github.io/flow/fa/docs/#nuxt)
+- [JavaScript](https://spirket.github.io/flow/fa/docs/#javascript)
+- [ساختار داده](https://spirket.github.io/flow/fa/docs/#data-model)
+- [چارت سازمانی](https://spirket.github.io/flow/fa/docs/#organization-charts)
+- [حالت داستان](https://spirket.github.io/flow/fa/docs/#story-mode)
+- [گزینه‌ها](https://spirket.github.io/flow/fa/docs/#viewer-options)
+- [زبان‌ها](https://spirket.github.io/flow/fa/docs/#languages)
+- [استایل](https://spirket.github.io/flow/fa/docs/#styling)
+- [خطاها](https://spirket.github.io/flow/fa/docs/#errors)
+
+## Source
+
+- [Repository](https://github.com/spirket/flow)
+- [npm](https://www.npmjs.com/package/@spirket/flow)

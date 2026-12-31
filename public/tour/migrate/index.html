@@ -1,0 +1,40 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Migrate from driver.js or react-joyride · Spirket Tour</title><link rel="canonical" href="https://spirket.github.io/tour/migrate/"><link rel="alternate" hreflang="en" href="https://spirket.github.io/tour/migrate/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/tour/fa/migrate/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/tour/migrate/"><meta name="description" content="You can move from driver.js or react-joyride one tour at a time. The steps keep their selectors and texts, and only some names change."><meta property="og:type" content="article"><meta property="og:site_name" content="Spirket Tour"><meta property="og:title" content="Migrate from driver.js or react-joyride · Spirket Tour"><meta property="og:description" content="You can move from driver.js or react-joyride one tour at a time. The steps keep their selectors and texts, and only some names change."><meta property="og:url" content="https://spirket.github.io/tour/migrate/"><meta property="og:image" content="https://spirket.github.io/tour/tour.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../page.css"><script src="https://spirket.github.io/assets/packages-menu.js" defer></script></head>
+<body><header><div class="names"><a class="by" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="34" alt="">Tour</a></div><nav><a href="../#play">Playground</a><a href="../docs/">Docs</a><a href="../api/">API</a><a href="https://www.npmjs.com/package/@spirket/tour">npm</a><a href="https://github.com/spirket/tour">GitHub</a><spirket-packages lang="en" current="tour"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a lang="fa" hreflang="fa" href="../fa/migrate/">فارسی</a></nav></header>
+<main class="manual"><nav aria-label="Documentation"><b>Installation</b><a href="../docs/">Getting started</a><b>Frameworks</b><a href="../react/">React</a><a href="../vue/">Vue</a><a href="../javascript/">JavaScript</a><a href="../nextjs/">Next.js</a><a href="../nuxt/">Nuxt</a><b>Guides</b><a href="../interactive/">Interactive steps</a><a href="../customization/">Theme and RTL</a><a href="../api/">API reference</a><a href="../migrate/" aria-current="page">Migrate from driver.js or react-joyride</a></nav><div><h1>Migrate from driver.js or react-joyride</h1><p>You can move from <code dir="ltr">driver.js</code> or <code dir="ltr">react-joyride</code> one tour at a time. The steps keep their selectors and texts, and only some names change.</p><h2>From driver.js</h2><pre dir="ltr"><code>// Before
+import { driver } from 'driver.js'
+import 'driver.js/dist/driver.css'
+
+const tour = driver({
+  steps: [
+    { element: '#save', popover: { title: 'Save a place', description: 'It stays in your list.', side: 'top' } },
+  ],
+  onDestroyed: () =&gt; console.log('closed'),
+})
+tour.drive()</code></pre><pre dir="ltr"><code>// After
+import { createTour } from '@spirket/tour'
+import '@spirket/tour/style.css'
+
+const tour = createTour({
+  steps: [
+    { target: '#save', title: 'Save a place', body: 'It stays in your list.', side: 'top' },
+  ],
+  onEnd: reason =&gt; console.log(reason),
+})
+tour.start()</code></pre><h2>From react-joyride</h2><pre dir="ltr"><code>// Before
+import { useJoyride } from 'react-joyride'
+
+const steps = [{ target: '#save', title: 'Save a place', content: 'It stays in your list.', placement: 'top' }]
+
+export function Guide() {
+  const { controls, Tour } = useJoyride({ steps })
+  return &lt;&gt;&lt;button onClick={() =&gt; controls.start()}&gt;Start tour&lt;/button&gt;{Tour}&lt;/&gt;
+}</code></pre><pre dir="ltr"><code>// After
+import { useTour } from '@spirket/tour/react'
+import '@spirket/tour/style.css'
+
+const steps = [{ target: '#save', title: 'Save a place', body: 'It stays in your list.', side: 'top' as const }]
+
+export function Guide() {
+  const tour = useTour({ steps })
+  return &lt;button onClick={() =&gt; tour.start()}&gt;Start tour&lt;/button&gt;
+}</code></pre><h2>Names of the options</h2><ul><li><b>Element:</b> <code dir="ltr">element</code> in driver.js is <code dir="ltr">target</code> here, as in react-joyride.</li><li><b>Text:</b> <code dir="ltr">popover.description</code> or <code dir="ltr">content</code> is <code dir="ltr">body</code>. It is always plain text, and doesn't take HTML or React elements, so move them out of the step.</li><li><b>Side:</b> <code dir="ltr">popover.side</code> or <code dir="ltr">placement</code> is <code dir="ltr">side</code>, with <code dir="ltr">top</code>, <code dir="ltr">bottom</code>, <code dir="ltr">left</code> or <code dir="ltr">right</code>.</li><li><b>Click to go on:</b> <code dir="ltr">advanceOn: 'click'</code> in driver.js is <code dir="ltr">advanceOnClick: true</code>.</li><li><b>Waiting for an element:</b> <code dir="ltr">waitForElement</code> or <code dir="ltr">targetWaitTimeout</code> is <code dir="ltr">waitMs</code>, one time for the whole tour.</li><li><b>Before a step:</b> <code dir="ltr">before</code> in react-joyride has the same name, and gets an <code dir="ltr">AbortSignal</code>.</li><li><b>Buttons:</b> <code dir="ltr">nextBtnText</code>, <code dir="ltr">prevBtnText</code> and <code dir="ltr">doneBtnText</code>, or <code dir="ltr">locale</code>, are <code dir="ltr">labels.next</code>, <code dir="ltr">labels.back</code> and <code dir="ltr">labels.finish</code>.</li><li><b>Look:</b> <code dir="ltr">stagePadding</code> or <code dir="ltr">spotlightPadding</code> is <code dir="ltr">padding</code>. <code dir="ltr">overlayColor</code> is <code dir="ltr">theme.overlay</code> and <code dir="ltr">primaryColor</code> is <code dir="ltr">theme.accent</code>.</li><li><b>The end:</b> <code dir="ltr">onDestroyed</code> or <code dir="ltr">onEvent</code> is <code dir="ltr">onEnd</code>, with the reason, such as <code dir="ltr">finish</code> or <code dir="ltr">skip</code>.</li><li><b>Control:</b> <code dir="ltr">drive()</code> is <code dir="ltr">start()</code>, <code dir="ltr">moveNext()</code> is <code dir="ltr">next()</code>, <code dir="ltr">movePrevious()</code> is <code dir="ltr">back()</code> and <code dir="ltr">moveTo(2)</code> is <code dir="ltr">goTo(2)</code>.</li></ul><p>Tour doesn't have a highlight without a tour, hints, or your own component for the card. If you need one of these, keep the old library for it. Its extra feature is <code dir="ltr">storageKey</code>, which remembers the last step in the browser, so <code dir="ltr">resume()</code> goes on from there.</p><a class="continue" href="../#play">Open playground →</a></div></main></body></html>

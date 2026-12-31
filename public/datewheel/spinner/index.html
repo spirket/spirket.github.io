@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../page.css"></head>
 <body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
 <nav><a href="../#play">Playground</a><a href="../install/">Docs</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="en" current="datewheel"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/spinner/" lang="fa" hreflang="fa">فارسی</a></nav></header>
-<main class="wrap manual"><div class="docs"><aside><nav aria-label="Docs"><b>Get started</b><a href="../install/">Installation</a><a href="../nextjs/">Next.js</a><a href="../nuxt/">Nuxt</a><a href="../modes/">Selection modes</a><b>Usage</b><a href="../views/">Layouts &amp; controls</a><a href="../shortcuts/">Range shortcuts and calendar navigation</a><a href="../forms/">Form bindings</a><a href="../zones/">Time zones &amp; DST</a><a href="../customization/">Icons &amp; day rules</a><a href="../style/">Themes</a><b>Reference</b><a href="../api/">API reference</a><a href="../conversion/">Calendar conversion</a><a href="../lite/">Lite &amp; SSR</a><a href="../spinner/" aria-current="page">Standalone spinner</a></nav></aside><div class="guide">
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="Docs"><b>Get started</b><a href="../install/">Installation</a><a href="../nextjs/">Next.js</a><a href="../nuxt/">Nuxt</a><a href="../modes/">Selection modes</a><b>Usage</b><a href="../views/">Layouts &amp; controls</a><a href="../shortcuts/">Range shortcuts and calendar navigation</a><a href="../forms/">Form bindings</a><a href="../zones/">Time zones &amp; DST</a><a href="../customization/">Icons &amp; day rules</a><a href="../style/">Themes</a><b>Reference</b><a href="../api/">API reference</a><a href="../conversion/">Calendar conversion</a><a href="../lite/">Lite &amp; SSR</a><a href="../spinner/" aria-current="page">Standalone spinner</a><a href="../migrate/">Migrating from another picker</a></nav></aside><div class="guide">
 <h1>Standalone spinner</h1>
 <p>Use the same wheel as the picker when your application manages the draft, the limits and the confirmation.</p>
 <pre tabindex="0">import { spinner } from '@spirket/datewheel/spinner'
@@ -22,5 +22,5 @@ import '@spirket/datewheel/lite.css'
 const day = spinner('Day', 1, 31, 12, 1, String, updateDay, false, setMoving)
 host.replaceChildren(day)</pre>
 <p>The arguments are the accessible label, minimum, maximum, initial value, step, formatter, change callback, optional cyclic flag and optional motion callback. Changes are immediate. The motion callback lets a form wait until dragging and easing finish. Give the host a CSS <code>--row</code> height if it is outside a panel.</p>
-<a class="next" href="../#play">Playground →</a>
+<a class="next" href="../migrate/">Migrating from another picker →</a>
 </div></div></main></body></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مهاجرت از driver.js یا react-joyride · Spirket Tour</title><link rel="canonical" href="https://spirket.github.io/tour/fa/migrate/"><link rel="alternate" hreflang="en" href="https://spirket.github.io/tour/migrate/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/tour/fa/migrate/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/tour/migrate/"><meta name="description" content="می‌توانید تورها را یکی‌یکی از driver.js یا react-joyride منتقل کنید. سلکتورها و متن قدم‌ها همان می‌مانند و فقط بعضی نام‌ها تغییر می‌کنند."><meta property="og:type" content="article"><meta property="og:site_name" content="Spirket Tour"><meta property="og:title" content="مهاجرت از driver.js یا react-joyride · Spirket Tour"><meta property="og:description" content="می‌توانید تورها را یکی‌یکی از driver.js یا react-joyride منتقل کنید. سلکتورها و متن قدم‌ها همان می‌مانند و فقط بعضی نام‌ها تغییر می‌کنند."><meta property="og:url" content="https://spirket.github.io/tour/fa/migrate/"><meta property="og:image" content="https://spirket.github.io/tour/tour.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../mark.svg"><link rel="stylesheet" href="../../page.css"><script src="https://spirket.github.io/assets/packages-menu.js" defer></script></head>
+<body><header><div class="names"><a class="by" href="https://spirket.github.io/fa/">Spirket</a><a class="brand" href="../"><img src="../../mark.svg" width="34" alt="">Tour</a></div><nav><a href="../#play">آزمایشگاه</a><a href="../docs/">مستندات</a><a href="../api/">API</a><a href="https://www.npmjs.com/package/@spirket/tour">npm</a><a href="https://github.com/spirket/tour">GitHub</a><spirket-packages lang="fa" current="tour"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a lang="en" hreflang="en" href="../../migrate/">English</a></nav></header>
+<main class="manual"><nav aria-label="مستندات"><b>نصب</b><a href="../docs/">شروع کار</a><b>فریم‌ورک‌ها</b><a href="../react/">React</a><a href="../vue/">Vue</a><a href="../javascript/">JavaScript</a><a href="../nextjs/">Next.js</a><a href="../nuxt/">Nuxt</a><b>راهنماها</b><a href="../interactive/">قدم‌های تعاملی</a><a href="../customization/">ظاهر و راست‌به‌چپ</a><a href="../api/">مرجع API</a><a href="../migrate/" aria-current="page">مهاجرت از driver.js یا react-joyride</a></nav><div><h1>مهاجرت از driver.js یا react-joyride</h1><p>می‌توانید تورها را یکی‌یکی از <code dir="ltr">driver.js</code> یا <code dir="ltr">react-joyride</code> منتقل کنید. سلکتورها و متن قدم‌ها همان می‌مانند و فقط بعضی نام‌ها تغییر می‌کنند.</p><h2>از driver.js</h2><pre dir="ltr"><code>// قبل
+import { driver } from 'driver.js'
+import 'driver.js/dist/driver.css'
+
+const tour = driver({
+  steps: [
+    { element: '#save', popover: { title: 'ذخیره‌ی مکان', description: 'در فهرست شما می‌ماند.', side: 'top' } },
+  ],
+  onDestroyed: () =&gt; console.log('closed'),
+})
+tour.drive()</code></pre><pre dir="ltr"><code>// بعد
+import { createTour } from '@spirket/tour'
+import '@spirket/tour/style.css'
+
+const tour = createTour({
+  dir: 'rtl',
+  steps: [
+    { target: '#save', title: 'ذخیره‌ی مکان', body: 'در فهرست شما می‌ماند.', side: 'top' },
+  ],
+  onEnd: reason =&gt; console.log(reason),
+})
+tour.start()</code></pre><h2>از react-joyride</h2><pre dir="ltr"><code>// قبل
+import { useJoyride } from 'react-joyride'
+
+const steps = [{ target: '#save', title: 'ذخیره‌ی مکان', content: 'در فهرست شما می‌ماند.', placement: 'top' }]
+
+export function Guide() {
+  const { controls, Tour } = useJoyride({ steps })
+  return &lt;&gt;&lt;button onClick={() =&gt; controls.start()}&gt;شروع راهنما&lt;/button&gt;{Tour}&lt;/&gt;
+}</code></pre><pre dir="ltr"><code>// بعد
+import { useTour } from '@spirket/tour/react'
+import '@spirket/tour/style.css'
+
+const steps = [{ target: '#save', title: 'ذخیره‌ی مکان', body: 'در فهرست شما می‌ماند.', side: 'top' as const }]
+
+export function Guide() {
+  const tour = useTour({ dir: 'rtl', steps })
+  return &lt;button onClick={() =&gt; tour.start()}&gt;شروع راهنما&lt;/button&gt;
+}</code></pre><h2>نام گزینه‌ها</h2><ul><li><b>المان:</b> گزینه‌ی <code dir="ltr">element</code> در driver.js این‌جا <code dir="ltr">target</code> است، مانند react-joyride.</li><li><b>متن:</b> به جای <code dir="ltr">popover.description</code> یا <code dir="ltr">content</code> از <code dir="ltr">body</code> استفاده کنید. این مقدار همیشه متن ساده است و HTML یا المان React نمی‌پذیرد، پس آن‌ها را از قدم بیرون ببرید.</li><li><b>سمت کارت:</b> به جای <code dir="ltr">popover.side</code> یا <code dir="ltr">placement</code> از <code dir="ltr">side</code> با مقدار <code dir="ltr">top</code>، <code dir="ltr">bottom</code>، <code dir="ltr">left</code> یا <code dir="ltr">right</code> استفاده کنید.</li><li><b>ادامه با کلیک:</b> مقدار <code dir="ltr">advanceOn: 'click'</code> در driver.js این‌جا <code dir="ltr">advanceOnClick: true</code> است.</li><li><b>انتظار برای المان:</b> به جای <code dir="ltr">waitForElement</code> یا <code dir="ltr">targetWaitTimeout</code> از <code dir="ltr">waitMs</code> استفاده کنید که یک زمان برای کل تور است.</li><li><b>پیش از قدم:</b> نام <code dir="ltr">before</code> در react-joyride همان است و این‌جا یک <code dir="ltr">AbortSignal</code> می‌گیرد.</li><li><b>دکمه‌ها:</b> به جای <code dir="ltr">nextBtnText</code>، <code dir="ltr">prevBtnText</code> و <code dir="ltr">doneBtnText</code> یا <code dir="ltr">locale</code> از <code dir="ltr">labels.next</code>، <code dir="ltr">labels.back</code> و <code dir="ltr">labels.finish</code> استفاده کنید.</li><li><b>ظاهر:</b> به جای <code dir="ltr">stagePadding</code> یا <code dir="ltr">spotlightPadding</code> از <code dir="ltr">padding</code>، به جای <code dir="ltr">overlayColor</code> از <code dir="ltr">theme.overlay</code> و به جای <code dir="ltr">primaryColor</code> از <code dir="ltr">theme.accent</code> استفاده کنید.</li><li><b>پایان:</b> به جای <code dir="ltr">onDestroyed</code> یا <code dir="ltr">onEvent</code> از <code dir="ltr">onEnd</code> استفاده کنید که دلیل پایان، مانند <code dir="ltr">finish</code> یا <code dir="ltr">skip</code>، را می‌گیرد.</li><li><b>کنترل:</b> متد <code dir="ltr">drive()</code> این‌جا <code dir="ltr">start()</code> است، <code dir="ltr">moveNext()</code> همان <code dir="ltr">next()</code>، <code dir="ltr">movePrevious()</code> همان <code dir="ltr">back()</code> و <code dir="ltr">moveTo(2)</code> همان <code dir="ltr">goTo(2)</code> است.</li></ul><p>پکیج Tour مشخص کردن یک المان بدون تور، hint و کامپوننت دلخواه برای کارت را ندارد. اگر به یکی از این‌ها نیاز دارید، برای همان بخش کتابخانه‌ی قبلی را نگه دارید. امکان اضافه‌ی آن <code dir="ltr">storageKey</code> است که آخرین قدم را در مرورگر نگه می‌دارد تا <code dir="ltr">resume()</code> از همان‌جا ادامه دهد.</p><a class="continue" href="../#play">باز کردن آزمایشگاه ←</a></div></main></body></html>

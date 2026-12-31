@@ -1,0 +1,37 @@
+# Spirket Tour
+
+> Guided product tours for React, Vue and plain JavaScript. A step can wait for a click on the real control or for an element that loads later. Right-to-left text, keyboard control and no runtime dependencies. MIT license.
+
+Install it with `npm install @spirket/tour`. React uses `@spirket/tour/react`, Vue uses `@spirket/tour/vue`, and all need `@spirket/tour/style.css`.
+
+## The guide
+
+- [The whole guide in one Markdown file](https://raw.githubusercontent.com/spirket/tour/main/README.md)
+- [Getting started](https://spirket.github.io/tour/docs/): Build your first guided product tour. Install the package and share a step definition across React, Vue and plain JavaScript.
+- [Build a guided product tour with React](https://spirket.github.io/tour/react/): Use the shared guide.ts from Getting started. Start a tour with the React useTour hook after mounting. The adapter captures the initial options and cleans up on unmount.
+- [Build a guided product tour with Vue](https://spirket.github.io/tour/vue/): Use the shared guide.ts from Getting started. Start a tour with the Vue useTour composable after mounting. The adapter captures the initial options and cleans up on unmount.
+- [Build a guided product tour with JavaScript](https://spirket.github.io/tour/javascript/): Use the shared guide.ts from Getting started. Add buttons with IDs help and save to your page. Destroy the tour when leaving the view.
+- [Build a guided product tour with Next.js](https://spirket.github.io/tour/nextjs/): Use the tour in a client component. When its steps are on several pages, put that component in the root layout, so that the tour stays while the page changes. before opens the page of a step, and the tour then waits for the target.
+- [Build a guided product tour with Nuxt](https://spirket.github.io/tour/nuxt/): Add the stylesheet to the Nuxt config. When the steps are on several pages, call useTour in app.vue or a layout, so that the tour stays while the page changes. It needs no <ClientOnly> and no plugin.
+- [Interactive steps](https://spirket.github.io/tour/interactive/): Mix guided explanations with real actions. In the playground, check Route and leave Search unchecked to try both behaviors.
+- [Theme and RTL](https://spirket.github.io/tour/customization/): Choose contrasting text and backgrounds. Set dir to rtl to reverse navigation shortcuts and supply translated labels, including the interaction hint.
+- [API reference](https://spirket.github.io/tour/api/): Pass TourOptions to createTour or useTour. Each step can override placement and interaction.
+- [Migrate from driver.js or react-joyride](https://spirket.github.io/tour/migrate/): You can move from driver.js or react-joyride one tour at a time. The steps keep their selectors and texts, and only some names change.
+
+## The guide in Persian
+
+- [شروع کار](https://spirket.github.io/tour/fa/docs/): اولین تور راهنمای خود را بسازید. پکیج را نصب کنید و یک تعریف مشترک از قدم‌ها را در React، Vue و جاوااسکریپت خالص به کار ببرید.
+- [ساخت تور راهنمای محصول با React](https://spirket.github.io/tour/fa/react/): از فایل مشترک guide.ts در صفحه‌ی «شروع کار» استفاده کنید. تور را با useTour در React و بعد از mount شروع کنید. آداپتور گزینه‌ها را یک بار در شروع می‌خواند و هنگام unmount تور را پاک می‌کند.
+- [ساخت تور راهنمای محصول با Vue](https://spirket.github.io/tour/fa/vue/): از فایل مشترک guide.ts در صفحه‌ی «شروع کار» استفاده کنید. تور را با useTour در Vue و بعد از mount شروع کنید. آداپتور گزینه‌ها را یک بار در شروع می‌خواند و هنگام unmount تور را پاک می‌کند.
+- [ساخت تور راهنمای محصول با JavaScript](https://spirket.github.io/tour/fa/javascript/): از فایل مشترک guide.ts در صفحه‌ی «شروع کار» استفاده کنید. دو دکمه با شناسه‌های help و save به صفحه اضافه کنید و هنگام خروج از صفحه تور را پاک کنید.
+- [ساخت تور راهنمای محصول با Next.js](https://spirket.github.io/tour/fa/nextjs/): تور را در یک client component بسازید. اگر قدم‌ها در چند صفحه هستند، آن کامپوننت را در layout اصلی بگذارید تا با عوض شدن صفحه، تور باز بماند. تابع before صفحه‌ی هر قدم را باز می‌کند و بعد تور منتظر المان می‌ماند.
+- [ساخت تور راهنمای محصول با Nuxt](https://spirket.github.io/tour/fa/nuxt/): فایل استایل را به تنظیمات Nuxt اضافه کنید. اگر قدم‌ها در چند صفحه هستند، useTour را در app.vue یا یک layout صدا بزنید تا با عوض شدن صفحه، تور باز بماند. به <ClientOnly> یا پلاگین نیازی نیست.
+- [قدم‌های تعاملی](https://spirket.github.io/tour/fa/interactive/): توضیح را با کار واقعی کاربر ترکیب کنید. برای دیدن هر دو حالت، در آزمایشگاه گزینه‌ی Route را روشن و Search را خاموش بگذارید.
+- [ظاهر و راست‌به‌چپ](https://spirket.github.io/tour/fa/customization/): رنگ متن و پس‌زمینه را با کنتراست کافی انتخاب کنید. با مقدار rtl برای dir، کلیدهای چپ و راست هم برعکس می‌شوند. متن‌ها، از جمله راهنمای کلیک، را با labels به فارسی بنویسید.
+- [مرجع API](https://spirket.github.io/tour/fa/api/): گزینه‌ها (TourOptions) را به createTour یا useTour بدهید. هر قدم می‌تواند جای کارت و نوع تعامل خود را تعیین کند.
+- [مهاجرت از driver.js یا react-joyride](https://spirket.github.io/tour/fa/migrate/): می‌توانید تورها را یکی‌یکی از driver.js یا react-joyride منتقل کنید. سلکتورها و متن قدم‌ها همان می‌مانند و فقط بعضی نام‌ها تغییر می‌کنند.
+
+## Source
+
+- [Repository](https://github.com/spirket/tour)
+- [npm](https://www.npmjs.com/package/@spirket/tour)
