@@ -132,6 +132,9 @@
 .sf-tools button:disabled {
   opacity: 0.5;
 }
+.sf-tools output {
+  direction: ltr;
+}
 .sf-mini {
   top: 12px;
   inset-inline-end: 12px;
