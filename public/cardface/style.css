@@ -116,12 +116,14 @@ b.cardface-network {
   letter-spacing: -0.03em;
 }
 /* The text stays readable where it crosses the drawing. */
+.cardface-iban,
 .cardface-number,
 .cardface-foot {
   text-shadow:
     0 0 0.5cqw #ffffffa6,
     0 0 1.6cqw #ffffff80;
 }
+[data-ink="light"] .cardface-iban,
 [data-ink="light"] .cardface-number,
 [data-ink="light"] .cardface-foot {
   text-shadow:
@@ -160,6 +162,19 @@ b.cardface-network {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
+}
+.cardface-iban {
+  position: absolute;
+  inset: 28.8cqw 5.6cqw auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 3.6cqw;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+.cardface-iban + .cardface-number {
+  top: 35cqw;
 }
 .cardface-number[data-long] {
   font-size: 5.8cqw;
