@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تبدیل تاریخ بدون کامپوننت | Datewheel برای React و Vue</title>
+<meta name="description" content="شناسه‌ی تقویم‌ها gregory، persian، islamic-umalqura و buddhist است. محاسبه با @internationalized/date انجام می‌شود و نام ماه‌ها و رقم‌ها از Intl می‌آیند.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/fa/conversion/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/conversion/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/conversion/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/conversion/">
+<meta property="og:title" content="تبدیل تاریخ بدون کامپوننت | Datewheel برای React و Vue"><meta property="og:description" content="شناسه‌ی تقویم‌ها gregory، persian، islamic-umalqura و buddhist است. محاسبه با @internationalized/date انجام می‌شود و نام ماه‌ها و رقم‌ها از Intl می‌آیند.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/fa/">اسپرکت</a><a class="brand" href="../../"><img src="../../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../../#play">آزمایشگاه</a><a href="../install/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="fa" current="datewheel"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../../conversion/" lang="en" hreflang="en">English</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="مستندات"><b>شروع</b><a href="../install/">نصب</a><a href="../modes/">مقدار</a><b>استفاده</b><a href="../views/">حالت‌های نمایش</a><a href="../shortcuts/">بازه‌های آماده و جابه‌جایی در تقویم</a><a href="../forms/">اتصال به فرم</a><a href="../zones/">منطقه‌ی زمانی</a><a href="../customization/">آیکون، تعطیلات و روزهای بسته</a><a href="../style/">ظاهر</a><b>مرجع</b><a href="../api/">مرجع API</a><a href="../conversion/" aria-current="page">تبدیل تاریخ بدون کامپوننت</a><a href="../lite/">نسخه‌ی Lite</a><a href="../spinner/">چرخ مستقل</a></nav></aside><div class="guide">
+<h1>تبدیل تاریخ بدون کامپوننت</h1>
+<pre dir="ltr" tabindex="0"><code>import { convertDate } from '@spirket/datewheel/core'
+convertDate('2025-03-21', { from: 'gregory', to: 'persian' }) // 1404-01-01</code></pre>
+<p>شناسه‌ی تقویم‌ها <code dir="ltr">gregory</code>، <code dir="ltr">persian</code>، <code dir="ltr">islamic-umalqura</code> و <code dir="ltr">buddhist</code> است. محاسبه با <code dir="ltr">@internationalized/date</code> انجام می‌شود و نام ماه‌ها و رقم‌ها از Intl می‌آیند. تقویم ام‌القری برای سال‌های ۱۳۰۰ تا ۱۶۰۰ قمری جدول دارد و بیرون از آن تقریبی است. اگر این تفاوت مهم است، تاریخ را با <code dir="ltr">min</code> و <code dir="ltr">max</code> محدود کنید.</p>
+
+<a class="next" href="../lite/">نسخه‌ی Lite ←</a>
+</div></div></main></body></html>

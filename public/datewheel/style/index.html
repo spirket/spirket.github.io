@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes | Datewheel for React and Vue</title>
+<meta name="description" content="Pass theme to either component. Set the mode in code to light (default), dark or system.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/style/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/style/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/style/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/style/">
+<meta property="og:title" content="Themes | Datewheel for React and Vue"><meta property="og:description" content="Pass theme to either component. Set the mode in code to light (default), dark or system.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../#play">Playground</a><a href="../install/">Docs</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="en" current="datewheel"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/style/" lang="fa" hreflang="fa">فارسی</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="Docs"><b>Get started</b><a href="../install/">Installation</a><a href="../modes/">Selection modes</a><b>Usage</b><a href="../views/">Layouts &amp; controls</a><a href="../shortcuts/">Range shortcuts and calendar navigation</a><a href="../forms/">Form bindings</a><a href="../zones/">Time zones &amp; DST</a><a href="../customization/">Icons &amp; day rules</a><a href="../style/" aria-current="page">Themes</a><b>Reference</b><a href="../api/">API reference</a><a href="../conversion/">Calendar conversion</a><a href="../lite/">Lite &amp; SSR</a><a href="../spinner/">Standalone spinner</a></nav></aside><div class="guide">
+<h1>Themes</h1>
+<pre tabindex="0">const theme = {
+  mode: 'light', radius: 24, fontFamily: 'system-ui',
+  colors: { primary: '#075d34', contrast: '#ffffff',
+    background: '#fffcf6', foreground: '#123d29',
+    muted: '#eef2e5', selection: '#d9edd3',
+    selected: '#0b482a' }
+} as const</pre>
+<p>Pass <code>theme</code> to either component. Set the mode in code to light (default), dark or system. CSS variables on an ancestor use the same color names with a <code>--sdw-</code> prefix. For example, set <code>--sdw-primary</code> for actions and <code>--sdw-selection</code> for the highlight. Check contrast after customizing.</p>
+<a class="next" href="../api/">API reference →</a>
+</div></div></main></body></html>

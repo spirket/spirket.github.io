@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icons &amp; day rules | Datewheel for React and Vue</title>
+<meta name="description" content="Pass these options to the full React or Vue component.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/customization/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/customization/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/customization/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/customization/">
+<meta property="og:title" content="Icons &amp; day rules | Datewheel for React and Vue"><meta property="og:description" content="Pass these options to the full React or Vue component.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../#play">Playground</a><a href="../install/">Docs</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="en" current="datewheel"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/customization/" lang="fa" hreflang="fa">فارسی</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="Docs"><b>Get started</b><a href="../install/">Installation</a><a href="../modes/">Selection modes</a><b>Usage</b><a href="../views/">Layouts &amp; controls</a><a href="../shortcuts/">Range shortcuts and calendar navigation</a><a href="../forms/">Form bindings</a><a href="../zones/">Time zones &amp; DST</a><a href="../customization/" aria-current="page">Icons &amp; day rules</a><a href="../style/">Themes</a><b>Reference</b><a href="../api/">API reference</a><a href="../conversion/">Calendar conversion</a><a href="../lite/">Lite &amp; SSR</a><a href="../spinner/">Standalone spinner</a></nav></aside><div class="guide">
+<h1>Icons &amp; day rules</h1>
+<p>Pass these options to the full React or Vue component. Use Gregorian <code>yyyy-MM-dd</code> keys for the local day in the display time zone, even when showing Jalali dates or returning another calendar. No holiday data is bundled. Supply dates for your region and year.</p>
+<pre tabindex="0">import type { Options } from '@spirket/datewheel/react'
+// Vue uses the same types from @spirket/datewheel/vue
+const settings = {
+  variant: 'calendar',
+  icons: { cancel: '✕', confirm: '✓', calendar: () =&gt; {
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    icon.setAttribute('viewBox', '0 0 24 24')
+    const star = document.createElementNS(icon.namespaceURI, 'path')
+    star.setAttribute('d', 'M12 1L15 9H23L17 14L19 22L12 17L5 22L7 14L1 9H9Z')
+    star.setAttribute('fill', 'currentColor')
+    icon.append(star)
+    return icon
+  }},
+  holidays: [{ date: '2026-05-01', title: 'Labour Day', color: '#b44120' }],
+  weekendDays: [5, 6],
+  disabledDates: ['2026-05-18', '2026-05-19'],
+  renderDay: ({ disabled, weekend }) =&gt;
+    disabled ? null : weekend ? '$95' : '$70'
+} satisfies Options</pre>
+<pre tabindex="0">// React
+&lt;DateWheel {...settings} value="2026-05-08" /&gt;
+
+// Vue
+&lt;DateWheel v-bind="settings" model-value="2026-05-08" /&gt;</pre>
+<dl>
+<dt>icons</dt><dd>Use text or a function that creates a fresh DOM node for calendar, cancel, keyboard, picker, prev, next, today or confirm. The title artwork uses calendar. The manual entry toggle uses keyboard and picker. Provide direction-appropriate navigation icons for RTL. Omitted keys keep their defaults.</dd>
+<dt>holidays</dt><dd>Each entry has a date, title and optional CSS color. The calendar marks the day with a dot and adds the title to the accessible label and tooltip. The last entry for a date wins.</dd>
+<dt>weekendDays</dt><dd>0 is Sunday and 6 is Saturday. An empty array removes highlighting. Defaults to Friday for the Persian calendar and Sunday otherwise. This is independent of weekStartsOn.</dd>
+<dt>disabledDates</dt><dd>Blocks confirmation of any date or inclusive range containing a blocked day. Applies to grid, wheel, typed dates and Today, including date and time combinations. Time-only modes ignore day rules. Use messages.invalid for custom feedback.</dd>
+<dt>renderDay</dt><dd>Receives a DayInfo object with date, day (display day number), weekday, weekend, holiday, selected (endpoint), inRange and disabled. Return a short string, a fresh non-interactive DOM node or null. The localized day number stays visible. Strings are plain text. Use trusted nodes, not HTML, JSX or Vue VNodes. Replace callbacks when their data changes.</dd>
+</dl><p>Day markings and annotations appear on the calendar grid. The Lite adapters omit all five options.</p>
+<a class="next" href="../style/">Themes →</a>
+</div></div></main></body></html>

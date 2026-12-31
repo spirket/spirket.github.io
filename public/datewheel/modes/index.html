@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selection modes | Datewheel for React and Vue</title>
+<meta name="description" content="Pass a string for a single value or a two-element tuple for a range. Dates are inclusive. Equal endpoints are allowed.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/modes/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/modes/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/modes/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/modes/">
+<meta property="og:title" content="Selection modes | Datewheel for React and Vue"><meta property="og:description" content="Pass a string for a single value or a two-element tuple for a range. Dates are inclusive. Equal endpoints are allowed.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../#play">Playground</a><a href="../install/">Docs</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="en" current="datewheel"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/modes/" lang="fa" hreflang="fa">فارسی</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="Docs"><b>Get started</b><a href="../install/">Installation</a><a href="../modes/" aria-current="page">Selection modes</a><b>Usage</b><a href="../views/">Layouts &amp; controls</a><a href="../shortcuts/">Range shortcuts and calendar navigation</a><a href="../forms/">Form bindings</a><a href="../zones/">Time zones &amp; DST</a><a href="../customization/">Icons &amp; day rules</a><a href="../style/">Themes</a><b>Reference</b><a href="../api/">API reference</a><a href="../conversion/">Calendar conversion</a><a href="../lite/">Lite &amp; SSR</a><a href="../spinner/">Standalone spinner</a></nav></aside><div class="guide">
+<h1>Selection modes</h1>
+<p>Pass a string for a single value or a two-element tuple for a range. Dates are inclusive. Equal endpoints are allowed. Use a datetime range for overnight bookings.</p>
+<pre tabindex="0">date             '2025-03-21'
+time             '09:30'
+datetime         '2025-03-21T09:30'
+date-range       ['2025-03-21', '2025-03-25']
+time-range       ['09:00', '17:30']
+datetime-range   ['2025-03-21T09:00', '2025-03-22T11:00']</pre>
+<p>Start and End choose the endpoint. Selecting a start in the grid activates End. While editing End, picking a day before Start moves Start to that day and keeps End unchanged. If a new start exceeds the old end, both move to the new start. Confirm commits the draft. Cancel restores the supplied model.</p>
+<a class="next" href="../views/">Layouts &amp; controls →</a>
+</div></div></main></body></html>

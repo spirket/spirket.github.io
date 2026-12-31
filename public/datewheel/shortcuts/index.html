@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Range shortcuts and calendar navigation | Datewheel for React and Vue</title>
+<meta name="description" content="Pass controls={controls} in React or :controls=&quot;controls&quot; in Vue. Set variant=&quot;calendar&quot; to show one month at a time.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/shortcuts/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/shortcuts/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/shortcuts/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/shortcuts/">
+<meta property="og:title" content="Range shortcuts and calendar navigation | Datewheel for React and Vue"><meta property="og:description" content="Pass controls={controls} in React or :controls=&quot;controls&quot; in Vue. Set variant=&quot;calendar&quot; to show one month at a time.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../#play">Playground</a><a href="../install/">Docs</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="en" current="datewheel"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/shortcuts/" lang="fa" hreflang="fa">فارسی</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="Docs"><b>Get started</b><a href="../install/">Installation</a><a href="../modes/">Selection modes</a><b>Usage</b><a href="../views/">Layouts &amp; controls</a><a href="../shortcuts/" aria-current="page">Range shortcuts and calendar navigation</a><a href="../forms/">Form bindings</a><a href="../zones/">Time zones &amp; DST</a><a href="../customization/">Icons &amp; day rules</a><a href="../style/">Themes</a><b>Reference</b><a href="../api/">API reference</a><a href="../conversion/">Calendar conversion</a><a href="../lite/">Lite &amp; SSR</a><a href="../spinner/">Standalone spinner</a></nav></aside><div class="guide">
+<h1>Range shortcuts and calendar navigation</h1>
+<pre tabindex="0">import { calendarControls } from '@spirket/datewheel/controls'
+
+const controls = calendarControls({
+  quickJump: true,
+  presets: [{ label: 'Last 7 days', days: 7 }, { label: 'Last 30 days', days: 30 }],
+})</pre>
+<p>Pass <code>controls={controls}</code> in React or <code>:controls="controls"</code> in Vue. Set <code>variant="calendar"</code> to show one month at a time. Use the previous and next arrows or jump directly to a month and year. Navigation leaves the draft unchanged.</p>
+<p>Presets work with date-range and datetime-range on grids and wheels. Each positive integer counts calendar days including today. Both endpoints use the current display time rounded down to the minute step. Supply your own localized labels. Confirmation still checks bounds, disabled days and time zones. The Lite adapter omits controls.</p>
+<a class="next" href="../forms/">Form bindings →</a>
+</div></div></main></body></html>

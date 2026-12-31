@@ -196,28 +196,28 @@
   {
    "title": { "en": "Get started", "fa": "شروع" },
    "pages": [
-    ["installation", "Installation", "نصب", "#install"],
-    ["react", "React", "React", "#react"],
-    ["vue", "Vue", "Vue", "#vue"],
-    ["core", "Without a framework", "بدون فریم‌ورک", "#core"]
+    ["installation", "Installation", "نصب"],
+    ["react", "React", "React"],
+    ["vue", "Vue", "Vue"],
+    ["core", "Without a framework", "بدون فریم‌ورک"]
    ]
   },
   {
    "title": { "en": "Examples", "fa": "نمونه‌ها" },
    "pages": [
-    ["examples/confirm", "Confirmation", "پرسش تایید", "#confirm"],
-    ["examples/promise", "Promises", "Promise", "#api"],
-    ["examples/custom-icons", "Custom icons", "آیکون دلخواه", "#content"],
-    ["examples/custom-content", "Title and body", "عنوان و متن", "#content"],
-    ["examples/animations", "Motion and progress", "حرکت و پیشرفت", "#style"]
+    ["examples/confirm", "Confirmation", "پرسش تایید"],
+    ["examples/promise", "Promises", "Promise", "api"],
+    ["examples/custom-icons", "Custom icons", "آیکون دلخواه", "content"],
+    ["examples/custom-content", "Title and body", "عنوان و متن", "content"],
+    ["examples/animations", "Motion and progress", "حرکت و پیشرفت", "customization"]
    ]
   },
   {
    "title": { "en": "Reference", "fa": "مرجع" },
    "pages": [
-    ["api", "API reference", "مرجع API", "#api"],
-    ["customization", "Themes and styles", "ظاهر", "#style"],
-    ["migration", "Migration from 0.x", "مهاجرت از 0.x", "#migration"],
+    ["api", "API reference", "مرجع API"],
+    ["customization", "Themes and styles", "ظاهر"],
+    ["migration", "Migration from 0.x", "مهاجرت از 0.x"],
     ["changelog", "Changelog", "تغییرات", "../changelog/"]
    ]
   }
@@ -226,24 +226,28 @@
   {
    "title": { "en": "Get started", "fa": "شروع" },
    "pages": [
-    ["#install", "Installation", "نصب"],
-    ["#modes", "Selection modes and values", "حالت‌ها و مقدار"]
+    ["install", "Installation", "نصب"],
+    ["modes", "Selection modes and values", "حالت‌ها و مقدار"]
    ]
   },
   {
    "title": { "en": "Usage", "fa": "استفاده" },
    "pages": [
-    ["#views", "Layouts and controls", "حالت‌های نمایش"],
-    ["#shortcuts", "Range shortcuts", "بازه‌های آماده"],
-    ["#forms", "Form bindings", "اتصال به فرم"],
-    ["#customization", "Icons and day rules", "آیکون و قاعده‌ی روزها"]
+    ["views", "Layouts and controls", "حالت‌های نمایش"],
+    ["shortcuts", "Range shortcuts", "بازه‌های آماده"],
+    ["forms", "Form bindings", "اتصال به فرم"],
+    ["zones", "Time zones", "منطقه‌ی زمانی"],
+    ["customization", "Icons and day rules", "آیکون و قاعده‌ی روزها"],
+    ["style", "Themes", "ظاهر"]
    ]
   },
   {
    "title": { "en": "Reference", "fa": "مرجع" },
    "pages": [
-    ["#conversion", "Calendar conversion", "تبدیل تاریخ"],
-    ["#style", "Themes", "ظاهر"]
+    ["api", "API reference", "مرجع API"],
+    ["conversion", "Calendar conversion", "تبدیل تاریخ"],
+    ["lite", "Lite", "نسخه‌ی Lite"],
+    ["spinner", "Standalone spinner", "چرخ مستقل"]
    ]
   }
  ],

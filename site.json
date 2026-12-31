@@ -39,6 +39,7 @@
         "description": "Explore Spirket’s open-source Laravel packages and TypeScript components for React and Vue. Try live demos, read the docs and get installation commands."
       },
       "details": "Package details",
+      "home": "Home page",
       "catalog": {
         "title": "Packages",
         "intro": "Every package is free to use under the MIT License.",
@@ -294,6 +295,7 @@
         "description": "پکیج‌های اسپرکت برای پرداخت، پیامک و تاریخ شمسی در لاراول و کامپوننت‌های React و Vue را با دموی تعاملی، راهنمای نصب و نمونه کد ببینید."
       },
       "details": "جزئیات پکیج",
+      "home": "صفحه‌ی اصلی",
       "catalog": {
         "title": "پکیج‌ها",
         "intro": "استفاده از همه‌ی پکیج‌ها رایگان است، با مجوز MIT.",

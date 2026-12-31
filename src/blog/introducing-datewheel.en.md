@@ -93,4 +93,4 @@ The tests compare this conversion with the reference dates of [Laravel Jalali](p
 - If you use `v-model` or a controlled value, keep the calendar and format of the input and the output the same, as in the example above. Only what the user sees is different.
 - The package has no list of holidays. You give it the ones of your country.
 - If you only need inline wheels, import the smaller `lite` version.
-- A date with a time can also have [separate time zones](docs:) for input, display and output. For an hour that the clock change skips or repeats, the picker refuses the time until you choose a rule.
+- A date with a time can also have [separate time zones](docs:zones/) for input, display and output. For an hour that the clock change skips or repeats, the picker refuses the time until you choose a rule.
