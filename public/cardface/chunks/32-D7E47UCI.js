@@ -1,1 +1,0 @@
-var a=["CN~icbc|DK~danskebank|COSpring Step Coplatria|COVivero Banco Davivienda|BEGenerale de Banque|USBranch Banking and Trust Company|BEBpost|BR~santander","3w,0 k,0 3y,1 6r,2 r,3 1oy,4 ya,5 1i0,6 1uc,7"];export{a as default};

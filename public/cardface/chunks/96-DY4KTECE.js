@@ -1,1 +1,0 @@
-var a=["RU~sberbank|RUCinema Park|RUEldorado Savings Card|CNChina Investment Bank|SAAl Bilad Bank|SA~snb|SAArab National Bank|SASaudi British Bank|SA~alrajhi|SAAlinma Bank|SASaudi Investment Bank|SABanque Saudi Fransi|SARiyad Bank|CNCitic Industrial Bank|CNCitic Bank","3bh.4,0 1,1 1.1x,0 1,2 1.l,0 1qz,3 16n,4 1,5 1,6 1,7 1,8 1,9 1,a 1,b 1,c gm.1,d 1,e"];export{a as default};

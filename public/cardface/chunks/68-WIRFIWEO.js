@@ -1,0 +1,1 @@
+var a=["US~bankofamerica|PK~hbl|DE~commerzbank|CN~icbc|CNShanghai Bank|CNQuanzhou City Commercial Bank|CNGuangdong Development Bank|VNBank for Foreign Trade|USDell Financial Services|CNXiamen Bank|KRBC Card","1w,1 kc,2 p2,0 eo,3 dc,0 5a,4 5u,0 nw,5 vo,0 j6,6 to,7 tx,8 ju,9 c8,a"],n=a;export{n as default};

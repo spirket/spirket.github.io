@@ -13,6 +13,8 @@
   perspective: 1200px;
   -webkit-user-select: none;
   user-select: none;
+  /* The colors are the picture, so they stay in a high contrast mode too. */
+  forced-color-adjust: none;
 }
 .cardface *,
 .cardface *::before {
