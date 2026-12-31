@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next.js | Datewheel برای React و Vue</title>
+<meta name="description" content="تاریخ را در یک client component نگه دارید. با name، فرم آن را به Server Action می‌فرستد.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/fa/nextjs/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/nextjs/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/nextjs/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/nextjs/">
+<meta property="og:title" content="Next.js | Datewheel برای React و Vue"><meta property="og:description" content="تاریخ را در یک client component نگه دارید. با name، فرم آن را به Server Action می‌فرستد.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/fa/">اسپرکت</a><a class="brand" href="../"><img src="../../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../#play">آزمایشگاه</a><a href="../install/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="fa" current="datewheel"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../../nextjs/" lang="en" hreflang="en">English</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="مستندات"><b>شروع</b><a href="../install/">نصب</a><a href="../nextjs/" aria-current="page">Next.js</a><a href="../nuxt/">Nuxt</a><a href="../modes/">مقدار</a><b>استفاده</b><a href="../views/">حالت‌های نمایش</a><a href="../shortcuts/">بازه‌های آماده و جابه‌جایی در تقویم</a><a href="../forms/">اتصال به فرم</a><a href="../zones/">منطقه‌ی زمانی</a><a href="../customization/">آیکون، تعطیلات و روزهای بسته</a><a href="../style/">ظاهر</a><b>مرجع</b><a href="../api/">مرجع API</a><a href="../conversion/">تبدیل تاریخ بدون کامپوننت</a><a href="../lite/">نسخه‌ی Lite</a><a href="../spinner/">چرخ مستقل</a></nav></aside><div class="guide">
+<h1>Next.js</h1>
+<p>تاریخ را در یک client component نگه دارید. با <code dir="ltr">name</code>، فرم آن را به Server Action می‌فرستد.</p>
+<pre dir="ltr" tabindex="0"><code>// app/booking/form.tsx
+'use client'
+
+import { useState } from 'react'
+import { DateWheel } from '@spirket/datewheel/react'
+import type { Value } from '@spirket/datewheel'
+import '@spirket/datewheel/style.css'
+import { book } from './actions'
+
+export function BookingForm() {
+  const [day, setDay] = useState&lt;Value&gt;('2027-03-21')
+  return (
+    &lt;form action={book}&gt;
+      &lt;DateWheel name=&quot;day&quot; value={day} onChange={setDay} variant=&quot;calendar&quot; displayCalendar=&quot;persian&quot; locale=&quot;fa-IR&quot; /&gt;
+      &lt;button&gt;رزرو&lt;/button&gt;
+    &lt;/form&gt;
+  )
+}</code></pre>
+<p>تابع <code dir="ltr">convertDate</code> و بقیه‌ی <code dir="ltr">@spirket/datewheel/core</code> در سرور هم کار می‌کنند.</p>
+<pre dir="ltr" tabindex="0"><code>// app/booking/actions.ts
+'use server'
+
+import { convertDate } from '@spirket/datewheel/core'
+
+export async function book(form: FormData) {
+  const day = String(form.get('day')) // 2027-03-21
+  const jalali = convertDate(day, { from: 'gregory', to: 'persian' }) // 1406-01-01
+  // رزرو را اینجا ذخیره کنید.
+}</code></pre>
+<p>سرور یک المان خالی می‌فرستد و انتخابگر بعد از بارگذاری جاوااسکریپت صفحه در آن ظاهر می‌شود. اگر انتخابگر داخل خود صفحه است، برای المان دور آن <code dir="ltr">min-height</code> بگذارید تا صفحه در آن لحظه جابه‌جا نشود. گزینه‌هایی که تابع هستند، مانند <code dir="ltr">disabledDates</code> و <code dir="ltr">onChange</code>، به client component نیاز دارند.</p>
+
+<a class="next" href="../nuxt/">Nuxt ←</a>
+</div></div></main></body></html>

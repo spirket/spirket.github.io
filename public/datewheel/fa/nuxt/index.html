@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuxt | Datewheel برای React و Vue</title>
+<meta name="description" content="فایل استایل را به تنظیمات Nuxt اضافه کنید و انتخابگر را در هر صفحه‌ای به کار ببرید. به &lt;ClientOnly&gt; یا پلاگین نیازی نیست.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/fa/nuxt/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/nuxt/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/nuxt/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/nuxt/">
+<meta property="og:title" content="Nuxt | Datewheel برای React و Vue"><meta property="og:description" content="فایل استایل را به تنظیمات Nuxt اضافه کنید و انتخابگر را در هر صفحه‌ای به کار ببرید. به &lt;ClientOnly&gt; یا پلاگین نیازی نیست.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/fa/">اسپرکت</a><a class="brand" href="../"><img src="../../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../#play">آزمایشگاه</a><a href="../install/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="fa" current="datewheel"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../../nuxt/" lang="en" hreflang="en">English</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="مستندات"><b>شروع</b><a href="../install/">نصب</a><a href="../nextjs/">Next.js</a><a href="../nuxt/" aria-current="page">Nuxt</a><a href="../modes/">مقدار</a><b>استفاده</b><a href="../views/">حالت‌های نمایش</a><a href="../shortcuts/">بازه‌های آماده و جابه‌جایی در تقویم</a><a href="../forms/">اتصال به فرم</a><a href="../zones/">منطقه‌ی زمانی</a><a href="../customization/">آیکون، تعطیلات و روزهای بسته</a><a href="../style/">ظاهر</a><b>مرجع</b><a href="../api/">مرجع API</a><a href="../conversion/">تبدیل تاریخ بدون کامپوننت</a><a href="../lite/">نسخه‌ی Lite</a><a href="../spinner/">چرخ مستقل</a></nav></aside><div class="guide">
+<h1>Nuxt</h1>
+<p>فایل استایل را به تنظیمات Nuxt اضافه کنید و انتخابگر را در هر صفحه‌ای به کار ببرید. به <code dir="ltr">&lt;ClientOnly&gt;</code> یا پلاگین نیازی نیست.</p>
+<pre dir="ltr" tabindex="0"><code>// nuxt.config.ts
+export default defineNuxtConfig({
+  css: ['@spirket/datewheel/style.css'],
+})</code></pre>
+<pre dir="ltr" tabindex="0"><code>&lt;!-- app/pages/booking.vue --&gt;
+&lt;script setup lang=&quot;ts&quot;&gt;
+import { DateWheel } from '@spirket/datewheel/vue'
+import type { Value } from '@spirket/datewheel'
+
+const day = ref&lt;Value&gt;('2027-03-21')
+const book = () =&gt; $fetch('/api/bookings', { method: 'POST', body: { day: day.value } })
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;form @submit.prevent=&quot;book&quot;&gt;
+    &lt;DateWheel v-model=&quot;day&quot; variant=&quot;calendar&quot; display-calendar=&quot;persian&quot; locale=&quot;fa-IR&quot; /&gt;
+    &lt;button&gt;رزرو&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/template&gt;</code></pre>
+<p>تابع <code dir="ltr">convertDate</code> و بقیه‌ی <code dir="ltr">@spirket/datewheel/core</code> در مسیرهای سرور هم کار می‌کنند.</p>
+<pre dir="ltr" tabindex="0"><code>// server/api/bookings.post.ts
+import { convertDate } from '@spirket/datewheel/core'
+
+export default defineEventHandler(async (event) =&gt; {
+  const { day } = await readBody&lt;{ day: string }&gt;(event)
+  return { day, jalali: convertDate(day, { from: 'gregory', to: 'persian' }) }
+})</code></pre>
+<p>سرور یک المان خالی می‌فرستد و انتخابگر بعد از بارگذاری جاوااسکریپت صفحه در آن ظاهر می‌شود. اگر انتخابگر داخل خود صفحه است، برای المان دور آن <code dir="ltr">min-height</code> بگذارید تا صفحه در آن لحظه جابه‌جا نشود.</p>
+
+<a class="next" href="../modes/">مقدار ←</a>
+</div></div></main></body></html>

@@ -114,23 +114,17 @@
     <i class="t">&lt;input</i> v-model=<i class="s">"cvc"</i> aria-label=<i class="s">"کد CVV2"</i> autocomplete=<i class="s">"cc-csc"</i>
       inputmode=<i class="s">"numeric"</i> @focus=<i class="s">"focused = 'cvc'"</i> /&gt;
   <i class="t">&lt;/form</i>&gt;
-<i class="t">&lt;/template</i>&gt;</pre><pre tabindex="0" hidden><i class="k">import</i> { createCard } <i class="k">from</i> <i class="s">'@spirket/cardface'</i>
+<i class="t">&lt;/template</i>&gt;</pre><pre tabindex="0" hidden><i class="c">// app/cards/page.tsx</i>
+<i class="k">import</i> { Card } <i class="k">from</i> <i class="s">'@spirket/cardface/react'</i>
 <i class="k">import</i> { loadBank } <i class="k">from</i> <i class="s">'@spirket/cardface/banks'</i>
 <i class="k">import</i> <i class="s">'@spirket/cardface/style.css'</i>
 
-<i class="k">const</i> card = createCard(<i class="s">'#card'</i>, { locale: <i class="s">'fa'</i> })
-<i class="k">const</i> input = document.querySelector(<i class="s">'#number'</i>)
-
-input.addEventListener(<i class="s">'input'</i>, <i class="k">async</i> () =&gt; {
-  <i class="k">const</i> number = input.value
-  card.update({ number })
-  <i class="k">const</i> bank = <i class="k">await</i> loadBank(number)
-  <i class="k">if</i> (input.value === number) card.update({ bank })
-})
-
-<i class="c">// متد card.destroy() کارت را از صفحه برمی‌دارد.</i></pre><button type="button" class="copy">کپی</button></div></div>
+<i class="k">export</i> <i class="k">default</i> <i class="k">async</i> <i class="k">function</i> CardsPage() {
+  <i class="k">const</i> number = <i class="s">'603799******1234'</i>
+  <i class="k">return</i> <i class="t">&lt;Card</i> number={number} bank={<i class="k">await</i> loadBank(number)} locale=<i class="s">"fa"</i> /&gt;
+}</pre><button type="button" class="copy">کپی</button></div></div>
 </section>
 </main><dialog id="bank" aria-labelledby="bank-name"><button type="button" id="close" aria-label="بستن">×</button><div id="large"></div><div class="named"><div><h2 id="bank-name"></h2><p id="bank-about"></p></div><button type="button" id="turn">چرخاندن کارت</button></div><div class="code" dir="ltr"><div class="block"><pre tabindex="0"></pre><button type="button" class="copy">کپی</button></div></div></dialog>
-<footer><span>کارت‌ها طرح‌هایی با رنگ هر بانک هستند، نه کپی آن‌ها. نام‌ها و لوگوها متعلق به صاحبانشان است.</span><span dir="ltr"><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a> · <a href="https://github.com/spirket/cardface">GitHub</a> · Cardface 0.2.0</span></footer>
+<footer><span>کارت‌ها طرح‌هایی با رنگ هر بانک هستند، نه کپی آن‌ها. نام‌ها و لوگوها متعلق به صاحبانشان است.</span><span dir="ltr"><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a> · <a href="https://github.com/spirket/cardface">GitHub</a> · Cardface 0.2.1</span></footer>
 </body>
 </html>

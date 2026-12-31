@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next.js | Datewheel for React and Vue</title>
+<meta name="description" content="Keep the date in a client component. With name, the form sends it to a Server Action.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/nextjs/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/nextjs/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/nextjs/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/nextjs/">
+<meta property="og:title" content="Next.js | Datewheel for React and Vue"><meta property="og:description" content="Keep the date in a client component. With name, the form sends it to a Server Action.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../#play">Playground</a><a href="../install/">Docs</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="en" current="datewheel"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/nextjs/" lang="fa" hreflang="fa">فارسی</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="Docs"><b>Get started</b><a href="../install/">Installation</a><a href="../nextjs/" aria-current="page">Next.js</a><a href="../nuxt/">Nuxt</a><a href="../modes/">Selection modes</a><b>Usage</b><a href="../views/">Layouts &amp; controls</a><a href="../shortcuts/">Range shortcuts and calendar navigation</a><a href="../forms/">Form bindings</a><a href="../zones/">Time zones &amp; DST</a><a href="../customization/">Icons &amp; day rules</a><a href="../style/">Themes</a><b>Reference</b><a href="../api/">API reference</a><a href="../conversion/">Calendar conversion</a><a href="../lite/">Lite &amp; SSR</a><a href="../spinner/">Standalone spinner</a></nav></aside><div class="guide">
+<h1>Next.js</h1>
+<p>Keep the date in a client component. With <code>name</code>, the form sends it to a Server Action.</p>
+<pre tabindex="0">// app/booking/form.tsx
+'use client'
+
+import { useState } from 'react'
+import { DateWheel } from '@spirket/datewheel/react'
+import type { Value } from '@spirket/datewheel'
+import '@spirket/datewheel/style.css'
+import { book } from './actions'
+
+export function BookingForm() {
+  const [day, setDay] = useState&lt;Value&gt;('2027-03-21')
+  return (
+    &lt;form action={book}&gt;
+      &lt;DateWheel name="day" value={day} onChange={setDay} variant="calendar" /&gt;
+      &lt;button&gt;Book&lt;/button&gt;
+    &lt;/form&gt;
+  )
+}</pre>
+<p><code>convertDate</code> and the rest of <code>@spirket/datewheel/core</code> also run on the server.</p>
+<pre tabindex="0">// app/booking/actions.ts
+'use server'
+
+import { convertDate } from '@spirket/datewheel/core'
+
+export async function book(form: FormData) {
+  const day = String(form.get('day')) // 2027-03-21
+  const jalali = convertDate(day, { from: 'gregory', to: 'persian' }) // 1406-01-01
+  // Save the booking here.
+}</pre>
+<p>The server sends an empty element, and the picker appears in it when the page has loaded its JavaScript. For an inline picker, give the element around it a <code>min-height</code>, so that the page doesn't move at that moment. Options that are functions, such as <code>disabledDates</code> and <code>onChange</code>, need a client component.</p>
+<a class="next" href="../nuxt/">Nuxt →</a>
+</div></div></main></body></html>

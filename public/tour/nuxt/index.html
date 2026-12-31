@@ -1,0 +1,22 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Build a guided product tour with Nuxt · Spirket Tour</title><link rel="canonical" href="https://spirket.github.io/tour/nuxt/"><link rel="alternate" hreflang="en" href="https://spirket.github.io/tour/nuxt/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/tour/fa/nuxt/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/tour/nuxt/"><meta name="description" content="Add the stylesheet to the Nuxt config. When the steps are on several pages, call useTour in app.vue or a layout, so that the tour stays while the page changes. It needs no &lt;ClientOnly&gt; and no plugin."><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../page.css"><script src="https://spirket.github.io/assets/packages-menu.js" defer></script></head>
+<body><header><div class="names"><a class="by" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="34" alt="">Tour</a></div><nav><a href="../#play">Playground</a><a href="../docs/">Docs</a><a href="../api/">API</a><a href="https://www.npmjs.com/package/@spirket/tour">npm</a><a href="https://github.com/spirket/tour">GitHub</a><spirket-packages lang="en" current="tour"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a lang="fa" hreflang="fa" href="../fa/nuxt/">فارسی</a></nav></header>
+<main class="manual"><nav aria-label="Documentation"><b>Installation</b><a href="../docs/">Getting started</a><b>Frameworks</b><a href="../react/">React</a><a href="../vue/">Vue</a><a href="../javascript/">JavaScript</a><a href="../nextjs/">Next.js</a><a href="../nuxt/" aria-current="page">Nuxt</a><b>Guides</b><a href="../interactive/">Interactive steps</a><a href="../customization/">Theme and RTL</a><a href="../api/">API reference</a></nav><div><h1>Nuxt</h1><p>Add the stylesheet to the Nuxt config. When the steps are on several pages, call <code dir="ltr">useTour</code> in <code dir="ltr">app.vue</code> or a layout, so that the tour stays while the page changes. It needs no <code dir="ltr">&lt;ClientOnly&gt;</code> and no plugin.</p><pre dir="ltr"><code>// nuxt.config.ts
+export default defineNuxtConfig({
+  css: ['@spirket/tour/style.css'],
+})</code></pre><pre dir="ltr"><code>&lt;!-- app/app.vue --&gt;
+&lt;script setup lang="ts"&gt;
+import { useTour } from '@spirket/tour/vue'
+
+const tour = useTour({
+  waitMs: 8000,
+  steps: [
+    { target: '#new-project', title: 'Create a project', before: async () =&gt; { await navigateTo('/') } },
+    { target: '#members', title: 'Invite your team', before: async () =&gt; { await navigateTo('/settings') } },
+  ],
+})
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="tour.start()"&gt;Start tour&lt;/button&gt;
+  &lt;NuxtPage /&gt;
+&lt;/template&gt;</code></pre><p><code dir="ltr">before</code> opens the page of a step, and the tour then waits for the target, at most <code dir="ltr">waitMs</code>. To start the tour by itself, call <code dir="ltr">tour.start()</code> in <code dir="ltr">onMounted</code>.</p><a class="continue" href="../interactive/">Interactive steps →</a></div></main></body></html>

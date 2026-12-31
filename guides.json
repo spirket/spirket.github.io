@@ -199,6 +199,8 @@
     ["installation", "Installation", "نصب"],
     ["react", "React", "React"],
     ["vue", "Vue", "Vue"],
+    ["nextjs", "Next.js", "Next.js"],
+    ["nuxt", "Nuxt", "Nuxt"],
     ["core", "Without a framework", "بدون فریم‌ورک"]
    ]
   },
@@ -228,6 +230,8 @@
    "title": { "en": "Get started", "fa": "شروع" },
    "pages": [
     ["install", "Installation", "نصب"],
+    ["nextjs", "Next.js", "Next.js"],
+    ["nuxt", "Nuxt", "Nuxt"],
     ["modes", "Selection modes and values", "حالت‌ها و مقدار"]
    ]
   },
@@ -264,7 +268,9 @@
    "pages": [
     ["react", "React", "React"],
     ["vue", "Vue", "Vue"],
-    ["javascript", "JavaScript", "JavaScript"]
+    ["javascript", "JavaScript", "JavaScript"],
+    ["nextjs", "Next.js", "Next.js"],
+    ["nuxt", "Nuxt", "Nuxt"]
    ]
   },
   {
@@ -283,6 +289,8 @@
     ["docs/#installation", "Installation", "نصب"],
     ["docs/#react", "React", "React"],
     ["docs/#vue", "Vue", "Vue"],
+    ["docs/#nextjs", "Next.js", "Next.js"],
+    ["docs/#nuxt", "Nuxt", "Nuxt"],
     ["docs/#javascript", "Plain JavaScript", "جاوااسکریپت خالص"]
    ]
   },

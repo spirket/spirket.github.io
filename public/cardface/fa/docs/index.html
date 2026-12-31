@@ -28,7 +28,7 @@
 <nav><a href="../../fa/banks/">همه‌ی بانک‌ها</a><a href="../../fa/docs/" aria-current="page">مستندات</a><a href="https://github.com/spirket/cardface">GitHub</a><spirket-packages lang="fa" current="cardface"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages></nav>
 <a class="other" href="../../docs/" lang="en" hreflang="en">English</a>
 </header>
-<main class="manual"><details class="contents"><summary>در این صفحه</summary><a href="#installation">نصب</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#javascript">جاوااسکریپت خالص</a><a href="#banks">بانک کارت</a><a href="#saved-cards">کارت‌های ذخیره‌شده</a><a href="#iban-and-mask">شبا و رقم‌های پنهان</a><a href="#languages">زبان و رقم‌ها</a><a href="#your-own-card">کارت اختصاصی شما</a><a href="#number-formats">شکل‌های نوشتن شماره</a><a href="#checking-a-number">بررسی شماره</a><a href="#options">گزینه‌ها</a><a href="#styling">استایل</a><a href="#server-rendering">رندر در سرور</a><a href="#security">امنیت و دسترس‌پذیری</a><a href="#networks">شبکه‌ها</a><a href="#sources">منابع</a></details><nav aria-label="در این صفحه"><a href="#installation">نصب</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#javascript">جاوااسکریپت خالص</a><a href="#banks">بانک کارت</a><a href="#saved-cards">کارت‌های ذخیره‌شده</a><a href="#iban-and-mask">شبا و رقم‌های پنهان</a><a href="#languages">زبان و رقم‌ها</a><a href="#your-own-card">کارت اختصاصی شما</a><a href="#number-formats">شکل‌های نوشتن شماره</a><a href="#checking-a-number">بررسی شماره</a><a href="#options">گزینه‌ها</a><a href="#styling">استایل</a><a href="#server-rendering">رندر در سرور</a><a href="#security">امنیت و دسترس‌پذیری</a><a href="#networks">شبکه‌ها</a><a href="#sources">منابع</a></nav><article><h1>Cardface</h1>
+<main class="manual"><details class="contents"><summary>در این صفحه</summary><a href="#installation">نصب</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#nextjs">Next.js</a><a href="#nuxt">Nuxt</a><a href="#javascript">جاوااسکریپت خالص</a><a href="#banks">بانک کارت</a><a href="#saved-cards">کارت‌های ذخیره‌شده</a><a href="#iban-and-mask">شبا و رقم‌های پنهان</a><a href="#languages">زبان و رقم‌ها</a><a href="#your-own-card">کارت اختصاصی شما</a><a href="#number-formats">شکل‌های نوشتن شماره</a><a href="#checking-a-number">بررسی شماره</a><a href="#options">گزینه‌ها</a><a href="#styling">استایل</a><a href="#server-rendering">رندر در سرور</a><a href="#security">امنیت و دسترس‌پذیری</a><a href="#networks">شبکه‌ها</a><a href="#sources">منابع</a></details><nav aria-label="در این صفحه"><a href="#installation">نصب</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#nextjs">Next.js</a><a href="#nuxt">Nuxt</a><a href="#javascript">جاوااسکریپت خالص</a><a href="#banks">بانک کارت</a><a href="#saved-cards">کارت‌های ذخیره‌شده</a><a href="#iban-and-mask">شبا و رقم‌های پنهان</a><a href="#languages">زبان و رقم‌ها</a><a href="#your-own-card">کارت اختصاصی شما</a><a href="#number-formats">شکل‌های نوشتن شماره</a><a href="#checking-a-number">بررسی شماره</a><a href="#options">گزینه‌ها</a><a href="#styling">استایل</a><a href="#server-rendering">رندر در سرور</a><a href="#security">امنیت و دسترس‌پذیری</a><a href="#networks">شبکه‌ها</a><a href="#sources">منابع</a></nav><article><h1>Cardface</h1>
 <p>پکیج Cardface از روی شماره‌ی کارت، خود کارت را می‌کشد. هم‌زمان با تایپ کاربر، شبکه و بانک کارت را پیدا می‌کند و کارت رنگ، لوگو و چیدمان همان بانک را می‌گیرد. متن کارت به ۳۷ زبان آماده است، چه راست‌به‌چپ و چه چپ‌به‌راست، و پکیج هیچ وابستگی دیگری ندارد. <a href="https://github.com/spirket/cardface/blob/main/README.md">English</a></p>
 <p>آن را کنار فرم پرداخت بگذارید تا کاربر ببیند کارت درست را وارد کرده است، یا در فهرست کارت‌های ذخیره‌شده از آن استفاده کنید.</p>
 <ul><li>۲۵ شبکه، مانند Visa، Mastercard، UnionPay، RuPay، Mir، Troy، mada و شتاب.</li><li>۱۷٬۳۶۳ بانک در ۲۱۷ کشور. ۱۶۹ بانک، مانند Chase، Monzo، Nubank، ICBC، SBI و بانک ملی، کارتی با رنگ خودشان دارند. بقیه نام خود و یک ظاهر ثابت می‌گیرند.</li><li>عدد به هر خطی، مانند <code dir="ltr">4111</code>، <code dir="ltr">۴۱۱۱</code>، <code dir="ltr">٤١١١</code> و <code dir="ltr">४१११</code>، هم در ورودی و هم روی کارت.</li><li>شماره‌ی کارت از صفحه بیرون نمی‌رود. فهرست بانک‌ها داخل پکیج است و فقط بخشی که کارت لازم دارد بارگذاری می‌شود.</li></ul>
@@ -98,6 +98,37 @@
     <i class="t">&lt;input</i> v-model=<i class="s">"cvc"</i> aria-label=<i class="s">"کد CVV2"</i> autocomplete=<i class="s">"cc-csc"</i>
       inputmode=<i class="s">"numeric"</i> @focus=<i class="s">"focused = 'cvc'"</i> /&gt;
   <i class="t">&lt;/form</i>&gt;
+<i class="t">&lt;/template</i>&gt;</pre><button type="button" class="copy">کپی</button></div></div>
+<h2 id="nextjs"><a href="#nextjs">Next.js</a></h2>
+<p>فرم بالا بدون تغییر کار می‌کند، چون یک client component است. Server Component هم می‌تواند کارت را بکشد، مثلاً یک کارت ذخیره‌شده را. در این حالت، کارت از همان اول در HTML صفحه هست.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="c">// app/cards/page.tsx</i>
+<i class="k">import</i> { Card } <i class="k">from</i> <i class="s">'@spirket/cardface/react'</i>
+<i class="k">import</i> { loadBank } <i class="k">from</i> <i class="s">'@spirket/cardface/banks'</i>
+<i class="k">import</i> <i class="s">'@spirket/cardface/style.css'</i>
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">async</i> <i class="k">function</i> CardsPage() {
+  <i class="k">const</i> number = <i class="s">'603799******1234'</i>
+  <i class="k">return</i> <i class="t">&lt;Card</i> number={number} bank={<i class="k">await</i> loadBank(number)} locale=<i class="s">"fa"</i> /&gt;
+}</pre><button type="button" class="copy">کپی</button></div></div>
+<p>در Server Component، تابع‌هایی مانند <code dir="ltr">detect</code>، <code dir="ltr">cleanNumber</code> و <code dir="ltr">renderCard</code> را از <code dir="ltr">@spirket/cardface</code> وارد کنید، نه از <code dir="ltr">/react</code>. هوک <code dir="ltr">useBank</code> فقط در client component کار می‌کند.</p>
+<h2 id="nuxt"><a href="#nuxt">Nuxt</a></h2>
+<p>فایل استایل را به تنظیمات Nuxt اضافه کنید. فرم بالا بدون تغییر کار می‌کند و به <code dir="ltr">&lt;ClientOnly&gt;</code> یا پلاگین نیازی ندارد.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="c">// nuxt.config.ts</i>
+<i class="k">export</i> <i class="k">default</i> defineNuxtConfig({
+  css: [<i class="s">'@spirket/cardface/style.css'</i>],
+})</pre><button type="button" class="copy">کپی</button></div></div>
+<p>اگر شماره از قبل معلوم است، مثلاً برای یک کارت ذخیره‌شده، بانک را با <code dir="ltr">useAsyncData</code> بگیرید. در این حالت، کارت از همان اول در HTML صفحه هست.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="c">&lt;!-- app/pages/cards.vue --&gt;</i>
+<i class="t">&lt;script</i> setup lang=<i class="s">"ts"</i>&gt;
+<i class="k">import</i> { Card } <i class="k">from</i> <i class="s">'@spirket/cardface/vue'</i>
+<i class="k">import</i> { loadBank } <i class="k">from</i> <i class="s">'@spirket/cardface/banks'</i>
+
+<i class="k">const</i> number = <i class="s">'603799******1234'</i>
+<i class="k">const</i> { data: bank } = <i class="k">await</i> useAsyncData(<i class="s">'card-bank'</i>, () =&gt; loadBank(number))
+<i class="t">&lt;/script</i>&gt;
+
+<i class="t">&lt;template</i>&gt;
+  <i class="t">&lt;Card</i> :number=<i class="s">"number"</i> :bank=<i class="s">"bank"</i> locale=<i class="s">"fa"</i> /&gt;
 <i class="t">&lt;/template</i>&gt;</pre><button type="button" class="copy">کپی</button></div></div>
 <h2 id="javascript"><a href="#javascript">جاوااسکریپت خالص</a></h2>
 <p>تابع <code dir="ltr">createCard</code> کارت را داخل یک المان می‌گذارد. متد <code dir="ltr">update</code> فقط گزینه‌هایی را که می‌دهید عوض می‌کند و بقیه را نگه می‌دارد.</p>
@@ -224,6 +255,6 @@ card.valid <i class="c">// true</i></pre><button type="button" class="copy">کپ
 <p>نام RuPay، Troy، Verve، mada، Meeza، Dankort، Bancontact، Naranja، Uzcard، Humo، Belkart و DinaCard به صورت متن نوشته می‌شود، چون پکیج لوگویی با مجوز آزاد از آن‌ها ندارد.</p>
 <h2 id="sources"><a href="#sources">منابع</a></h2>
 <p>کد با مجوز MIT منتشر شده است. لوگوها و فهرست بانک‌ها از پکیج‌های آزادی آمده‌اند که نامشان در <a href="https://github.com/spirket/cardface/blob/main/NOTICE">NOTICE</a> است. کارت‌ها طرح‌هایی با رنگ هر بانک هستند، نه کپی کارت آن بانک. نام‌ها و لوگوها متعلق به صاحبانشان است و آن‌ها نقشی در این پکیج ندارند. اگر صاحب یکی از آن‌ها هستید، برای تغییر یا حذف کارت <a href="https://github.com/spirket/cardface/issues">یک issue باز کنید</a>.</p></article></main>
-<footer><span>کارت‌ها طرح‌هایی با رنگ هر بانک هستند، نه کپی آن‌ها. نام‌ها و لوگوها متعلق به صاحبانشان است.</span><span dir="ltr"><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a> · <a href="https://github.com/spirket/cardface">GitHub</a> · Cardface 0.2.0</span></footer>
+<footer><span>کارت‌ها طرح‌هایی با رنگ هر بانک هستند، نه کپی آن‌ها. نام‌ها و لوگوها متعلق به صاحبانشان است.</span><span dir="ltr"><a href="https://www.npmjs.com/package/@spirket/cardface">npm</a> · <a href="https://github.com/spirket/cardface">GitHub</a> · Cardface 0.2.1</span></footer>
 </body>
 </html>
