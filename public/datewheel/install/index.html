@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation | Datewheel for React and Vue</title>
+<meta name="description" content="Install the package with your own tool. Use React 18+ or Vue 3.5+ and an ESM bundler. Import the CSS once.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/install/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/install/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/install/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/install/">
+<meta property="og:title" content="Installation | Datewheel for React and Vue"><meta property="og:description" content="Install the package with your own tool. Use React 18+ or Vue 3.5+ and an ESM bundler. Import the CSS once.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../#play">Playground</a><a href="../install/">Docs</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="en" current="datewheel"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/install/" lang="fa" hreflang="fa">فارسی</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="Docs"><b>Get started</b><a href="../install/" aria-current="page">Installation</a><a href="../modes/">Selection modes</a><b>Usage</b><a href="../views/">Layouts &amp; controls</a><a href="../shortcuts/">Range shortcuts and calendar navigation</a><a href="../forms/">Form bindings</a><a href="../zones/">Time zones &amp; DST</a><a href="../customization/">Icons &amp; day rules</a><a href="../style/">Themes</a><b>Reference</b><a href="../api/">API reference</a><a href="../conversion/">Calendar conversion</a><a href="../lite/">Lite &amp; SSR</a><a href="../spinner/">Standalone spinner</a></nav></aside><div class="guide">
+<h1>Installation</h1>
+<p>Install the package with your own tool. Use React 18+ or Vue 3.5+ and an ESM bundler. Import the CSS once.</p>
+<pre tabindex="0">npm install @spirket/datewheel
+pnpm add @spirket/datewheel
+yarn add @spirket/datewheel
+bun add @spirket/datewheel</pre>
+<p>Start with a Gregorian value. Pick a date in Jalali and confirm to get a Gregorian string back.</p>
+<h2>React · TypeScript</h2>
+<pre tabindex="0">import { useState } from 'react'
+import { DateWheel } from '@spirket/datewheel/react'
+import type { Value } from '@spirket/datewheel'
+import '@spirket/datewheel/style.css'
+
+export function Booking() {
+  const [day, setDay] = useState&lt;Value&gt;('2025-03-21')
+  return &lt;DateWheel value={day} onChange={setDay}
+    displayCalendar="persian" locale="fa-IR"
+    variant="calendar" presentation="responsive" /&gt;
+}</pre>
+<h2>Vue · TypeScript</h2>
+<pre tabindex="0">&lt;script setup lang="ts"&gt;
+import { ref } from 'vue'
+import { DateWheel } from '@spirket/datewheel/vue'
+import type { Value } from '@spirket/datewheel'
+import '@spirket/datewheel/style.css'
+const day = ref&lt;Value&gt;('2025-03-21')
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;DateWheel v-model="day" display-calendar="persian"
+    locale="fa-IR" variant="calendar" presentation="responsive" /&gt;
+&lt;/template&gt;</pre>
+<p>Use matching input and output settings when feeding the result back to the component. For different formats, calendars or zones, pass a one-way value and store the emitted result separately.</p>
+<a class="next" href="../modes/">Selection modes →</a>
+</div></div></main></body></html>

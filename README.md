@@ -13,7 +13,7 @@ The catalog uses the `ecosystem` field to build categories. Laravel and JavaScri
 
 The [Toast Fly](https://spirket.github.io/toast-fly/) site is published by its [own repository](https://github.com/spirket/toast-fly), as the Laravel packages' docs are.
 
-The [Datewheel](https://spirket.github.io/datewheel/) and [Tour](https://spirket.github.io/tour/) sites ship from `public/datewheel/` and `public/tour/`. Run `npm run site` in the [Datewheel](https://github.com/spirket/datewheel) or [Tour](https://github.com/spirket/tour) repository, and copy its `site-dist/` here without the `.tgz`. Keep previous archives available for existing links. Check the [playground](https://spirket.github.io/datewheel/#play) and [docs](https://spirket.github.io/datewheel/#docs) after deployment.
+The [Datewheel](https://spirket.github.io/datewheel/) and [Tour](https://spirket.github.io/tour/) sites ship from `public/datewheel/` and `public/tour/`. Run `npm run site` in the [Datewheel](https://github.com/spirket/datewheel) or [Tour](https://github.com/spirket/tour) repository, and copy its `site-dist/` here without the `.tgz`. Keep previous archives available for existing links. Check the [playground](https://spirket.github.io/datewheel/#play) and [docs](https://spirket.github.io/datewheel/install/) after deployment.
 
 ## Add a package
 

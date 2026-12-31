@@ -290,7 +290,8 @@ const panel = (pkg, lang, own) => {
           <div class="mt-8 max-lg:order-5 max-lg:mt-10">${install(pkg, t)}
           </div>
           <p class="mt-8 flex flex-wrap items-center gap-3 max-lg:order-3">${pkg.docs ? `
-            <a class="${primary} max-sm:w-full" href="${escape(guideUrl(pkg, lang))}">${escape(t.docs)}</a>` : ''}${own ? '' : `
+            <a class="${primary} max-sm:w-full" href="${escape(guideUrl(pkg, lang))}">${escape(t.docs)}</a>` : ''}${own ? pkg.docs ? `
+            <a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs[js ? 'en' : lang])}">${escape(t.home)}</a>` : '' : `
             <a class="${ghost} max-sm:flex-1" href="${packagePath(pkg, lang)}">${escape(t.details)}</a>`}
             ${js ? `<a class="${ghost} max-sm:flex-1" href="${escape(pkg.docs.en)}#play">${lang === 'fa' ? 'آزمایشگاه' : 'Playground'}</a>` : ''}
             <a class="${ghost} max-sm:flex-1" href="${escape(pkg.repo ?? pkg.docs[lang])}">${js ? 'GitHub' : escape(pkg.repo ? t.source : pkg.short[lang])}</a>${registry ? `

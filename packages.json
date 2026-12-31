@@ -1447,10 +1447,7 @@
       "en": "https://spirket.github.io/toast-fly/",
       "fa": "https://spirket.github.io/toast-fly/fa/"
     },
-    "guide": {
-      "en": "installation/",
-      "fa": "#install"
-    },
+    "guide": "installation/",
     "sitemap": "https://spirket.github.io/toast-fly/sitemap.xml",
     "summary": {
       "en": "Show RTL and LTR notifications in React and Vue. Queue updates, prevent duplicates, swipe to dismiss or offer Undo.",
@@ -1656,7 +1653,7 @@
       "en": "https://spirket.github.io/datewheel/",
       "fa": "https://spirket.github.io/datewheel/fa/"
     },
-    "guide": "#install",
+    "sitemap": "https://spirket.github.io/datewheel/sitemap.xml",
     "playground": "#play",
     "summary": {
       "en": "Pick dates, times and ranges in React and Vue. Use range shortcuts, jump to a month or year, and display Jalali dates with Gregorian output.",

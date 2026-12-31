@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form bindings | Datewheel for React and Vue</title>
+<meta name="description" content="Install the form library you use. Both helpers are optional. Confirming writes the value and marks the field touched.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/forms/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/forms/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/forms/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/forms/">
+<meta property="og:title" content="Form bindings | Datewheel for React and Vue"><meta property="og:description" content="Install the form library you use. Both helpers are optional. Confirming writes the value and marks the field touched.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../#play">Playground</a><a href="../install/">Docs</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="en" current="datewheel"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/forms/" lang="fa" hreflang="fa">فارسی</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="Docs"><b>Get started</b><a href="../install/">Installation</a><a href="../modes/">Selection modes</a><b>Usage</b><a href="../views/">Layouts &amp; controls</a><a href="../shortcuts/">Range shortcuts and calendar navigation</a><a href="../forms/" aria-current="page">Form bindings</a><a href="../zones/">Time zones &amp; DST</a><a href="../customization/">Icons &amp; day rules</a><a href="../style/">Themes</a><b>Reference</b><a href="../api/">API reference</a><a href="../conversion/">Calendar conversion</a><a href="../lite/">Lite &amp; SSR</a><a href="../spinner/">Standalone spinner</a></nav></aside><div class="guide">
+<h1>Form bindings</h1>
+<p>Install the form library you use. Both helpers are optional. Confirming writes the value and marks the field touched. Cancelling marks it touched without changing the model. Match the field to the mode, using a string for a single value or a readonly pair for a range. Use matching input and output calendars and formats when binding directly.</p>
+<h2>React Hook Form</h2>
+<pre tabindex="0">import { useForm, useController } from 'react-hook-form'
+import { DateWheel } from '@spirket/datewheel/react'
+import { hookFormField } from '@spirket/datewheel/forms'
+
+export function Booking() {
+  const { control } = useForm({ defaultValues: { day: '2026-05-08' } })
+  const { field } = useController({ name: 'day', control })
+  return &lt;DateWheel {...hookFormField(field)} variant="calendar" /&gt;
+}</pre>
+<h2>Vue and vee-validate</h2>
+<pre tabindex="0">&lt;script setup lang="ts"&gt;
+import { useField } from 'vee-validate'
+import { DateWheel } from '@spirket/datewheel/vue'
+import { veeField } from '@spirket/datewheel/forms'
+
+const day = useField&lt;string&gt;('day', undefined, { initialValue: '2026-05-08' })
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;DateWheel v-bind="veeField(day)" variant="calendar" /&gt;
+&lt;/template&gt;</pre>
+<a class="next" href="../zones/">Time zones &amp; DST →</a>
+</div></div></main></body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بازه‌های آماده و جابه‌جایی در تقویم | Datewheel برای React و Vue</title>
+<meta name="description" content="کنترل‌ها را در React با controls={controls} و در Vue با :controls=&quot;controls&quot; به کامپوننت بدهید.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/fa/shortcuts/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/shortcuts/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/shortcuts/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/shortcuts/">
+<meta property="og:title" content="بازه‌های آماده و جابه‌جایی در تقویم | Datewheel برای React و Vue"><meta property="og:description" content="کنترل‌ها را در React با controls={controls} و در Vue با :controls=&quot;controls&quot; به کامپوننت بدهید.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/fa/">اسپرکت</a><a class="brand" href="../../"><img src="../../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../../#play">آزمایشگاه</a><a href="../install/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="fa" current="datewheel"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../../shortcuts/" lang="en" hreflang="en">English</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="مستندات"><b>شروع</b><a href="../install/">نصب</a><a href="../modes/">مقدار</a><b>استفاده</b><a href="../views/">حالت‌های نمایش</a><a href="../shortcuts/" aria-current="page">بازه‌های آماده و جابه‌جایی در تقویم</a><a href="../forms/">اتصال به فرم</a><a href="../zones/">منطقه‌ی زمانی</a><a href="../customization/">آیکون، تعطیلات و روزهای بسته</a><a href="../style/">ظاهر</a><b>مرجع</b><a href="../api/">مرجع API</a><a href="../conversion/">تبدیل تاریخ بدون کامپوننت</a><a href="../lite/">نسخه‌ی Lite</a><a href="../spinner/">چرخ مستقل</a></nav></aside><div class="guide">
+<h1>بازه‌های آماده و جابه‌جایی در تقویم</h1>
+<pre dir="ltr" tabindex="0"><code>import { calendarControls } from '@spirket/datewheel/controls'
+import '@spirket/datewheel/controls.css'
+
+const controls = calendarControls({
+  quickJump: true,
+  presets: [{ label: 'Last 7 days', days: 7 }, { label: 'Last 30 days', days: 30 }],
+})</code></pre>
+<p>کنترل‌ها را در React با <code dir="ltr">controls={controls}</code> و در Vue با <code dir="ltr">:controls=&quot;controls&quot;</code> به کامپوننت بدهید. برای نمایش یک ماه در هر صفحه، <code dir="ltr">variant=&quot;calendar&quot;</code> بگذارید. کاربر با فلش‌های قبلی و بعدی جابه‌جا می‌شود یا مستقیم ماه و سال را انتخاب می‌کند. این جابه‌جایی انتخاب فعلی را عوض نمی‌کند.</p>
+<p>بازه‌های آماده در حالت‌های <code dir="ltr">date-range</code> و <code dir="ltr">datetime-range</code> کار می‌کنند، هم در تقویم و هم در چرخ‌ها. عدد <code dir="ltr">days</code> تعداد روزها را با احتساب امروز نشان می‌دهد. دو سر بازه ساعت فعلی را می‌گیرند که به پایین و تا گام دقیقه گرد شده است. متن هر بازه را خودتان بنویسید. هنگام تایید، محدوده‌ی مجاز، روزهای بسته و منطقه‌ی زمانی باز هم بررسی می‌شوند. نسخه‌ی Lite این کنترل‌ها را ندارد.</p>
+
+<a class="next" href="../forms/">اتصال به فرم ←</a>
+</div></div></main></body></html>

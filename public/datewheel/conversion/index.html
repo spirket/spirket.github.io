@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar conversion | Datewheel for React and Vue</title>
+<meta name="description" content="Use gregory, persian, islamic-umalqura or buddhist. Umm al-Qura uses tabulated years 1300–1600 AH and a civil approximation outside that range.">
+<link rel="canonical" href="https://spirket.github.io/datewheel/conversion/">
+<link rel="alternate" hreflang="en" href="https://spirket.github.io/datewheel/conversion/"><link rel="alternate" hreflang="fa" href="https://spirket.github.io/datewheel/fa/conversion/"><link rel="alternate" hreflang="x-default" href="https://spirket.github.io/datewheel/conversion/">
+<meta property="og:title" content="Calendar conversion | Datewheel for React and Vue"><meta property="og:description" content="Use gregory, persian, islamic-umalqura or buddhist. Umm al-Qura uses tabulated years 1300–1600 AH and a civil approximation outside that range.">
+<meta property="og:image" content="https://spirket.github.io/package-media/datewheel.png">
+<meta name="theme-color" content="#fcfaf1">
+<link rel="icon" href="../mark.svg">
+<script src="https://spirket.github.io/assets/packages-menu.js" defer></script>
+<link rel="stylesheet" href="../page.css"></head>
+<body><header class="wrap"><div class="names"><a class="spirket" href="https://spirket.github.io/">Spirket</a><a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Datewheel</a></div>
+<nav><a href="../#play">Playground</a><a href="../install/">Docs</a><a href="https://www.npmjs.com/package/@spirket/datewheel">npm</a><a href="https://github.com/spirket/datewheel">GitHub</a><spirket-packages lang="en" current="datewheel"><a href="https://spirket.github.io/packages/">Packages</a></spirket-packages><a href="../fa/conversion/" lang="fa" hreflang="fa">فارسی</a></nav></header>
+<main class="wrap manual"><div class="docs"><aside><nav aria-label="Docs"><b>Get started</b><a href="../install/">Installation</a><a href="../modes/">Selection modes</a><b>Usage</b><a href="../views/">Layouts &amp; controls</a><a href="../shortcuts/">Range shortcuts and calendar navigation</a><a href="../forms/">Form bindings</a><a href="../zones/">Time zones &amp; DST</a><a href="../customization/">Icons &amp; day rules</a><a href="../style/">Themes</a><b>Reference</b><a href="../api/">API reference</a><a href="../conversion/" aria-current="page">Calendar conversion</a><a href="../lite/">Lite &amp; SSR</a><a href="../spinner/">Standalone spinner</a></nav></aside><div class="guide">
+<h1>Calendar conversion</h1>
+<p>Use <code>gregory</code>, <code>persian</code>, <code>islamic-umalqura</code> or <code>buddhist</code>. Umm al-Qura uses tabulated years 1300–1600 AH and a civil approximation outside that range. Limit dates when exact table coverage matters.</p>
+<pre tabindex="0">import { convertDate } from '@spirket/datewheel/core'
+convertDate('1404-01-01', {
+  from: 'persian', to: 'gregory'
+}) // '2025-03-21'</pre>
+<p>Use yyyy-MM-dd, yyyy/MM/dd, dd/MM/yyyy or MM/dd/yyyy. Manual input accepts ASCII, Persian, Arabic and Thai digits. Output uses ASCII digits. Use a literal T between date and time.</p>
+<a class="next" href="../lite/">Lite &amp; SSR →</a>
+</div></div></main></body></html>
