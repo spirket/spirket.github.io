@@ -27,7 +27,7 @@
 <div class="names"><a class="by" href="https://spirket.github.io/fa/">Spirket</a><a class="brand" href="../../fa/"><img src="../../mark.svg" width="34" height="34" alt="">Flow</a></div>
 <nav><a href="../../fa/#play">آزمایشگاه</a><a href="../../fa/docs/">مستندات</a><a href="https://www.npmjs.com/package/@spirket/flow">npm</a><a href="https://github.com/spirket/flow">GitHub</a><spirket-packages lang="fa" current="flow"><a href="https://spirket.github.io/fa/packages/">پکیج‌ها</a></spirket-packages><a href="../../docs/" lang="en" hreflang="en">English</a></nav>
 </header>
-<main class="manual"><nav aria-label="در این صفحه"><a href="#installation">نصب</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#javascript">JavaScript</a><a href="#data-model">ساختار داده</a><a href="#organization-charts">چارت سازمانی</a><a href="#story-mode">حالت داستان</a><a href="#viewer-options">گزینه‌ها</a><a href="#languages">زبان‌ها</a><a href="#styling">استایل</a><a href="#errors">خطاها</a></nav><article><h1>مستندات Flow</h1>
+<main class="manual"><nav aria-label="در این صفحه"><a href="#installation">نصب</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#nextjs">Next.js</a><a href="#nuxt">Nuxt</a><a href="#javascript">JavaScript</a><a href="#data-model">ساختار داده</a><a href="#organization-charts">چارت سازمانی</a><a href="#story-mode">حالت داستان</a><a href="#viewer-options">گزینه‌ها</a><a href="#languages">زبان‌ها</a><a href="#styling">استایل</a><a href="#errors">خطاها</a></nav><article><h1>مستندات Flow</h1>
 <p>پکیج Flow از روی داده‌ی شما فلوچارت یا چارت سازمانی می‌کشد. شما گره‌ها و خط‌های بین آن‌ها را می‌دهید و Flow کارت‌ها را می‌چیند، مسیر خط‌ها را پیدا می‌کند و بزرگ‌نمایی، جست‌وجو و نقشه‌ی کوچک را اضافه می‌کند. این پکیج هیچ وابستگی دیگری ندارد. <a href="https://github.com/spirket/flow/blob/main/README.md">English</a></p>
 <p>با آن می‌توانید روند تایید یک درخواست، درخت تصمیم یا افراد یک شرکت را نشان دهید. پکیج Flow برای نمایش است: کاربر در نمودار حرکت می‌کند، تیم‌ها را می‌بندد و باز می‌کند و یک مسیر را دنبال می‌کند، ولی کارت‌ها را جابه‌جا نمی‌کند و خط نمی‌کشد.</p>
 <ul><li>شاخه‌ها، حلقه‌ها و بخش‌های جدا خودکار چیده می‌شوند، از بالا به پایین یا از چپ به راست.</li><li>با انتخاب هر مدیر، افراد زیر او در چارت سازمانی بسته یا باز می‌شوند.</li><li>حالت داستان نمودار را قدم‌به‌قدم نشان می‌دهد.</li><li>ماوس، لمس و صفحه‌کلید، تم روشن و تیره و متن راست‌به‌چپ پشتیبانی می‌شوند.</li></ul>
@@ -80,6 +80,61 @@
   <i class="t">&lt;Flow</i> :nodes=<i class="s">"nodes"</i> :edges=<i class="s">"edges"</i> dir=<i class="s">"rtl"</i> :minimap=<i class="s">"true"</i> @select=<i class="s">"select"</i> /&gt;
 <i class="t">&lt;/template</i>&gt;</pre><button type="button" class="copy">کپی</button></div></div>
 <p>گزینه‌های true و false را با دونقطه بنویسید، مانند <code dir="ltr">:minimap="true"</code>. برای تغییر نمودار، یک آرایه‌ی جدید به آن بدهید.</p>
+<h2 id="nextjs"><a href="#nextjs">Next.js</a></h2>
+<p>اگر نمودار تابعی مانند <code dir="ltr">onSelect</code> دارد، آن را در یک client component بگذارید. بدون این تابع‌ها، Server Component هم می‌تواند <code dir="ltr">Flow</code> و <code dir="ltr">OrgChart</code> را با داده‌ی ساده نمایش دهد.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="c">// app/process/diagram.tsx</i>
+<i class="s">'use client'</i>
+
+<i class="k">import</i> { useRouter } <i class="k">from</i> <i class="s">'next/navigation'</i>
+<i class="k">import</i> { Flow } <i class="k">from</i> <i class="s">'@spirket/flow/react'</i>
+<i class="k">import</i> <i class="s">'@spirket/flow/style.css'</i>
+
+<i class="k">const</i> nodes = [
+  { id: <i class="s">'request'</i>, type: <i class="s">'start'</i>, label: <i class="s">'درخواست'</i> },
+  { id: <i class="s">'review'</i>, type: <i class="s">'decision'</i>, label: <i class="s">'تایید شد؟'</i> },
+  { id: <i class="s">'release'</i>, type: <i class="s">'end'</i>, label: <i class="s">'انتشار'</i> },
+] as <i class="k">const</i>
+<i class="k">const</i> edges = [
+  { from: <i class="s">'request'</i>, to: <i class="s">'review'</i> },
+  { from: <i class="s">'review'</i>, to: <i class="s">'release'</i>, label: <i class="s">'بله'</i> },
+]
+
+<i class="k">export</i> <i class="k">function</i> Diagram() {
+  <i class="k">const</i> router = useRouter()
+  <i class="k">return</i> (
+    <i class="t">&lt;div</i> style={{ minHeight: 480 }}&gt;
+      <i class="t">&lt;Flow</i> nodes={nodes} edges={edges} dir=<i class="s">"rtl"</i> onSelect={(id) =&gt; router.push(<i class="s">`/process/${id}`</i>)} /&gt;
+    <i class="t">&lt;/div</i>&gt;
+  )
+}</pre><button type="button" class="copy">کپی</button></div></div>
+<p>سرور یک المان خالی می‌فرستد و نمودار بعد از بارگذاری جاوااسکریپت صفحه در آن ظاهر می‌شود. گزینه‌ی <code dir="ltr">min-height</code> نمی‌گذارد صفحه در آن لحظه جابه‌جا شود. مقدار آن را برابر <code dir="ltr">--sf-height</code> بگذارید که پیش‌فرض آن 480px است.</p>
+<h2 id="nuxt"><a href="#nuxt">Nuxt</a></h2>
+<p>فایل استایل را به تنظیمات Nuxt اضافه کنید و نمودار را در هر صفحه‌ای به کار ببرید. به <code dir="ltr">&lt;ClientOnly&gt;</code> یا پلاگین نیازی نیست.</p>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="c">// nuxt.config.ts</i>
+<i class="k">export</i> <i class="k">default</i> defineNuxtConfig({
+  css: [<i class="s">'@spirket/flow/style.css'</i>],
+})</pre><button type="button" class="copy">کپی</button></div></div>
+<div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="c">&lt;!-- app/pages/process.vue --&gt;</i>
+<i class="t">&lt;script</i> setup lang=<i class="s">"ts"</i>&gt;
+<i class="k">import</i> { Flow } <i class="k">from</i> <i class="s">'@spirket/flow/vue'</i>
+
+<i class="k">const</i> nodes = [
+  { id: <i class="s">'request'</i>, type: <i class="s">'start'</i>, label: <i class="s">'درخواست'</i> },
+  { id: <i class="s">'review'</i>, type: <i class="s">'decision'</i>, label: <i class="s">'تایید شد؟'</i> },
+  { id: <i class="s">'release'</i>, type: <i class="s">'end'</i>, label: <i class="s">'انتشار'</i> },
+] as <i class="k">const</i>
+<i class="k">const</i> edges = [
+  { from: <i class="s">'request'</i>, to: <i class="s">'review'</i> },
+  { from: <i class="s">'review'</i>, to: <i class="s">'release'</i>, label: <i class="s">'بله'</i> },
+]
+<i class="t">&lt;/script</i>&gt;
+
+<i class="t">&lt;template</i>&gt;
+  <i class="t">&lt;div</i> style=<i class="s">"min-height: 480px"</i>&gt;
+    <i class="t">&lt;Flow</i> :nodes=<i class="s">"nodes"</i> :edges=<i class="s">"edges"</i> dir=<i class="s">"rtl"</i> @select=<i class="s">"(id) =&gt; navigateTo(`/process/${id}`)"</i> /&gt;
+  <i class="t">&lt;/div</i>&gt;
+<i class="t">&lt;/template</i>&gt;</pre><button type="button" class="copy">کپی</button></div></div>
+<p>سرور یک المان خالی می‌فرستد و نمودار بعد از بارگذاری جاوااسکریپت صفحه در آن ظاهر می‌شود. گزینه‌ی <code dir="ltr">min-height</code> نمی‌گذارد صفحه در آن لحظه جابه‌جا شود. مقدار آن را برابر <code dir="ltr">--sf-height</code> بگذارید که پیش‌فرض آن 480px است.</p>
 <h2 id="javascript"><a href="#javascript">JavaScript</a></h2>
 <p>تابع <code dir="ltr">createFlow</code> نمودار را در یک المان صفحه می‌کشد و یک viewer برمی‌گرداند.</p>
 <div class="code" dir="ltr"><div class="block"><pre tabindex="0"><i class="k">import</i> { createFlow } <i class="k">from</i> <i class="s">'@spirket/flow'</i>

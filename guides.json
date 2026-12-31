@@ -315,6 +315,8 @@
     ["docs/#installation", "Installation", "نصب"],
     ["docs/#react", "React", "React"],
     ["docs/#vue", "Vue", "Vue"],
+    ["docs/#nextjs", "Next.js", "Next.js"],
+    ["docs/#nuxt", "Nuxt", "Nuxt"],
     ["docs/#javascript", "Plain JavaScript", "جاوااسکریپت خالص"]
    ]
   },
